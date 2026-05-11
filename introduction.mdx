@@ -1,0 +1,54 @@
+---
+title: "Ryoku Arch: Arch Linux for cybersecurity and beauty"
+description: "Ryoku Arch is an opinionated Arch Linux environment for security work, built around Hyprland, curated tooling, and a cohesive visual system with 19 themes."
+---
+
+Ryoku Arch (力, *power*) is an opinionated Arch Linux environment designed for people doing cybersecurity work who also care deeply about how their machine looks and feels. It combines a curated set of security tools, a polished Hyprland desktop stack, and a deliberate visual language — all wired together under a single `ryoku-*` command surface so the machine behaves like one system rather than a pile of unrelated tweaks.
+
+<Note>
+  Ryoku Arch is currently **pre-alpha** and not ready for general installation. The ISO installs cleanly in a fresh VM and is in tester-grade rotation on real hardware, but expect rough edges.
+</Note>
+
+## What makes Ryoku different
+
+Ryoku is not a general-purpose desktop distribution, and it is not a re-skinned BlackArch. It layers a curated cybersecurity toolset on top of a ricing-focused Hyprland desktop, owning its command surface, config paths, and maintenance workflow end to end.
+
+- **Curated security tooling** — Selected packages from BlackArch and beyond, without kitchen-sink sprawl. You get the tools that matter, not everything that ships.
+- **Hyprland desktop stack** — Tiled Wayland with Waybar, Walker, hypridle, hyprlock, and Ryoku-specific defaults wired together out of the box.
+- **19 first-class themes** — Catppuccin, Tokyo Night, Kanagawa, Gruvbox, Rose Pine, Everforest, and more. Every theme applies consistently across the terminal, browser, editor, lock screen, and boot surface.
+- **One command surface** — All primary actions live under `ryoku-*`. Tab-complete to discover what's available; the prefix after `ryoku-` encodes the intent.
+- **Hardware-aware** — Detection helpers for ASUS ROG, Framework 16, Dell XPS OLED, Apple Silicon (Asahi), hybrid GPU, Broadcom Wi-Fi, and more.
+
+## The command surface
+
+Everything in Ryoku is a `ryoku-*` command. The prefix tells you what a command does before you read its full name:
+
+| Prefix | Purpose | Example |
+|---|---|---|
+| `theme-` | Theme management | `ryoku-theme-set tokyo-night` |
+| `pkg-` | Package management (pacman & AUR) | `ryoku-pkg-add docker` |
+| `launch-` | Open applications | `ryoku-launch-editor` |
+| `refresh-` | Copy default config to `~/.config` | `ryoku-refresh-config hypr/hyprlock.conf` |
+| `restart-` | Restart a desktop component | `ryoku-restart-waybar` |
+| `install-` | Install optional software | `ryoku-install-steam` |
+| `toggle-` | Flip features on or off | `ryoku-toggle-nightlight` |
+| `update-` | Update components | `ryoku-update` |
+| `hw-` | Hardware detection | `ryoku-hw-asus-rog` |
+| `setup-` | Interactive setup wizards | `ryoku-setup-dns` |
+
+## Explore Ryoku
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install Ryoku Arch via the online bootstrap or a bootable ISO. Covers hardware support, GPU drivers, and the Omarchy migration path.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set your first theme, learn the keybindings, launch apps, and run your first update after booting into Hyprland.
+  </Card>
+  <Card title="Themes" icon="palette" href="/themes/overview">
+    Browse all 19 bundled themes and learn how to swap them at runtime with a single command.
+  </Card>
+  <Card title="Commands" icon="terminal" href="/commands/overview">
+    Full reference for the `ryoku-*` command surface — 230+ commands organized by prefix.
+  </Card>
+</CardGroup>

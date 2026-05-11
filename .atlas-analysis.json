@@ -1,0 +1,92 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Ryoku Arch",
+  "projectDescription": "An opinionated Arch Linux environment for cybersecurity work, built around Hyprland, 19 curated themes, and a unified ryoku-* command surface.",
+  "theme": "aspen",
+  "primaryColor": "#94cb04",
+  "lightColor": "#545454",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Themes",
+            "pages": [
+              "themes/overview",
+              "themes/switching",
+              "themes/custom"
+            ]
+          },
+          {
+            "group": "Commands",
+            "pages": [
+              "commands/overview",
+              "commands/package-management",
+              "commands/system",
+              "commands/desktop"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/overview",
+              "configuration/hyprland",
+              "configuration/hooks",
+              "configuration/hardware"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/security-tooling",
+              "guides/optional-software",
+              "guides/updating",
+              "guides/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "19 first-class themes (Catppuccin, Tokyo Night, Kanagawa, Gruvbox, Rose Pine, and more) swappable at runtime",
+    "Unified ryoku-* command surface with 230+ commands organized by prefix",
+    "Hyprland/Waybar/Walker desktop stack with Ryoku-specific defaults",
+    "Curated cybersecurity tooling from BlackArch and beyond",
+    "Hardware-aware installation supporting ASUS ROG, Framework 16, Dell XPS OLED, Apple Silicon, hybrid GPU, and Broadcom Wi-Fi",
+    "Hook system for customizing theme changes, font changes, updates, and battery events",
+    "Offline-capable ISO installer with BTRFS snapshots and rollback support",
+    "Migration system for safe incremental upgrades"
+  ],
+  "publicApiSurface": [
+    "ryoku-theme-set <theme-name>",
+    "ryoku-theme-list",
+    "ryoku-theme-current",
+    "ryoku-pkg-add <package>",
+    "ryoku-pkg-drop <package>",
+    "ryoku-refresh-config <path>",
+    "ryoku-update",
+    "ryoku-install-<software>",
+    "ryoku-toggle-<feature>",
+    "ryoku-setup-<wizard>",
+    "ryoku-hw-<hardware-type>",
+    "ryoku-restart-<component>",
+    "ryoku-launch-<app>",
+    "ryoku-snapshot",
+    "ryoku-rollback",
+    "ryoku-version",
+    "ryoku-hook",
+    "ryoku-migrate",
+    "boot.sh (online bootstrap)"
+  ]
+}

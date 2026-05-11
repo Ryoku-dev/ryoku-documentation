@@ -1,0 +1,74 @@
+---
+title: "Ryoku Arch themes: all 19 built-in options explained"
+description: "Ryoku ships 19 first-class themes that simultaneously update your terminals, Waybar, Hyprland borders, notifications, lock screen, VS Code, btop, and more."
+---
+
+Ryoku's theme system treats your entire desktop as a single visual unit. When you switch themes, Ryoku re-renders every surface at once — terminals, the status bar, window borders, notification styling, the lock screen, and application-level integrations — so nothing is left behind in the old palette.
+
+## What gets themed
+
+A single theme change updates all of the following surfaces simultaneously:
+
+| Surface | What changes |
+|---|---|
+| **Alacritty, Ghostty, Kitty** | Full 16-color terminal palette, cursor, selection colors |
+| **Waybar** | Status bar background, foreground, and accent colors |
+| **Hyprland** | Active and inactive border colors, window decoration colors |
+| **Mako** | Notification background, foreground, border, and urgency colors |
+| **hyprlock** | Lock screen background and widget colors |
+| **tofi / walker** | Launcher background, text, and selection colors |
+| **btop** | System monitor color palette |
+| **VS Code** | Editor theme (via extension mapping) |
+| **Obsidian** | CSS snippet for vault theming |
+| **Chromium** | Browser accent color |
+| **SwayOSD** | On-screen display styling for volume and brightness |
+| **Quickshell** | Desktop frame/border color binding |
+| **GNOME / GTK** | Icon theme and color scheme (light/dark) |
+| **Keyboard RGB** | Per-key RGB color on supported hardware (ASUS ROG, Framework 16) |
+| **Wallpaper** | Cycles to the next background associated with the theme |
+
+## The 19 built-in themes
+
+<CardGroup cols={2}>
+  <Card title="Dark themes" icon="moon">
+    | Name | Slug |
+    |---|---|
+    | Catppuccin | `catppuccin` |
+    | Ethereal | `ethereal` |
+    | Everforest | `everforest` |
+    | Gruvbox | `gruvbox` |
+    | Hackerman | `hackerman` |
+    | Kanagawa | `kanagawa` |
+    | Lumon | `lumon` |
+    | Matte Black | `matte-black` |
+    | Miasma | `miasma` |
+    | Nord | `nord` |
+    | Osaka Jade | `osaka-jade` |
+    | Retro 82 | `retro-82` |
+    | Ristretto | `ristretto` |
+    | Rose Piné | `rose-pine` |
+    | Tokyo Night | `tokyo-night` |
+    | Vantablack | `vantablack` |
+  </Card>
+  <Card title="Light themes" icon="sun">
+    | Name | Slug |
+    |---|---|
+    | Catppuccin Latte | `catppuccin-latte` |
+    | Flexoki Light | `flexoki-light` |
+    | White | `white` |
+  </Card>
+</CardGroup>
+
+## Lockscreen and SDDM themes
+
+Fresh installs ship with the bundled `pixel-rainyroom` SDDM greeter so the ISO works fully offline. Optional extra greeter and lockscreen themes are available via [qylock](https://github.com/Darkkal44/qylock) by Darkkal44:
+
+```bash
+ryoku-install-qylock
+```
+
+Run without arguments for an interactive picker, or pass `--theme <name>` to install a specific greeter non-interactively.
+
+<Tip>
+Every theme command shares the `ryoku-theme-` prefix. Type `ryoku-theme-` and press Tab to see all available theme commands without leaving the terminal.
+</Tip>

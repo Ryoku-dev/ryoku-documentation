@@ -1,0 +1,136 @@
+---
+title: "Install Ryoku Arch on your machine from ISO or web"
+description: "Install Ryoku Arch using the online bootstrap or a bootable ISO. Covers Intel, AMD, NVIDIA, Apple Silicon, hybrid GPU, and Broadcom Wi-Fi hardware."
+---
+
+Ryoku Arch offers two installation paths: an online bootstrap that fetches the latest source directly from GitHub, and an offline ISO you can boot from a USB drive. Both paths run the same installer under the hood and end at the same configured Hyprland session. Choose the method that fits your situation.
+
+<Warning>
+  Ryoku Arch is **pre-alpha** software. Do not install it on a machine you depend on for daily work. The ISO installs cleanly in a fresh VM and on select real hardware, but you may encounter rough edges.
+</Warning>
+
+## Hardware support
+
+Ryoku installs offline on most modern systems. The offline ISO bundles GPU drivers, kernel modules, and hardware-detection scripts so the installer can configure your hardware without a network connection.
+
+| Hardware | Offline support | Notes |
+|---|---|---|
+| Intel (integrated & discrete) | Yes | Video acceleration drivers bundled |
+| AMD (integrated & discrete) | Yes | Vulkan and video acceleration drivers bundled |
+| NVIDIA (open & legacy) | Yes | `nvidia-open-dkms` and `nvidia-580xx-dkms` bundled |
+| Hybrid GPU (NVIDIA + Intel/AMD) | Yes | `ryoku-hw-hybrid-gpu` handles switching |
+| Apple Silicon (Asahi) | Yes | Asahi kernel and drivers bundled |
+| Broadcom Wi-Fi | Yes | `broadcom-wl` bundled |
+| Apple T2 Macs | **Needs network** | T2 stack requires a full kernel compile; not in offline bundle |
+| Intel Panther Lake | **Needs network** | `linux-ptl` requires a full kernel compile; not in offline bundle |
+
+<Info>
+  The full hardware matrix and driver list is in [`docs/iso-build-recipe.md`](https://github.com/neur0map/ryoku-arch/blob/main/docs/iso-build-recipe.md) in the repository.
+</Info>
+
+## Choose your installation method
+
+<Tabs>
+  <Tab title="Online bootstrap">
+    The online bootstrap is the fastest way to install Ryoku on a machine that already has an internet connection and a minimal Arch Linux base. It clones the repository, checks out the requested branch, and runs the installer in one step.
+
+    <Steps>
+      <Step title="Open a terminal on your Arch system">
+        You need a working Arch Linux environment with `bash`, `curl`, and `git` available. The bootstrap installs `git` via pacman if it is missing.
+      </Step>
+
+      <Step title="Run the bootstrap command">
+        Paste this into your terminal and press Enter:
+
+        ```bash
+        bash <(curl -s https://raw.githubusercontent.com/neur0map/ryoku-arch/main/boot.sh)
+        ```
+
+        The installer prints the Ryoku kanji wordmark, seeds your mirrorlist, clones the repository to `~/.local/share/ryoku`, and immediately begins the install phases.
+      </Step>
+
+      <Step title="Pin a specific branch (optional)">
+        To install from a branch other than `main`, set `RYOKU_REF` before running the command:
+
+        ```bash
+        RYOKU_REF=dev bash <(curl -s https://raw.githubusercontent.com/neur0map/ryoku-arch/main/boot.sh)
+        ```
+      </Step>
+
+      <Step title="Wait for the installer to finish">
+        The installer runs five phases in sequence: preflight, packaging, config, login, and post-install. The packaging phase takes the longest. Do not interrupt it.
+
+        When the installer finishes it writes a completion marker and reboots automatically.
+      </Step>
+
+      <Step title="Log in at the SDDM greeter">
+        After reboot you land at the `pixel-rainyroom` SDDM greeter. Enter your password to start the Hyprland session.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="ISO (offline)">
+    The Ryoku ISO is a fully offline installer. It boots a live Arch environment, runs a graphical configurator to collect your settings, and installs to disk without touching the internet. Use this method for air-gapped setups or when you want a clean install from scratch.
+
+    <Steps>
+      <Step title="Download the ISO">
+        Download the latest Ryoku ISO from the [releases page](https://github.com/neur0map/ryoku-arch/releases).
+      </Step>
+
+      <Step title="Write the ISO to a USB drive">
+        Replace `/dev/sdX` with your USB drive's device path. This command erases all data on the drive.
+
+        ```bash
+        dd if=ryoku-arch.iso of=/dev/sdX bs=4M status=progress oflag=sync
+        ```
+
+        <Warning>
+          Double-check the device path before running `dd`. Writing to the wrong device will erase that drive's data.
+        </Warning>
+      </Step>
+
+      <Step title="Boot from the USB drive">
+        Insert the USB drive, restart your machine, and select the USB device from your firmware's boot menu. Ryoku boots via Limine (UEFI) or SYSLINUX (BIOS).
+      </Step>
+
+      <Step title="Complete the configurator">
+        The live environment launches a graphical configurator on `tty1`. Enter your username, password, locale, timezone, and target disk. The configurator writes your choices to a JSON file and hands off to `archinstall`.
+      </Step>
+
+      <Step title="Wait for the installer to complete">
+        `archinstall` partitions and formats your disk, installs the base system from the offline mirror, then runs the Ryoku install phases inside a chroot. The install finishes by writing a completion marker and rebooting automatically.
+
+        <Info>
+          You will see messages like `detected chroot env, skipping` and `kernel cmdline is not available` during the chroot phase. These are expected and harmless — the bootloader is configured correctly on the installed disk after chroot exits.
+        </Info>
+      </Step>
+
+      <Step title="Log in at the SDDM greeter">
+        After reboot you land at the `pixel-rainyroom` SDDM greeter. Enter your password to start the Hyprland session.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Migrating from Omarchy
+
+If Ryoku detects an existing Omarchy installation on your system, it takes two protective steps before overwriting anything:
+
+1. **Snapshots** — If `snapper` is installed, the bootstrap creates a `pre-ryoku-migration` snapshot of both the root and home subvolumes. The snapshot IDs are saved to `~/.local/state/ryoku/migration-state.txt`.
+2. **Archive** — The existing `~/.local/share/omarchy` clone is moved to `~/.local/share/ryoku.migrated-<timestamp>`, preserving your git history and any local commits.
+
+If you want to revert to Omarchy after installing Ryoku, run:
+
+```bash
+ryoku-rollback
+```
+
+Or open the Ryoku menu and navigate to **Update > Rollback**.
+
+<Note>
+  Rollback requires `snapper` and a Btrfs filesystem with configured subvolumes. If your system does not meet those requirements, the bootstrap prints a warning and continues without creating a rollback point.
+</Note>
+
+## After installation
+
+Once you are at the Hyprland desktop, head to the [quickstart guide](/quickstart) to set your first theme, explore the keybindings, and run your first system update.

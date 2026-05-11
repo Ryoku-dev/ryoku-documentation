@@ -1,0 +1,93 @@
+---
+title: "Install and remove packages with ryoku-pkg commands"
+description: "The ryoku-pkg-* commands wrap pacman and yay so you can install, remove, and check packages with one consistent interface across Arch repos and the AUR."
+---
+
+Ryoku's `pkg-*` commands give you a consistent interface over pacman and the AUR without requiring you to remember which helper to call. `ryoku-pkg-add` tries pacman first and falls back to yay for AUR packages. The check commands (`ryoku-pkg-present`, `ryoku-pkg-missing`) return exit codes designed for use in scripts, so other Ryoku commands build on them internally.
+
+## Install packages
+
+### `ryoku-pkg-add`
+
+Install one or more packages. If the packages are already installed, the command does nothing and exits successfully. Ryoku scripts use this internally so that install operations are always idempotent.
+
+```bash
+ryoku-pkg-add neovim
+ryoku-pkg-add git curl wget
+```
+
+<Note>
+  `ryoku-pkg-add` calls `pacman -S --noconfirm --needed` under the hood. If pacman cannot find the package (for example, an AUR-only package like `yay`), the install will fail. For AUR-specific packages, use `ryoku-pkg-aur-add` instead.
+</Note>
+
+### `ryoku-pkg-aur-add`
+
+Install one or more packages from the AUR using `yay`. Like `ryoku-pkg-add`, it skips packages that are already installed.
+
+```bash
+ryoku-pkg-aur-add yay
+ryoku-pkg-aur-add zen-browser-bin
+```
+
+<Warning>
+  `ryoku-pkg-aur-add` requires `yay` to be installed. On offline ISO installs, yay bootstrapping is deferred to the first `ryoku-update` run after you connect to the network.
+</Warning>
+
+### `ryoku-pkg-install`
+
+Open an interactive fuzzy-finder TUI to browse and install packages from the Arch official repositories. Use `Tab` to multi-select packages before confirming.
+
+```bash
+ryoku-pkg-install
+```
+
+The preview pane shows the full `pacman -Sii` description for each highlighted package. Press `Alt+P` to toggle it. Use `Alt+J`/`Alt+K` to scroll the preview, `Alt+U`/`Alt+D` to page through it.
+
+## Remove packages
+
+### `ryoku-pkg-drop`
+
+Remove one or more packages. If a package is not installed, the command silently does nothing. Uses `pacman -Rns` to also remove unused dependencies and configuration files.
+
+```bash
+ryoku-pkg-drop neovim
+ryoku-pkg-drop vim nano
+```
+
+## Check package state
+
+Use these commands in scripts and conditionals to query whether packages are present without triggering any installs.
+
+### `ryoku-pkg-present`
+
+Exits `0` (success) if **all** named packages are installed. Exits `1` if any are missing.
+
+```bash
+ryoku-pkg-present docker && echo "docker is installed"
+ryoku-pkg-present git curl wget && echo "all build deps present"
+```
+
+### `ryoku-pkg-missing`
+
+Exits `0` (success) if **any** of the named packages are missing. Exits `1` if all packages are already installed.
+
+```bash
+if ryoku-pkg-missing neovim; then
+  echo "neovim is not installed"
+fi
+```
+
+<Info>
+  `ryoku-pkg-missing` and `ryoku-pkg-present` are the canonical way to guard installs in Ryoku scripts and hooks. Using them keeps install operations idempotent and avoids redundant pacman calls.
+</Info>
+
+## Quick reference
+
+| Command | What it does |
+|---|---|
+| `ryoku-pkg-add <pkg...>` | Install from official repos; skip if already present |
+| `ryoku-pkg-aur-add <pkg...>` | Install from the AUR via yay; skip if already present |
+| `ryoku-pkg-install` | Interactive fuzzy-finder TUI to browse and install packages |
+| `ryoku-pkg-drop <pkg...>` | Remove packages; silent no-op if not installed |
+| `ryoku-pkg-present <pkg...>` | Exit 0 if all packages are installed |
+| `ryoku-pkg-missing <pkg...>` | Exit 0 if any package is missing |

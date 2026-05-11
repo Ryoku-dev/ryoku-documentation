@@ -1,0 +1,94 @@
+---
+title: "Ryoku Arch configuration: what you can safely change"
+description: "An overview of every configuration surface in Ryoku Arch — from Hyprland and the shell to themes, hooks, and how to restore shipped defaults safely."
+---
+
+Ryoku Arch ships a complete set of default configuration files that are copied into your home directory at install time. Every file under `~/.config/` and `~/.bashrc` is yours to edit directly — Ryoku never overwrites your changes during an update. When you want to reset a file to its shipped default, the `ryoku-refresh-config` command does that safely, with an automatic backup.
+
+## How configuration is organized
+
+Ryoku's customization surfaces live across three source directories in the Ryoku installation path:
+
+- **`config/`** — files copied directly into `~/.config/` at install. These are the primary user-facing config files: Hyprland, terminal emulators, Waybar, and more.
+- **`default/`** — shell defaults, system overrides, and theme templates that Ryoku manages but exposes for extension. Your `~/.bashrc` points into this layer.
+- **`themes/`** — color payloads for each of the 19 shipped themes (e.g. `tokyo-night`, `catppuccin`, `nord`). Themes are applied with `ryoku-theme-set`.
+
+## Restoring a default config
+
+If you break a config or want to start fresh, use `ryoku-refresh-config` with the path relative to `~/.config/`:
+
+```bash
+ryoku-refresh-config hypr/hyprland.conf
+```
+
+If the file already exists, it is backed up with a timestamp before the default is written:
+
+```
+Replaced ~/.config/hypr/hyprland.conf with new Ryoku default.
+Saved backup as ~/.config/hypr/hyprland.conf.bak.1753817951.
+```
+
+If the file is identical to the default, no backup is created.
+
+<Note>
+Files under `~/.local/share/ryoku/default/` are Ryoku-managed and updated automatically. Do not edit them directly — your changes will be lost on the next update. Instead, override them from your user-level config files (e.g. `~/.config/hypr/bindings.conf` overrides `~/.local/share/ryoku/default/hypr/bindings/`).
+</Note>
+
+## Commonly customized config files
+
+| File | Path | What it controls |
+|------|------|-----------------|
+| `hyprland.conf` | `~/.config/hypr/hyprland.conf` | Top-level Hyprland compositor config |
+| `bindings.conf` | `~/.config/hypr/bindings.conf` | Your application keybinds |
+| `input.conf` | `~/.config/hypr/input.conf` | Keyboard layout, repeat rate, touchpad, compose key |
+| `looknfeel.conf` | `~/.config/hypr/looknfeel.conf` | Gaps, borders, animations, window rounding |
+| `monitors.conf` | `~/.config/hypr/monitors.conf` | Monitor layout, scale, and rotation |
+| `hypridle.conf` | `~/.config/hypr/hypridle.conf` | Idle timeouts for screensaver, lock, display sleep |
+| `autostart.conf` | `~/.config/hypr/autostart.conf` | Autostart apps added on top of Ryoku defaults |
+| `waybar/config.jsonc` | `~/.config/waybar/config.jsonc` | Waybar modules and bar layout |
+| `waybar/style.css` | `~/.config/waybar/style.css` | Waybar visual styling |
+| `alacritty/alacritty.toml` | `~/.config/alacritty/alacritty.toml` | Alacritty terminal behavior and font |
+| `kitty/kitty.conf` | `~/.config/kitty/kitty.conf` | Kitty terminal behavior and font |
+| `ghostty/config` | `~/.config/ghostty/config` | Ghostty terminal behavior and font |
+| `starship.toml` | `~/.config/starship.toml` | Shell prompt layout and Git status styling |
+| `fontconfig/fonts.conf` | `~/.config/fontconfig/fonts.conf` | Font fallback and system-wide font overrides |
+| `bashrc` | `~/.bashrc` | Shell entrypoint — add your own aliases and exports here |
+| `tmux/tmux.conf` | `~/.config/tmux/tmux.conf` | Tmux keybinds and session behavior |
+
+## Key configuration areas
+
+<CardGroup cols={2}>
+  <Card title="Hyprland" icon="layout-grid" href="/configuration/hyprland">
+    Customize keybinds, monitor layout, input devices, idle timeouts, and the look and feel of your window manager.
+  </Card>
+  <Card title="Hooks" icon="webhook" href="/configuration/hooks">
+    Run your own scripts automatically when themes change, fonts change, the system updates, or battery is low.
+  </Card>
+  <Card title="Hardware" icon="cpu" href="/configuration/hardware">
+    Detect your hardware, switch GPU modes, set up fingerprint or FIDO2 auth, and configure power features.
+  </Card>
+</CardGroup>
+
+## Shell configuration
+
+Your `~/.bashrc` is the entry point for shell customization. Ryoku's defaults (aliases, functions, environment variables, and shell options) are loaded via `~/.local/share/ryoku/default/bash/rc`. Add your own exports, aliases, and functions after that line:
+
+```bash
+# ~/.bashrc
+
+# All the default Ryoku aliases and functions
+# (don't mess with these directly, just overwrite them here!)
+source ~/.local/share/ryoku/default/bash/rc
+
+# Add your own exports, aliases, and functions here.
+alias p='python'
+export EDITOR=nvim
+```
+
+<Tip>
+Ryoku ships useful aliases out of the box — `ls` is aliased to `eza`, `cd` uses zoxide for smart directory jumping, and `c` opens OpenCode. Run `alias` in your terminal to see what's active.
+</Tip>
+
+## Theme templates
+
+Every shipped theme renders color variables into config files for your terminal, Waybar, lock screen, and more. If you want to customize how a themed config is generated, you can override any built-in template by creating a file in `~/.config/ryoku/themed/`. User templates take priority over the built-in defaults. See the [hooks page](/configuration/hooks) for details on user templates and the `theme-set` hook.

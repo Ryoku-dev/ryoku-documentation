@@ -1,0 +1,185 @@
+---
+title: "Update Ryoku Arch: packages, migrations, and rollbacks"
+description: "How to run ryoku-update, check for changes, take snapshots, switch channels, and use the migration system to keep your Ryoku Arch install current."
+---
+
+Ryoku has a single entry point for keeping your system current: `ryoku-update`. Running it pulls the latest Ryoku scripts from the repository, runs any pending one-shot migration scripts, upgrades system and AUR packages, and refreshes keyrings and firmware. All of these steps happen in one command, in the right order, with sleep and suspend blocked for the duration.
+
+<Warning>
+Before any major update or configuration change, take a btrfs snapshot. If something goes wrong, you can restore to the pre-update state without reinstalling.
+
+```bash
+ryoku-snapshot create
+```
+</Warning>
+
+---
+
+## Standard update flow
+
+<Steps>
+  <Step title="Check whether an update is available">
+    Run `ryoku-update-available` to compare your local version tag against the latest tag on the remote. This is what the Ryoku update indicator in Waybar calls.
+
+    ```bash
+    ryoku-update-available
+    ```
+
+    It exits `0` if an update is available and `1` if you are already up to date. To reset the "update available" notification after dismissing it without updating:
+
+    ```bash
+    ryoku-update-available-reset
+    ```
+  </Step>
+  <Step title="Take a snapshot">
+    Create a btrfs snapshot of all configured snapper volumes before updating. The `ryoku-update` command does this automatically, but you can do it manually first for extra confidence.
+
+    ```bash
+    ryoku-snapshot create
+    ```
+
+    The snapshot is labeled with the current Ryoku version string.
+  </Step>
+  <Step title="Run the full update">
+    ```bash
+    ryoku-update
+    ```
+
+    The command prompts for confirmation, then runs every update step in sequence. Pass `-y` to skip the confirmation prompt (useful in scripts):
+
+    ```bash
+    ryoku-update -y
+    ```
+
+    <Note>
+    If your battery is below 25% and AC power is not connected, `ryoku-update` will refuse to run. Connect your charger before updating on a laptop.
+    </Note>
+  </Step>
+</Steps>
+
+---
+
+## What `ryoku-update` does
+
+When you run `ryoku-update`, the following steps happen in order:
+
+1. Blocks sleep, suspend, idle, and lid-close for the duration of the update.
+2. Logs the entire session to `/tmp/ryoku-update.log` for later review.
+3. Checks battery level and refuses to proceed below 25% without AC power.
+4. Prompts for confirmation (skipped with `-y`).
+5. Takes a btrfs snapshot via `ryoku-snapshot create`.
+6. Pulls the latest Ryoku scripts from the git remote via `ryoku-update-git`.
+7. Runs `ryoku-update-perform`, which runs in sequence:
+   - `ryoku-migrate`: applies any pending migration scripts.
+   - `ryoku-update-system-pkgs`: pacman full system upgrade.
+   - `ryoku-update-aur-pkgs`: upgrades AUR packages.
+   - `ryoku-update-keyring`: refreshes the Arch Linux keyring.
+   - `ryoku-update-firmware`: checks for firmware updates via `fwupdmgr`.
+   - Orphan package checks and cleanup.
+
+---
+
+## Targeted update commands
+
+Run individual update steps directly when you need to update only one part of the system:
+
+```bash
+ryoku-update-system-pkgs    # pacman full upgrade only
+ryoku-update-aur-pkgs       # AUR packages only
+ryoku-update-keyring        # Arch Linux keyring only
+ryoku-update-firmware       # firmware only (via fwupdmgr)
+```
+
+---
+
+## The migration system
+
+<Note>
+Migrations are one-shot upgrade scripts that bring existing installs in line with the current Ryoku version. Each migration runs exactly once per machine and is never repeated, so they are safe to apply idempotently. If a migration fails, you are prompted to skip it and continue.
+</Note>
+
+Migrations live in `migrations/` inside the Ryoku repository, named by Unix timestamp so they run in chronological order. When `ryoku-update` pulls new commits, any migrations you have not yet applied run automatically during the update.
+
+To apply pending migrations manually without running the full update:
+
+```bash
+ryoku-migrate
+```
+
+Applied migrations are tracked in `~/.local/state/ryoku/migrations/`. Skipped migrations are recorded separately under `~/.local/state/ryoku/migrations/skipped/`. You can re-run a skipped migration by deleting its marker file and running `ryoku-migrate` again.
+
+---
+
+## Checking your current version
+
+```bash
+ryoku-version            # current version string (pre-alpha + git tip)
+ryoku-version-branch     # current git branch name
+ryoku-version-channel    # current update channel (stable, rc, or edge)
+```
+
+---
+
+## Snapshots and rollback
+
+Ryoku uses btrfs snapshots via `snapper` to give you a rollback path before risky changes.
+
+### Create a snapshot
+
+```bash
+ryoku-snapshot create
+```
+
+This creates a numbered snapshot on every snapper-configured volume (typically `/` and `/home`), labeled with the current Ryoku version.
+
+### Restore from a snapshot
+
+```bash
+ryoku-snapshot restore
+```
+
+This calls `limine-snapper-restore`, which presents a menu of available snapshots at boot time so you can select the one to restore to.
+
+### Roll back a migration-based install
+
+If you migrated to Ryoku from Omarchy and need to revert to the pre-migration state, `ryoku-rollback` restores the snapshots that were taken automatically before the migration ran:
+
+```bash
+ryoku-rollback
+```
+
+<Warning>
+`ryoku-rollback` permanently reverts `/` and `/home` to the pre-migration state. Any files written to those paths after the snapshot was taken will be lost. The command requires confirmation before proceeding and reboots immediately after queueing the rollback.
+</Warning>
+
+---
+
+## Switching channels and branches
+
+Ryoku supports three update channels:
+
+| Channel | Description |
+|---|---|
+| `stable` | Default. Tagged releases only. |
+| `rc` | Release candidates. More recent, less tested. |
+| `edge` | Git tip. Newest changes, least stable. |
+
+Switch channels with:
+
+```bash
+ryoku-channel-set stable
+ryoku-channel-set rc
+ryoku-channel-set edge
+```
+
+Switch git branches directly with:
+
+```bash
+ryoku-branch-set main
+```
+
+Check the current channel:
+
+```bash
+ryoku-version-channel
+```

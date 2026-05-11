@@ -1,0 +1,68 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Ryoku Arch",
+  "theme": "aspen",
+  "colors": {
+    "primary": "#94cb04",
+    "light": "#545454"
+  },
+  "favicon": "https://media.brand.dev/288cc7c4-5cef-4376-950b-bdf0083eedae.png",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/neur0map/ryoku-arch"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Themes",
+            "pages": [
+              "themes/overview",
+              "themes/switching",
+              "themes/custom"
+            ]
+          },
+          {
+            "group": "Commands",
+            "pages": [
+              "commands/overview",
+              "commands/package-management",
+              "commands/system",
+              "commands/desktop"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/overview",
+              "configuration/hyprland",
+              "configuration/hooks",
+              "configuration/hardware"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/security-tooling",
+              "guides/optional-software",
+              "guides/updating",
+              "guides/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

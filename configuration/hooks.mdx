@@ -1,0 +1,226 @@
+---
+title: "Automate actions with Ryoku Arch hooks and extensions"
+description: "Use hook scripts in ~/.config/ryoku/hooks/ to run your own code automatically when themes change, fonts change, the system updates, or battery goes low."
+---
+
+Ryoku Arch exposes a hook system that lets you run your own shell scripts at specific system events. Hooks live in `~/.config/ryoku/hooks/` and are called automatically by Ryoku commands at the right moment. Each hook is a plain executable shell script — create it from the included sample, make it executable, and Ryoku does the rest.
+
+## Available hooks
+
+<AccordionGroup>
+  <Accordion title="theme-set — runs after ryoku-theme-set">
+    Called every time you change your theme with `ryoku-theme-set`. The theme slug is passed as `$1` (e.g. `tokyo-night`, `catppuccin`, `rose-pine`).
+
+    **Sample location:** `~/.config/ryoku/hooks/theme-set.sample`
+
+    **Use it to:** notify yourself of the new theme, apply theme-specific settings to tools Ryoku doesn't manage, or trigger a reload in another application.
+
+    ```bash
+    #!/bin/bash
+
+    # $1 = the theme slug that was just applied (e.g. tokyo-night)
+    notify-send -u low "Theme changed" "Now using: $1"
+    ```
+  </Accordion>
+
+  <Accordion title="font-set — runs after ryoku-font-set">
+    Called every time you change your font with `ryoku-font-set`. The font slug is passed as `$1`.
+
+    **Sample location:** `~/.config/ryoku/hooks/font-set.sample`
+
+    **Use it to:** reload applications that don't pick up font changes automatically, or log font changes.
+
+    ```bash
+    #!/bin/bash
+
+    # $1 = the font name that was just applied
+    notify-send -u low "Font changed" "Now using: $1"
+    ```
+  </Accordion>
+
+  <Accordion title="post-update — runs after ryoku-update">
+    Called after a Ryoku system update completes successfully.
+
+    **Sample location:** `~/.config/ryoku/hooks/post-update.sample`
+
+    **Use it to:** notify yourself that an update finished, run additional package installs, or trigger a system check.
+
+    ```bash
+    #!/bin/bash
+
+    notify-send -u low "Update complete" "Your system is now up to date"
+    ```
+  </Accordion>
+
+  <Accordion title="battery-low — runs when battery is low">
+    Called when the battery monitor service fires a low-battery notification. The current battery percentage is passed as `$1`.
+
+    **Sample location:** `~/.config/ryoku/hooks/battery-low.sample`
+
+    **Use it to:** play a sound, send a more prominent notification, or trigger a power-saving action.
+
+    ```bash
+    #!/bin/bash
+
+    # $1 = current battery percentage
+    SOUND_FILE="/usr/share/sounds/freedesktop/stereo/dialog-warning.oga"
+
+    if ryoku-cmd-present mpv && [[ -f $SOUND_FILE ]]; then
+      mpv --no-video "$SOUND_FILE" >/dev/null 2>&1
+    fi
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Setting up a hook
+
+<Steps>
+  <Step title="Copy the sample file">
+    Each hook ships as a `.sample` file. Copy it to activate it:
+
+    ```bash
+    cp ~/.config/ryoku/hooks/theme-set.sample ~/.config/ryoku/hooks/theme-set
+    ```
+
+    Do the same for any hook you want to enable — remove the `.sample` extension.
+  </Step>
+
+  <Step title="Make it executable">
+    Ryoku will not run a hook script unless it is executable:
+
+    ```bash
+    chmod +x ~/.config/ryoku/hooks/theme-set
+    ```
+  </Step>
+
+  <Step title="Edit the script">
+    Open the hook in your editor and add your logic. The sample files include comments explaining what arguments are available:
+
+    ```bash
+    helix ~/.config/ryoku/hooks/theme-set
+    ```
+  </Step>
+
+  <Step title="Test it">
+    Trigger the relevant Ryoku command to confirm your hook runs:
+
+    ```bash
+    ryoku-theme-set tokyo-night
+    ```
+
+    If the hook exits non-zero, Ryoku logs the failure but continues normally.
+  </Step>
+</Steps>
+
+## Example: notify on theme change
+
+This hook sends a desktop notification every time you switch themes:
+
+```bash
+#!/bin/bash
+
+# ~/.config/ryoku/hooks/theme-set
+
+notify-send -u low "Theme changed" "Now using: $1"
+```
+
+## Example: run a script after updates
+
+This hook restarts a background service and sends a notification after every Ryoku update:
+
+```bash
+#!/bin/bash
+
+# ~/.config/ryoku/hooks/post-update
+
+# Restart your custom background daemon after updates
+systemctl --user restart my-daemon.service
+
+notify-send -u low "Ryoku update complete" "System is up to date. Daemon restarted."
+```
+
+## Menu customization — `extensions/menu.sh`
+
+Beyond hooks, you can override parts of the `ryoku-menu` (the application launcher and system menu) by editing `~/.config/ryoku/extensions/menu.sh`. This file is sourced by `ryoku-menu` at startup, so any function you define here replaces the corresponding built-in menu function.
+
+```bash
+# ~/.config/ryoku/extensions/menu.sh
+
+# Override the system submenu with a minimal version
+show_system_menu() {
+  case $(menu "System" "  Lock\n󰐥  Shutdown") in
+  *Lock*)     ryoku-lock-screen ;;
+  *Shutdown*) ryoku-system-shutdown ;;
+  *)          back_to show_main_menu ;;
+  esac
+}
+
+# Override the about screen to use zsh instead of bash
+show_about() {
+  exec ryoku-launch-or-focus-tui "zsh -c 'fastfetch; read -k 1'"
+}
+```
+
+<Warning>
+Menu functions you override here will not receive updates when Ryoku ships changes to those menu sections. After a `ryoku-update`, review the `ryoku-menu` command to check whether any overridden functions need updating to match the new upstream implementation.
+</Warning>
+
+## User theme templates — `themed/`
+
+Ryoku renders theme colors into config files for your terminals, Waybar, lock screen, and more using template files. If you want to customize how a themed config is generated — or add theming support for an app Ryoku doesn't cover — create a template in `~/.config/ryoku/themed/`.
+
+User templates take priority over Ryoku's built-in templates. To create one, copy the sample and rename it:
+
+```bash
+cp ~/.config/ryoku/themed/alacritty.toml.tpl.sample \
+   ~/.config/ryoku/themed/alacritty.toml.tpl
+```
+
+Templates use `{{ variable }}` placeholders that are replaced with your current theme's colors when you run `ryoku-theme-set`:
+
+```toml
+# ~/.config/ryoku/themed/alacritty.toml.tpl
+
+[colors.primary]
+background = "{{ background }}"
+foreground = "{{ foreground }}"
+
+[colors.cursor]
+text = "{{ background }}"
+cursor = "{{ cursor }}"
+
+[colors.normal]
+black   = "{{ color0 }}"
+red     = "{{ color1 }}"
+green   = "{{ color2 }}"
+yellow  = "{{ color3 }}"
+blue    = "{{ color4 }}"
+magenta = "{{ color5 }}"
+cyan    = "{{ color6 }}"
+white   = "{{ color7 }}"
+```
+
+### Available template variables
+
+| Variable | Description |
+|----------|-------------|
+| `{{ background }}` | Main background color (e.g. `#1a1b26`) |
+| `{{ foreground }}` | Main text color |
+| `{{ cursor }}` | Cursor color |
+| `{{ accent }}` | Theme accent/highlight color |
+| `{{ selection_background }}` | Selection highlight background |
+| `{{ selection_foreground }}` | Selection highlight foreground |
+| `{{ color0 }}` – `{{ color15 }}` | Standard 16-color terminal palette |
+
+**Modifiers** strip or reformat the hex value:
+
+| Modifier | Output example |
+|----------|---------------|
+| `{{ background_strip }}` | `1a1b26` (no `#` prefix) |
+| `{{ background_rgb }}` | `26,27,38` (decimal RGB) |
+
+Apply modifiers by appending `_strip` or `_rgb` to any variable name. Re-apply your current theme after editing a template to see the changes:
+
+```bash
+ryoku-theme-set $(ryoku-theme-current)
+```

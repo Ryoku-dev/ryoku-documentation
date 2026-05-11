@@ -1,0 +1,219 @@
+---
+title: "Create and apply a custom color theme in Ryoku Arch"
+description: "Define your own color palette in a colors.toml file, override any themed template, and run a shell hook after every theme change to extend theme behavior."
+---
+
+Every Ryoku theme is a directory containing a `colors.toml` file and optional overrides for specific surfaces. The simplest way to build a custom theme is to copy an existing one and adjust the color values. Ryoku applies your theme through a template engine that substitutes color tokens into config files for every themed application.
+
+## Theme file structure
+
+A theme lives at `themes/<name>/` inside the Ryoku directory, or at `~/.config/ryoku/themes/<name>/` for user-installed themes. The minimum requirement is a single file:
+
+```
+~/.config/ryoku/themes/mytheme/
+└── colors.toml
+```
+
+You can also add surface-specific overrides alongside `colors.toml`:
+
+```
+~/.config/ryoku/themes/mytheme/
+├── colors.toml          # required — color token definitions
+├── icons.theme          # optional — GNOME icon theme selection
+├── vscode.json          # optional — VS Code extension/theme mapping
+├── btop.theme           # optional — btop palette override
+├── waybar.css           # optional — Waybar CSS override
+├── hyprland.conf        # optional — Hyprland border/window override
+├── light.mode           # optional — marker that activates light mode
+└── backgrounds/         # optional — wallpapers for this theme
+    └── wallpaper.jpg
+```
+
+When both a built-in theme directory and a user theme directory exist for the same name, Ryoku copies the built-in files first and then overlays your user files on top. This means you only need to ship the files you want to change.
+
+## The colors.toml token format
+
+`colors.toml` defines the full color palette for a theme using hex color values. The token names are fixed — Ryoku's template engine looks for these exact keys.
+
+```toml
+accent = "#7aa2f7"
+cursor = "#c0caf5"
+foreground = "#a9b1d6"
+background = "#1a1b26"
+selection_foreground = "#c0caf5"
+selection_background = "#7aa2f7"
+
+color0 = "#32344a"
+color1 = "#f7768e"
+color2 = "#9ece6a"
+color3 = "#e0af68"
+color4 = "#7aa2f7"
+color5 = "#ad8ee6"
+color6 = "#449dab"
+color7 = "#787c99"
+color8 = "#444b6a"
+color9 = "#ff7a93"
+color10 = "#b9f27c"
+color11 = "#ff9e64"
+color12 = "#7da6ff"
+color13 = "#bb9af7"
+color14 = "#0db9d7"
+color15 = "#acb0d0"
+```
+
+| Token | Role |
+|---|---|
+| `accent` | Primary accent — used for highlights, borders, and active elements |
+| `background` | Main terminal and surface background |
+| `foreground` | Default text color |
+| `cursor` | Terminal cursor color |
+| `selection_background` | Text selection highlight background |
+| `selection_foreground` | Text selection highlight foreground |
+| `color0`–`color7` | Normal 16-color palette (black, red, green, yellow, blue, magenta, cyan, white) |
+| `color8`–`color15` | Bright variants of the 16-color palette |
+
+## How templates work
+
+Ryoku ships a set of template files at `default/themed/*.tpl`. Each template is a config snippet for one application with `{{ variable }}` placeholders in place of color values:
+
+```toml
+# default/themed/alacritty.toml.tpl (excerpt)
+[colors.primary]
+background = "{{ background }}"
+foreground = "{{ foreground }}"
+
+[colors.cursor]
+text = "{{ background }}"
+cursor = "{{ cursor }}"
+
+[colors.normal]
+black = "{{ color0 }}"
+red   = "{{ color1 }}"
+green = "{{ color2 }}"
+```
+
+When you run `ryoku-theme-set`, Ryoku substitutes each `{{ variable }}` with the matching value from `colors.toml` and writes the rendered file to `~/.config/ryoku/current/theme/`.
+
+### Variable modifiers
+
+Templates support modifiers that transform the hex value before substitution:
+
+| Modifier | Example output | Use case |
+|---|---|---|
+| `{{ background }}` | `#1a1b26` | Standard hex with `#` prefix |
+| `{{ background_strip }}` | `1a1b26` | Hex without `#` prefix |
+| `{{ background_rgb }}` | `26,27,38` | Decimal RGB triple |
+
+### User template overrides
+
+Place a `.tpl` file at `~/.config/ryoku/themed/<filename>.tpl` to override any built-in template. User templates take priority over the defaults shipped with Ryoku.
+
+```bash
+# Override the Alacritty color template
+~/.config/ryoku/themed/alacritty.toml.tpl
+```
+
+This lets you theme applications not included by default, or change how an existing surface renders your colors.
+
+## Create a custom theme
+
+<Steps>
+  <Step title="Create the theme directory">
+    Pick a slug for your theme and create its directory under your Ryoku user config:
+
+    ```bash
+    mkdir -p ~/.config/ryoku/themes/mytheme
+    ```
+  </Step>
+
+  <Step title="Copy a starting palette">
+    Copy `colors.toml` from an existing theme as a baseline. Built-in themes live inside the Ryoku installation directory (typically `~/.local/share/ryoku/`):
+
+    ```bash
+    cp ~/.local/share/ryoku/themes/tokyo-night/colors.toml \
+       ~/.config/ryoku/themes/mytheme/colors.toml
+    ```
+  </Step>
+
+  <Step title="Edit your colors">
+    Open `colors.toml` and replace the hex values with your palette:
+
+    ```bash
+    $EDITOR ~/.config/ryoku/themes/mytheme/colors.toml
+    ```
+
+    At minimum, set `background`, `foreground`, `accent`, `cursor`, `selection_background`, `selection_foreground`, and all 16 `color*` entries.
+  </Step>
+
+  <Step title="Apply the theme">
+    Switch to your new theme to see it rendered across all surfaces:
+
+    ```bash
+    ryoku-theme-set mytheme
+    ```
+  </Step>
+
+  <Step title="Iterate">
+    Edit `colors.toml` and run `ryoku-theme-refresh` to re-apply without retyping the name:
+
+    ```bash
+    ryoku-theme-refresh
+    ```
+  </Step>
+</Steps>
+
+## The theme-set hook
+
+Ryoku runs `~/.config/ryoku/hooks/theme-set` after every successful theme change, passing the theme name as the first argument. Use this hook to run additional commands that Ryoku does not handle natively.
+
+To activate the hook, copy the sample and remove the `.sample` extension:
+
+```bash
+cp ~/.config/ryoku/hooks/theme-set.sample \
+   ~/.config/ryoku/hooks/theme-set
+chmod +x ~/.config/ryoku/hooks/theme-set
+```
+
+Then edit the hook to add your own logic:
+
+```bash
+#!/bin/bash
+
+# $1 is the slug of the theme that was just applied, e.g. "tokyo-night"
+
+# Example: send a desktop notification when the theme changes
+notify-send -u low "Theme changed" "Now using $1"
+
+# Example: write the accent color to a file another tool reads
+grep '^accent' ~/.config/ryoku/current/theme/colors.toml \
+  | cut -d'"' -f2 > ~/.config/ryoku/current/accent.hex
+```
+
+<Note>
+The hook receives the snake-cased theme slug (for example, `tokyo-night`, not `Tokyo Night`). It runs after all built-in surface updates are complete, so you can safely read from `~/.config/ryoku/current/theme/` inside the hook.
+</Note>
+
+<AccordionGroup>
+  <Accordion title="Themed surfaces and their template files">
+    The following templates ship with Ryoku and are rendered on every theme change. Override any of them by placing a file with the same name in `~/.config/ryoku/themed/`.
+
+    | Template file | Rendered output path | Surface |
+    |---|---|---|
+    | `alacritty.toml.tpl` | `current/theme/alacritty.toml` | Alacritty terminal colors |
+    | `ghostty.conf.tpl` | `current/theme/ghostty.conf` | Ghostty terminal colors |
+    | `kitty.conf.tpl` | `current/theme/kitty.conf` | Kitty terminal colors |
+    | `waybar.css.tpl` | `current/theme/waybar.css` | Waybar stylesheet |
+    | `hyprland.conf.tpl` | `current/theme/hyprland.conf` | Hyprland border/color variables |
+    | `hyprlock.conf.tpl` | `current/theme/hyprlock.conf` | Lock screen colors |
+    | `mako.ini.tpl` | `current/theme/mako.ini` | Notification daemon colors |
+    | `tofi.conf.tpl` | `current/theme/tofi.conf` | Launcher colors |
+    | `walker.css.tpl` | `current/theme/walker.css` | Walker launcher CSS |
+    | `btop.theme.tpl` | `current/theme/btop.theme` | btop color palette |
+    | `obsidian.css.tpl` | `current/theme/obsidian.css` | Obsidian CSS snippet |
+    | `chromium.theme.tpl` | `current/theme/chromium.theme` | Chromium accent tuple |
+    | `swayosd.css.tpl` | `current/theme/swayosd.css` | SwayOSD stylesheet |
+    | `quickshell-colors.qml.tpl` | `current/theme/quickshell-colors.qml` | Quickshell color singleton |
+    | `keyboard.rgb.tpl` | `current/theme/keyboard.rgb` | Keyboard RGB (supported hardware) |
+    | `hyprland-preview-share-picker.css.tpl` | `current/theme/hyprland-preview-share-picker.css` | Screen-share picker CSS |
+  </Accordion>
+</AccordionGroup>

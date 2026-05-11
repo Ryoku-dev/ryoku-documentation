@@ -1,0 +1,61 @@
+---
+title: "Ryoku Arch command reference: all ryoku-* prefixes"
+description: "Every Ryoku action lives under a ryoku-* command. The sub-prefix encodes intent, so tab-completion alone lets you explore the full 230+ command surface."
+---
+
+Ryoku exposes more than 230 commands, all sharing the `ryoku-` prefix. The word after that prefix tells you what category of action you're about to run — package operations, desktop toggles, hardware detection, and so on — before you even finish typing. You don't need to memorize a manual; just type `ryoku-` and press Tab.
+
+## Prefix reference
+
+Each prefix maps to a distinct class of behavior. The table below lists every prefix Ryoku uses, what it does, and a representative example.
+
+| Prefix | Purpose | Example |
+|---|---|---|
+| `cmd-` | Utilities and command-existence checks | `ryoku-cmd-screenshot` |
+| `pkg-` | Package management (pacman & AUR) | `ryoku-pkg-add docker` |
+| `hw-` | Hardware detection (exit-code friendly) | `ryoku-hw-asus-rog` |
+| `refresh-` | Copy a default config to `~/.config` | `ryoku-refresh-config hypr/hyprlock.conf` |
+| `restart-` | Restart a desktop component | `ryoku-restart-waybar` |
+| `launch-` | Open applications | `ryoku-launch-editor` |
+| `install-` | Install optional software | `ryoku-install-steam` |
+| `setup-` | Interactive setup wizards | `ryoku-setup-user` |
+| `toggle-` | Flip features on or off | `ryoku-toggle-nightlight` |
+| `theme-` | Theme management | `ryoku-theme-set tokyo-night` |
+| `update-` | Update system components | `ryoku-update` |
+
+<Tip>
+  Type `ryoku-` in your terminal and press Tab twice to see every available command. The prefix narrows the list further: `ryoku-pkg-` Tab shows all package commands, `ryoku-toggle-` Tab shows all toggles, and so on.
+</Tip>
+
+## How commands are structured
+
+Commands follow a consistent `ryoku-<prefix>-<action>` shape. The prefix encodes the domain; the action describes what happens within that domain. For example:
+
+- `ryoku-pkg-add` adds a package; `ryoku-pkg-drop` removes one
+- `ryoku-restart-waybar` restarts Waybar; `ryoku-restart-pipewire` restarts PipeWire
+- `ryoku-toggle-idle` toggles idle locking; `ryoku-toggle-nightlight` toggles the screen color temperature
+
+Some commands accept subcommands or arguments:
+
+```bash
+ryoku-snapshot create
+ryoku-snapshot restore
+ryoku-powerprofiles-set ac
+ryoku-font-set "JetBrains Mono"
+```
+
+## Command pages
+
+The command surface is split across three focused reference pages:
+
+<CardGroup cols={3}>
+  <Card title="Package management" icon="box" href="/commands/package-management">
+    Install, remove, and check packages with the `pkg-*` commands.
+  </Card>
+  <Card title="System" icon="server" href="/commands/system">
+    Updates, snapshots, version info, power profiles, and authentication setup.
+  </Card>
+  <Card title="Desktop" icon="display" href="/commands/desktop">
+    Launch apps, restart components, toggle features, manage fonts and screen controls.
+  </Card>
+</CardGroup>

@@ -1,0 +1,259 @@
+---
+title: "Ryoku Arch system commands: updates, snapshots, power"
+description: "Run updates, take btrfs snapshots, inspect version info, manage power profiles, configure authentication, and control power state — all from the ryoku-* surface."
+---
+
+Ryoku's system commands cover everything below the desktop layer: keeping the system up to date, capturing and restoring snapshots before updates, reading version and branch information, switching power profiles, and setting up hardware authentication like FIDO2 keys and fingerprint sensors. Most of these commands are safe to run at any time; destructive ones prompt for confirmation first.
+
+## Updates
+
+### `ryoku-update`
+
+Run a full system update. This is the primary update command you'll use day-to-day. It performs several safety checks before touching anything:
+
+- Blocks the update if the battery is below 25% and AC power is not connected
+- Creates a btrfs snapshot (via snapper) before applying changes
+- Inhibits sleep, shutdown, and lid-close events for the duration of the update
+- Logs the full session to `/tmp/ryoku-update.log`
+
+```bash
+ryoku-update
+```
+
+Pass `-y` to skip the confirmation prompt:
+
+```bash
+ryoku-update -y
+```
+
+<Warning>
+  Do not close the terminal or suspend the machine while `ryoku-update` is running. The command blocks system sleep automatically, but a hard power-off mid-update can leave the system in an inconsistent state.
+</Warning>
+
+### `ryoku-update-available`
+
+Check whether a newer version of Ryoku is available without updating anything. Exits `0` if an update exists, `1` if the system is already current.
+
+```bash
+ryoku-update-available
+# Ryoku update available (v0.4.1)
+```
+
+### `ryoku-update-firmware`
+
+Update system firmware using `fwupd`. Installs fwupd if it is missing, places the EFI binary in the ESP for UEFI capsule updates, and then runs a full firmware update.
+
+```bash
+ryoku-update-firmware
+```
+
+### `ryoku-update-aur-pkgs`
+
+Update all installed AUR packages using yay. If yay was not bootstrapped during an offline ISO install, this command attempts to bootstrap it first (requires network access).
+
+```bash
+ryoku-update-aur-pkgs
+```
+
+## Version info
+
+### `ryoku-version`
+
+Print the current Ryoku version. In pre-alpha builds, this shows the git commit hash.
+
+```bash
+ryoku-version
+# pre-alpha (gf3a1c2d)
+```
+
+### `ryoku-version-branch`
+
+Print the git branch the current install tracks.
+
+```bash
+ryoku-version-branch
+# main
+```
+
+### `ryoku-version-channel`
+
+Print the release channel for this installation (stable, dev, etc.).
+
+```bash
+ryoku-version-channel
+```
+
+### `ryoku-version-pkgs`
+
+Print the date and time of the most recent package upgrade from the pacman log.
+
+```bash
+ryoku-version-pkgs
+# Tuesday, April 28 2026 at 09:14
+```
+
+## Snapshots and rollback
+
+Ryoku uses snapper to take btrfs filesystem snapshots. Snapshots are created automatically before every `ryoku-update`, but you can also create them manually.
+
+### `ryoku-snapshot create`
+
+Create a numbered snapshot across all snapper-managed btrfs subvolumes. The snapshot description is set to the current Ryoku version string.
+
+```bash
+ryoku-snapshot create
+```
+
+### `ryoku-snapshot restore`
+
+Launch the Limine snapshot restore process to roll back to a previous snapshot at next boot.
+
+```bash
+ryoku-snapshot restore
+```
+
+<Note>
+  `ryoku-snapshot` exits with code `127` if snapper is not installed. `ryoku-update` treats this as a non-fatal condition and continues the update without snapshotting.
+</Note>
+
+### `ryoku-rollback`
+
+Roll back to the pre-Ryoku system state captured before an Omarchy-to-Ryoku migration. This command reads snapshot IDs from `~/.local/state/ryoku/migration-state.txt`, confirms before acting, and reboots after applying the rollback.
+
+```bash
+ryoku-rollback
+```
+
+<Warning>
+  `ryoku-rollback` only works for installs migrated from Omarchy via `boot.sh`. It will exit with an error on fresh Ryoku installs. Any data written to `/` or `/home` after the migration snapshot was created will be lost.
+</Warning>
+
+## Migrations
+
+### `ryoku-migrate`
+
+Run all pending one-shot migration scripts to bring the system in line with the installed Ryoku version. Migrations are applied in timestamp order; each one runs at most once. `ryoku-update` calls this automatically, so you rarely need to run it directly.
+
+```bash
+ryoku-migrate
+```
+
+If a migration fails, you're prompted to skip it and continue or abort.
+
+## Power profiles
+
+### `ryoku-powerprofiles-list`
+
+List all power profiles available on this machine.
+
+```bash
+ryoku-powerprofiles-list
+# performance
+# balanced
+# power-saver
+```
+
+### `ryoku-powerprofiles-set`
+
+Set the active power profile. Pass `ac` to switch to performance mode (or balanced if performance is unavailable), or `battery` to switch to balanced mode.
+
+```bash
+ryoku-powerprofiles-set ac
+ryoku-powerprofiles-set battery
+```
+
+## Power state
+
+These commands close all application windows before acting, giving apps a chance to save state cleanly before the system changes power state.
+
+### `ryoku-system-reboot`
+
+Close all windows and reboot.
+
+```bash
+ryoku-system-reboot
+```
+
+### `ryoku-system-shutdown`
+
+Close all windows and shut down.
+
+```bash
+ryoku-system-shutdown
+```
+
+### `ryoku-system-logout`
+
+Close all windows and return to the SDDM login screen.
+
+```bash
+ryoku-system-logout
+```
+
+## Authentication setup
+
+### `ryoku-setup-fido2`
+
+Set up a FIDO2 hardware key (e.g. YubiKey) for sudo and polkit authentication. Installs `libfido2` and `pam-u2f`, registers the key, and updates PAM configuration.
+
+```bash
+ryoku-setup-fido2
+```
+
+To remove FIDO2 authentication and revert PAM configuration:
+
+```bash
+ryoku-setup-fido2 --remove
+```
+
+### `ryoku-setup-fingerprint`
+
+Set up a fingerprint sensor for sudo, polkit, and lock screen authentication. Installs `fprintd`, enrolls your right index finger, and enables the fingerprint icon in hyprlock.
+
+```bash
+ryoku-setup-fingerprint
+```
+
+To remove fingerprint authentication:
+
+```bash
+ryoku-setup-fingerprint --remove
+```
+
+### `ryoku-setup-dns`
+
+Configure the system DNS resolver. Presents an interactive menu to choose between Cloudflare, Google, DHCP, or a custom DNS server. Updates `/etc/systemd/resolved.conf` and restarts the resolver.
+
+```bash
+ryoku-setup-dns
+```
+
+Pass a provider directly to skip the menu:
+
+```bash
+ryoku-setup-dns Cloudflare
+ryoku-setup-dns Google
+ryoku-setup-dns DHCP
+```
+
+## Sudo helpers
+
+### `ryoku-sudo-passwordless-toggle`
+
+Toggle passwordless sudo for the current user. The first run enables it for 15 minutes after a confirmation prompt; the second run disables it early.
+
+```bash
+ryoku-sudo-passwordless-toggle
+```
+
+<Warning>
+  Passwordless sudo grants any process running as your user full root access without a password. Only enable this when you have a specific short-term need for it (such as running an AI agent), and disable it immediately when done.
+</Warning>
+
+### `ryoku-sudo-reset`
+
+Clear failed sudo authentication attempts that may have locked out the current user via `faillock`.
+
+```bash
+ryoku-sudo-reset
+```

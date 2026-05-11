@@ -1,0 +1,110 @@
+---
+title: "Switch Ryoku Arch themes at runtime without logout"
+description: "Apply any of Ryoku's 19 built-in themes instantly with ryoku-theme-set, and manage backgrounds, installed extras, and lockscreen themes from the terminal."
+---
+
+All theme changes in Ryoku happen at runtime — no logout or reboot required. The `ryoku-theme-set` command re-renders every themed surface in one pass, then restarts the components that need it. Everything else, like terminals and btop, reloads configuration live.
+
+## Switch a theme
+
+<Steps>
+  <Step title="See what themes are available">
+    List all built-in and user-installed themes:
+
+    ```bash
+    ryoku-theme-list
+    ```
+
+    The output shows every theme Ryoku can find, including any extras you have installed under `~/.config/ryoku/themes/`.
+  </Step>
+
+  <Step title="Check your current theme">
+    Confirm which theme is active before switching:
+
+    ```bash
+    ryoku-theme-current
+    ```
+  </Step>
+
+  <Step title="Apply a new theme">
+    Pass the theme slug to switch immediately:
+
+    ```bash
+    ryoku-theme-set tokyo-night
+    ```
+
+    Ryoku will re-render all templated configs, restart Waybar, Mako, SwayOSD, your terminal, btop, and OpenCode, and cycle to the next wallpaper associated with the theme.
+  </Step>
+</Steps>
+
+<Note>
+Most surfaces update instantly when you run `ryoku-theme-set`. A small number of applications — such as VS Code and Obsidian — apply the new theme on their next launch rather than mid-session. Chromium and GNOME/GTK surfaces reload without restarting the browser or logging out.
+</Note>
+
+## Theme management commands
+
+### Core commands
+
+| Command | What it does |
+|---|---|
+| `ryoku-theme-set <name>` | Switch to a named theme and restart all themed components |
+| `ryoku-theme-list` | Print all available themes (built-in and user-installed) |
+| `ryoku-theme-current` | Show the name of the active theme |
+| `ryoku-theme-refresh` | Re-apply the current theme from scratch (useful after config changes) |
+
+### Installing and removing themes
+
+| Command | What it does |
+|---|---|
+| `ryoku-theme-install <git-url>` | Clone a theme from a git repository and apply it |
+| `ryoku-theme-remove <name>` | Delete an installed extra theme by name |
+| `ryoku-theme-update` | Pull updates for any git-based themes installed under `~/.config/ryoku/themes/` |
+
+#### Install a community theme
+
+```bash
+ryoku-theme-install https://github.com/example/ryoku-mytheme
+```
+
+Ryoku clones the repository, derives the theme name from the repo name, and immediately applies the theme.
+
+#### Remove an installed theme
+
+```bash
+ryoku-theme-remove mytheme
+```
+
+Running `ryoku-theme-remove` without an argument opens an interactive picker showing only your extra installed themes — it will not let you remove a built-in.
+
+### Background and wallpaper commands
+
+| Command | What it does |
+|---|---|
+| `ryoku-theme-bg-set <path>` | Set a specific image file as the current wallpaper |
+| `ryoku-theme-bg-next` | Cycle to the next background associated with the current theme |
+
+Each theme can ship its own set of wallpapers under `themes/<name>/backgrounds/`. You can also add personal wallpapers for a theme at `~/.config/ryoku/backgrounds/<theme-name>/` — those take precedence and are included in the cycle.
+
+```bash
+# Set a specific image right now
+ryoku-theme-bg-set ~/Pictures/my-wallpaper.png
+
+# Cycle to the next background (also bound to a hotkey by default)
+ryoku-theme-bg-next
+```
+
+### Lockscreen and SDDM themes
+
+Install optional lockscreen and SDDM greeter themes from the [qylock](https://github.com/Darkkal44/qylock) collection:
+
+```bash
+# Interactive picker — choose from all available qylock themes
+ryoku-install-qylock
+
+# Install a specific theme non-interactively
+ryoku-install-qylock --theme dog-samurai
+```
+
+<Tip>
+Use `ryoku-theme-refresh` any time you edit a template or colors file manually. It re-runs the full theme pipeline for the active theme without you having to retype the name.
+</Tip>

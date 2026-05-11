@@ -1,0 +1,311 @@
+---
+title: "Ryoku Arch desktop commands: launch, toggle, capture"
+description: "Launch apps, restart desktop components, flip toggles, change fonts, take screenshots, and control Hyprland layout — all from the ryoku-* command surface."
+---
+
+Ryoku's desktop commands control everything above the system layer: opening applications, restarting Wayland compositor components, toggling per-session features, changing fonts, capturing the screen, and adjusting Hyprland layout on the fly. Most of these map directly to keybindings in the default Hyprland config, but you can also run them from a terminal or script at any time.
+
+## Launch applications
+
+These commands open applications using your configured defaults, handling focus management and terminal wrapping automatically.
+
+### `ryoku-launch-browser`
+
+Open the default browser (as configured by `xdg-settings`). Automatically translates `--private` to the correct flag for whichever browser is set as default (`--private-window` for Firefox, `--inprivate` for Edge, `--incognito` for Chromium-based browsers).
+
+```bash
+ryoku-launch-browser
+ryoku-launch-browser --private
+```
+
+### `ryoku-launch-editor`
+
+Open the default editor (set via `$EDITOR` in `~/.config/uwsm/default`). Falls back to Helix if `$EDITOR` is unset or unavailable. Terminal-based editors (nvim, vim, nano, micro, hx, helix) open inside a new terminal window automatically.
+
+```bash
+ryoku-launch-editor
+ryoku-launch-editor ~/notes/todo.md
+```
+
+### `ryoku-launch-shell`
+
+Launch the Ryoku Quickshell config. Safe to re-run while Quickshell is already running; duplicate instances are rejected cleanly.
+
+```bash
+ryoku-launch-shell
+```
+
+### `ryoku-launch-audio`
+
+Open the audio mixer TUI (wiremix) in a floating terminal. Focuses the existing window if one is already open.
+
+```bash
+ryoku-launch-audio
+```
+
+### `ryoku-launch-bluetooth`
+
+Open the Bluetooth manager TUI (bluetui) in a floating terminal. Unblocks the Bluetooth rfkill entry before launching.
+
+```bash
+ryoku-launch-bluetooth
+```
+
+### `ryoku-launch-wifi`
+
+Open the Wi-Fi manager TUI (Impala) in a floating terminal. Unblocks the Wi-Fi rfkill entry before launching.
+
+```bash
+ryoku-launch-wifi
+```
+
+### `ryoku-launch-clipboard`
+
+Open the clipboard history picker (cliphist + tofi). Select an entry to paste it.
+
+```bash
+ryoku-launch-clipboard
+```
+
+## Restart desktop components
+
+Use these commands to recover from glitches or apply config changes without a full session restart.
+
+### `ryoku-restart-waybar`
+
+Kill and relaunch the Waybar status bar.
+
+```bash
+ryoku-restart-waybar
+```
+
+### `ryoku-restart-bluetooth`
+
+Unblock the Bluetooth rfkill entry and print the current Bluetooth device state. Use this when Bluetooth has been killed by rfkill and won't come back on its own.
+
+```bash
+ryoku-restart-bluetooth
+```
+
+### `ryoku-restart-wifi`
+
+Unblock the Wi-Fi rfkill entry and print the current Wi-Fi device state.
+
+```bash
+ryoku-restart-wifi
+```
+
+### `ryoku-restart-pipewire`
+
+Restart the PipeWire audio service via systemd. Use this to recover from audio glitches or after changing PipeWire configuration.
+
+```bash
+ryoku-restart-pipewire
+```
+
+### `ryoku-restart-mako`
+
+Reload the Mako notification daemon configuration. Ryoku calls this automatically during theme switches.
+
+```bash
+ryoku-restart-mako
+```
+
+### `ryoku-restart-terminal`
+
+Reload configuration in all running terminal emulators without restarting them. Supports Alacritty (touches the config to trigger a reload), Kitty (`SIGUSR1`), and Ghostty (`SIGUSR2`).
+
+```bash
+ryoku-restart-terminal
+```
+
+## Toggles
+
+Toggle commands flip a feature on or off each time you run them, and most send a desktop notification showing the new state.
+
+### `ryoku-toggle-nightlight`
+
+Toggle the screen color temperature between nightlight mode (~4000 K, warm) and daylight mode (~6000 K, neutral). Starts `hyprsunset` if it is not already running. Restarts Waybar if a nightlight module is configured.
+
+```bash
+ryoku-toggle-nightlight
+```
+
+### `ryoku-toggle-touchpad`
+
+Enable or disable the touchpad. The disabled state persists across restarts by writing a Hyprland device config fragment to the Ryoku state directory.
+
+```bash
+ryoku-toggle-touchpad        # toggle
+ryoku-toggle-touchpad on     # force enable
+ryoku-toggle-touchpad off    # force disable
+```
+
+### `ryoku-toggle-idle`
+
+Start or stop `hypridle` (the idle-lock daemon). When idle locking is off, the screen will not lock automatically regardless of inactivity. Signals the Waybar idle indicator to update.
+
+```bash
+ryoku-toggle-idle
+```
+
+### `ryoku-toggle-suspend`
+
+Add or remove suspend from the system power menu. Useful when presenting or running long tasks where accidental suspend would be disruptive.
+
+```bash
+ryoku-toggle-suspend
+```
+
+### `ryoku-toggle-waybar`
+
+Show or hide the Waybar status bar.
+
+```bash
+ryoku-toggle-waybar
+```
+
+### `ryoku-toggle-notification-silencing`
+
+Enable or disable do-not-disturb mode in Mako. When silenced, notifications are suppressed. Signals the Waybar notification indicator to update.
+
+```bash
+ryoku-toggle-notification-silencing
+```
+
+## Font management
+
+### `ryoku-font-list`
+
+List all monospace fonts installed on the system that are compatible with `ryoku-font-set`.
+
+```bash
+ryoku-font-list
+```
+
+### `ryoku-font-current`
+
+Print the name of the currently active monospace font by reading it from the Waybar stylesheet.
+
+```bash
+ryoku-font-current
+```
+
+### `ryoku-font-set`
+
+Set the system-wide monospace font used by the terminal, hyprlock, Waybar, and swayosd. The font name must match an entry from `ryoku-font-list`. Running terminals (Kitty, Ghostty) are reloaded immediately; Alacritty picks up the change on next launch.
+
+```bash
+ryoku-font-set "JetBrains Mono"
+ryoku-font-set "Fira Code"
+```
+
+<Note>
+  If you're running Ghostty, you'll see a notification that Ghostty requires a manual restart to apply the font change. Kitty and Alacritty reload automatically.
+</Note>
+
+## Screen capture
+
+### `ryoku-cmd-screenshot`
+
+Take a screenshot in one of four modes. The default mode is `smart`, which snaps to window boundaries on a click and allows free-draw selection on a drag. Screenshots are saved to `~/Pictures` and copied to the clipboard. A notification with an edit action opens the image in Satty.
+
+```bash
+ryoku-cmd-screenshot              # smart mode (default)
+ryoku-cmd-screenshot region       # free-draw region selection
+ryoku-cmd-screenshot windows      # snap to window boundaries
+ryoku-cmd-screenshot fullscreen   # capture the focused monitor
+```
+
+Override the editor:
+
+```bash
+ryoku-cmd-screenshot --editor=gimp
+```
+
+Override the save directory via environment variable:
+
+```bash
+RYOKU_SCREENSHOT_DIR=~/Desktop ryoku-cmd-screenshot
+```
+
+### `ryoku-cmd-screenrecord`
+
+Start or stop a screen recording. Running the command while a recording is active stops it, finalizes the file (normalizes audio and trims the first frame), and sends a notification. Recordings are saved to `~/Videos`.
+
+```bash
+ryoku-cmd-screenrecord                          # start recording
+ryoku-cmd-screenrecord --with-desktop-audio     # include desktop audio
+ryoku-cmd-screenrecord --with-microphone-audio  # include microphone
+ryoku-cmd-screenrecord --with-webcam            # add webcam overlay
+ryoku-cmd-screenrecord --stop-recording         # stop if active
+```
+
+### `ryoku-lock-screen`
+
+Lock the screen with hyprlock. Also locks 1Password if it is running, resets the keyboard layout to the first configured layout, and stops the screensaver.
+
+```bash
+ryoku-lock-screen
+```
+
+## Hyprland helpers
+
+### `ryoku-hyprland-monitor-scaling-cycle`
+
+Cycle the display scaling of the focused monitor through 1×, 1.25×, 1.6×, 2×, and 3×. Pass `--reverse` to cycle backwards.
+
+```bash
+ryoku-hyprland-monitor-scaling-cycle
+ryoku-hyprland-monitor-scaling-cycle --reverse
+```
+
+### `ryoku-hyprland-window-gaps-toggle`
+
+Toggle window gaps on and off globally. Useful for maximizing screen space on small displays.
+
+```bash
+ryoku-hyprland-window-gaps-toggle
+```
+
+### `ryoku-hyprland-workspace-layout-toggle`
+
+Toggle the tiling layout for the active workspace between `dwindle` and `scrolling`.
+
+```bash
+ryoku-hyprland-workspace-layout-toggle
+```
+
+## Config refresh
+
+These commands copy Ryoku's bundled default configs back to `~/.config`, creating a timestamped `.bak` file of your existing config if it differs. Use them to recover from a broken config or to pull in upstream changes.
+
+### `ryoku-refresh-config`
+
+Copy a single config file from Ryoku defaults to `~/.config`. The path is relative to the `.config` directory.
+
+```bash
+ryoku-refresh-config hypr/hyprlock.conf
+ryoku-refresh-config waybar/style.css
+ryoku-refresh-config alacritty/alacritty.toml
+```
+
+### `ryoku-refresh-waybar`
+
+Reset Waybar's config and stylesheet to Ryoku defaults, then restart Waybar.
+
+```bash
+ryoku-refresh-waybar
+```
+
+### `ryoku-refresh-hyprland`
+
+Reset all Hyprland config files (`autostart.conf`, `bindings.conf`, `input.conf`, `looknfeel.conf`, `hyprland.conf`) to Ryoku defaults and re-run keyboard layout detection.
+
+```bash
+ryoku-refresh-hyprland
+```
+
+<Warning>
+  `ryoku-refresh-hyprland` overwrites your Hyprland config files. Your previous configs are backed up with a timestamp suffix (e.g. `bindings.conf.bak.1753817951`), but review the diff output before discarding the backup.
+</Warning>

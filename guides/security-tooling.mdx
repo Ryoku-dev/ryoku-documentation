@@ -1,0 +1,162 @@
+---
+title: "Security tools in Ryoku Arch: what ships and what to add"
+description: "How Ryoku curates security tooling on top of Arch and BlackArch, and how to extend your setup with additional packages, Docker labs, and a Windows VM."
+---
+
+Ryoku Arch ships a deliberate, curated set of security tools rather than pulling in every package the BlackArch repository offers. The goal is a workstation where every tool present is there for a reason, not a distribution that treats size as a feature. Ryoku layers on top of Arch Linux and the BlackArch repository without forking either of them, so you stay on the standard Arch upgrade path and can reach the full BlackArch catalog whenever you need it.
+
+<Note>
+Ryoku's tool selection favors quality over quantity. The base install gives you the utilities most commonly needed for security work; the broader BlackArch repository is available when a specific engagement calls for something not in the defaults.
+</Note>
+
+## What ships by default
+
+The Ryoku base install includes the following tools relevant to security work alongside the broader system components:
+
+| Tool | Purpose |
+|---|---|
+| `docker` / `docker-compose` / `docker-buildx` | Container-based lab environments |
+| `lazydocker` | Terminal UI for managing Docker containers |
+| `ufw` | Uncomplicated firewall |
+| `whois` | Domain and IP lookup |
+| `inxi` | System information and hardware reporting |
+| `ripgrep` | Fast content search across large file sets |
+| `fd` | Fast `find` alternative |
+| `bat` | `cat` with syntax highlighting |
+| `fzf` | Fuzzy finder for interactive command workflows |
+| `btop` | Process and resource monitor |
+| `dust` | Disk usage analysis |
+| `clang` / `llvm` | C/C++ toolchain for compiling security tools from source |
+| `rust` / `ruby` | Language runtimes, many security tools depend on these |
+| `mise` | Polyglot runtime version manager |
+| `lazygit` | Terminal Git UI |
+| `github-cli` | GitHub CLI for repository and issue work |
+| `gpu-screen-recorder` | Low-overhead screen capture |
+| `obs-studio` | Screen recording and streaming |
+| `obsidian` | Note-taking and documentation |
+| `signal-desktop` | Encrypted messaging |
+| `libreoffice-fresh` | Office suite |
+| `kdenlive` | Video editing |
+| `mpv` | Media player |
+| `imagemagick` | Image processing and conversion |
+| `postgresql-libs` | PostgreSQL client libraries |
+| `mariadb-libs` | MariaDB client libraries |
+| `helix` | Modal terminal text editor |
+| `tmux` | Terminal multiplexer |
+| `gnome-keyring` | Credential storage |
+| `libsecret` | Secret service integration |
+
+Hardware drivers, firmware support, and Hyprland desktop components are also included but are not security-specific.
+
+## Adding security tools
+
+Use `ryoku-pkg-add` to install any package from the standard Arch repositories, the BlackArch repository, or the AUR. This command handles both pacman and AUR packages transparently.
+
+```bash
+ryoku-pkg-add nmap
+ryoku-pkg-add metasploit
+ryoku-pkg-add burpsuite
+```
+
+`ryoku-pkg-add` installs only if the package is not already present, so you can call it idempotently in scripts.
+
+## Enabling additional BlackArch tools
+
+The BlackArch repository is one of the largest collections of security tools available for Arch Linux. If `ryoku-pkg-add` cannot find a tool, it may be in BlackArch but not yet in the mirrors configured on your system. Add the BlackArch repository to `/etc/pacman.conf` using the official BlackArch installer script, then sync and install normally.
+
+Once the repository is added, the full BlackArch catalog is searchable via pacman, and `ryoku-pkg-add` will resolve packages from it.
+
+## Development environment setup
+
+Ryoku ships `ryoku-install-dev-env` to set up language runtimes for development work. This is useful when you need to build tools from source, write exploits in a specific language, or run security frameworks that require a particular runtime.
+
+```bash
+ryoku-install-dev-env ruby
+ryoku-install-dev-env python
+ryoku-install-dev-env node
+ryoku-install-dev-env go
+ryoku-install-dev-env rust
+```
+
+Supported runtimes: `ruby`, `node`, `bun`, `deno`, `go`, `laravel`, `symfony`, `php`, `python`, `elixir`, `phoenix`, `rust`, `java`, `zig`, `ocaml`, `dotnet`, `clojure`, `scala`.
+
+Most runtimes are managed via `mise`, which keeps versions isolated and easy to upgrade. To remove a development environment, use the corresponding removal command:
+
+```bash
+ryoku-remove-dev-env
+```
+
+## Docker for security labs
+
+`ryoku-install-docker-dbs` spins up database containers with development-friendly settings, which is useful when running security labs that require backing databases or when testing injection techniques in an isolated environment.
+
+```bash
+ryoku-install-docker-dbs
+```
+
+Running this command opens an interactive picker. Select one or more databases to install:
+
+- **MySQL 8.4** on `127.0.0.1:3306`
+- **PostgreSQL 18** on `127.0.0.1:5432`
+- **MariaDB 11.8** on `127.0.0.1:3306`
+- **Redis 7** on `127.0.0.1:6379`
+- **MongoDB** on `127.0.0.1:27017`
+- **MSSQL 2022** on `127.0.0.1:1433`
+
+All containers start with `--restart unless-stopped` and bind only to localhost, so they are not reachable from the network.
+
+You can also pass database names directly to skip the picker:
+
+```bash
+ryoku-install-docker-dbs PostgreSQL Redis
+```
+
+## Windows VM
+
+`ryoku-windows-vm` runs a Windows 11 virtual machine inside Docker using KVM hardware virtualization. This is useful for testing Windows-specific software, running tools that only exist on Windows, or working with Windows environments during engagements.
+
+<Steps>
+  <Step title="Install the Windows VM">
+    Run the install subcommand. You will be prompted to choose RAM, CPU cores, disk size, and credentials. The command downloads a Windows 11 image, which takes 10-15 minutes on first run.
+
+    ```bash
+    ryoku-windows-vm install
+    ```
+  </Step>
+  <Step title="Connect to the VM">
+    Launch the VM and connect via RDP. The VM starts automatically if it is not running. By default the VM stops when you close the RDP session.
+
+    ```bash
+    ryoku-windows-vm launch
+    ```
+
+    To keep the VM running after closing RDP:
+
+    ```bash
+    ryoku-windows-vm launch --keep-alive
+    ```
+  </Step>
+  <Step title="Stop or remove the VM">
+    Stop a running VM:
+
+    ```bash
+    ryoku-windows-vm stop
+    ```
+
+    Remove the VM and delete all associated data:
+
+    ```bash
+    ryoku-windows-vm remove
+    ```
+  </Step>
+</Steps>
+
+<Note>
+KVM virtualization must be available on your CPU. The command checks for `/dev/kvm` and exits with an instructional error if hardware virtualization is not enabled. You can enable it in your BIOS/UEFI settings under virtualization or VT-x/AMD-V options.
+</Note>
+
+Check the current VM status at any time:
+
+```bash
+ryoku-windows-vm status
+```

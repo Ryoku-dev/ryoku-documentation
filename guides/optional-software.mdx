@@ -1,0 +1,271 @@
+---
+title: "Optional software for Ryoku Arch: games, VPNs, dev tools"
+description: "A guide to every ryoku-install-* command for adding gaming, networking, productivity, and developer software that is not part of the Ryoku base install."
+---
+
+Ryoku keeps its base install lean. Software that is useful to some users but not everyone is excluded from the defaults and made available through `ryoku-install-*` commands instead. Run any of these commands from a terminal whenever you are ready to add a specific piece of software. Most commands handle the full setup: installing packages, configuring services, and applying Ryoku theming where applicable.
+
+<CardGroup cols={2}>
+  <Card title="Gaming" icon="gamepad-2">
+    Steam, GeForce NOW, Xbox controllers
+  </Card>
+  <Card title="Networking and VPN" icon="network">
+    NordVPN, Tailscale
+  </Card>
+  <Card title="Productivity" icon="briefcase">
+    Dropbox, Chromium Google account, qylock lock themes
+  </Card>
+  <Card title="Developer tools" icon="code">
+    VS Code, Docker databases, language runtimes, terminals
+  </Card>
+</CardGroup>
+
+---
+
+## Gaming
+
+### Steam
+
+Installs Steam via pacman and launches it immediately. During installation, pacman prompts you to select the graphics driver dependencies that match your hardware (Intel, AMD, or NVIDIA). Pick the correct option for your GPU before confirming.
+
+```bash
+ryoku-install-steam
+```
+
+### NVIDIA GeForce NOW
+
+Installs the GeForce NOW client via its official Linux setup binary and opens the browser alongside it. GeForce NOW requires a valid NVIDIA account and an active subscription.
+
+```bash
+ryoku-install-geforce-now
+```
+
+### Xbox controller support
+
+Installs the `xpadneo` DKMS driver, which provides full support for Xbox One, Xbox Series S/X, and compatible controllers over Bluetooth and USB. The installation also blacklists the conflicting `xpad` kernel module and adds your user to the `input` group.
+
+<Warning>
+A reboot is required after installing Xbox controller support. The command prompts you to reboot when the installation is complete.
+</Warning>
+
+```bash
+ryoku-install-xbox-controllers
+```
+
+---
+
+## Networking and VPN
+
+### NordVPN
+
+Installs the `nordvpn-bin` package from the AUR, enables and starts the `nordvpnd` system service, and adds your user to the `nordvpn` group. After a reboot you can authenticate and connect.
+
+<Steps>
+  <Step title="Install NordVPN">
+    ```bash
+    ryoku-install-nordvpn
+    ```
+
+    The command offers to reboot when setup is complete. Accept the prompt so the group membership takes effect.
+  </Step>
+  <Step title="Authenticate">
+    After rebooting, log in to your NordVPN account:
+
+    ```bash
+    nordvpn login
+    ```
+  </Step>
+  <Step title="Connect">
+    ```bash
+    nordvpn connect
+    ```
+  </Step>
+</Steps>
+
+### Tailscale
+
+Installs Tailscale, starts the daemon, connects to your tailnet with `--accept-routes`, and pins the Tailscale admin console as a web app in the Ryoku app launcher.
+
+```bash
+ryoku-install-tailscale
+```
+
+After installation, open the Tailscale admin console from the app launcher (Super + Space, search for "Tailscale") to approve the new device on your account.
+
+---
+
+## Productivity
+
+### Dropbox
+
+Installs the Dropbox desktop client along with the CLI, GTK indicator, and Nautilus integration. After installation the daemon starts automatically. Look for the Dropbox icon in the system tray (hover over the top-right area of Waybar) and right-click it to sign in and choose which folders to sync.
+
+```bash
+ryoku-install-dropbox
+```
+
+### Chromium Google account sign-in
+
+By default, Chromium on Arch Linux does not include the OAuth credentials needed to sign in to a Google Account. This command adds the correct client ID and secret to `~/.config/chromium-flags.conf` so that Google sign-in works.
+
+```bash
+ryoku-install-chromium-google-account
+```
+
+<Note>
+This command is safe to run more than once; it checks whether the flags are already present before appending them. Restart Chromium after running it.
+</Note>
+
+### qylock SDDM and lock screen themes
+
+`qylock` is a collection of SDDM greeter and Quickshell lock screen themes by Darkkal44. Running this command without arguments opens an interactive theme picker. You can also specify a theme directly.
+
+```bash
+# Open interactive picker
+ryoku-install-qylock
+
+# Install a specific theme non-interactively
+ryoku-install-qylock --theme dog-samurai
+```
+
+The first run installs Qt6 and GStreamer dependencies and clones the qylock repository. Subsequent runs pull the latest themes before showing the picker.
+
+---
+
+## Developer tools
+
+### VS Code
+
+Installs `visual-studio-code-bin` from the AUR, configures it to use `gnome-libsecret` for credential storage, disables VS Code's built-in auto-update (Ryoku manages updates), and applies your current Ryoku theme.
+
+```bash
+ryoku-install-vscode
+```
+
+### Docker databases
+
+Starts one or more databases in Docker containers with development-friendly settings. All containers bind to localhost only and restart unless stopped. See the [Security tooling guide](/guides/security-tooling#docker-for-security-labs) for the full list of supported databases and ports.
+
+```bash
+ryoku-install-docker-dbs
+```
+
+### Development environment runtimes
+
+Sets up language runtimes managed through `mise`. Pass the name of the language you want to install:
+
+```bash
+ryoku-install-dev-env <language>
+```
+
+<Tabs>
+  <Tab title="Web">
+    ```bash
+    ryoku-install-dev-env node      # Node.js
+    ryoku-install-dev-env bun       # Bun
+    ryoku-install-dev-env deno      # Deno
+    ryoku-install-dev-env php       # PHP + Composer + Xdebug
+    ryoku-install-dev-env laravel   # PHP + Laravel installer
+    ryoku-install-dev-env symfony   # PHP + Symfony CLI
+    ```
+  </Tab>
+  <Tab title="Systems">
+    ```bash
+    ryoku-install-dev-env rust      # Rust via rustup
+    ryoku-install-dev-env go        # Go
+    ryoku-install-dev-env zig       # Zig + ZLS language server
+    ryoku-install-dev-env dotnet    # .NET
+    ```
+  </Tab>
+  <Tab title="General purpose">
+    ```bash
+    ryoku-install-dev-env ruby      # Ruby + Rails
+    ryoku-install-dev-env python    # Python + uv
+    ryoku-install-dev-env elixir    # Erlang + Elixir
+    ryoku-install-dev-env phoenix   # Erlang + Elixir + Phoenix
+    ryoku-install-dev-env java      # Java
+    ryoku-install-dev-env clojure   # Clojure
+    ryoku-install-dev-env scala     # Java + Scala + Scala CLI
+    ryoku-install-dev-env ocaml     # OCaml via opam
+    ```
+  </Tab>
+</Tabs>
+
+To remove development tools when you no longer need them:
+
+```bash
+ryoku-remove-dev-env
+```
+
+### Alternative terminals
+
+Ryoku ships Alacritty as the default terminal. Use `ryoku-install-terminal` to install an alternative and make it the default for `Super + Return` and all other terminal shortcuts.
+
+```bash
+ryoku-install-terminal alacritty   # default; reinstalls and resets config
+ryoku-install-terminal ghostty
+ryoku-install-terminal kitty
+```
+
+---
+
+## App launcher integration
+
+### Web apps
+
+Pin any website as a named app in the Ryoku app launcher (Super + Space). The command fetches the favicon automatically and creates a `.desktop` entry for you.
+
+```bash
+# Interactive (prompts for name, URL, icon)
+ryoku-webapp-install
+
+# Non-interactive
+ryoku-webapp-install "My App" "https://example.com" "https://example.com/icon.png"
+```
+
+### TUI apps
+
+Register a terminal-based application so it appears in the app launcher and opens in a floating or tiled terminal window.
+
+```bash
+# Interactive
+ryoku-tui-install
+
+# Non-interactive: ryoku-tui-install <name> <command> <float|tile> <icon-url>
+ryoku-tui-install "Disk Usage" "dust" float "https://example.com/icon.png"
+```
+
+To remove a TUI app shortcut:
+
+```bash
+ryoku-tui-remove
+ryoku-tui-remove-all   # remove all TUI shortcuts at once
+```
+
+### npx-based tools
+
+Wrap any npm package as a local executable that runs via `npx` through your `mise`-managed Node.js installation. The wrapper is placed in `~/.local/bin/` and is immediately available on your PATH.
+
+```bash
+# ryoku-npx-install <package> [command-name]
+ryoku-npx-install opencode-ai opencode
+ryoku-npx-install @anthropic-ai/claude-code claude
+```
+
+---
+
+## Voice input
+
+### Voxtype dictation
+
+Installs `voxtype-bin` and `wtype`, downloads the AI speech model (~150 MB), and configures a systemd service. If your GPU supports Vulkan, Voxtype will use it for faster transcription.
+
+```bash
+ryoku-voxtype-install
+```
+
+After installation, press `Super + Ctrl + X` to toggle dictation. Edit `~/.config/voxtype/config.toml` to change the model or keybinding.
+
+<Tip>
+Voxtype runs a local model; your audio never leaves the machine. It is well-suited for taking notes and writing reports during security engagements.
+</Tip>

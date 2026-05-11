@@ -1,0 +1,50 @@
+---
+title: "Ryoku Arch: opinionated Arch Linux for security work"
+description: "Ryoku Arch is an opinionated Arch Linux environment for cybersecurity work. Hyprland desktop, 19 themes, curated BlackArch tooling, and 230+ ryoku-* commands."
+---
+
+Ryoku Arch is a focused Arch Linux workstation environment for people doing security work who care about a deliberate, beautiful desktop. It installs as a complete system — Hyprland compositor, curated BlackArch tooling, 19 themes, and a unified `ryoku-*` command surface — and behaves like one coherent machine rather than a collection of unrelated tweaks.
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install Ryoku Arch from the offline ISO or bootstrap online with a single command.
+  </Card>
+  <Card title="Quick Start" icon="bolt" href="/quickstart">
+    First steps after installation: set a theme, explore the desktop, and run your first commands.
+  </Card>
+  <Card title="Themes" icon="palette" href="/themes/overview">
+    19 first-class themes — Catppuccin, Tokyo Night, Gruvbox, and more — swappable at runtime.
+  </Card>
+  <Card title="Commands" icon="terminal" href="/commands/overview">
+    The full `ryoku-*` command surface: package management, system control, and desktop actions.
+  </Card>
+  <Card title="Configuration" icon="sliders" href="/configuration/overview">
+    Customize Hyprland, hooks, fonts, hardware settings, and every shipped config file.
+  </Card>
+  <Card title="Guides" icon="book-open" href="/guides/security-tooling">
+    Security tooling, optional software, system updates, and troubleshooting.
+  </Card>
+</CardGroup>
+
+## What is Ryoku Arch?
+
+Ryoku (力) means "power" in Japanese. Ryoku Arch combines strength — a curated cybersecurity toolset — with beauty: a Hyprland/Waybar/Walker desktop stack with a Japanese minimalism aesthetic and a cohesive visual system across boot, login, and the running desktop.
+
+<Steps>
+  <Step title="Download or bootstrap">
+    Download the offline ISO for air-gapped installs, or run the one-line online bootstrap: `bash <(curl -s https://raw.githubusercontent.com/neur0map/ryoku-arch/main/boot.sh)`
+  </Step>
+  <Step title="Install">
+    The installer configures your disk, installs packages from the offline mirror, sets up Hyprland, SDDM, and the full desktop stack — no network required for the base install.
+  </Step>
+  <Step title="Customize">
+    Swap themes with `ryoku-theme-set`, install optional tools with `ryoku-install-*`, and tune every config file under `~/.config/`.
+  </Step>
+  <Step title="Stay current">
+    Run `ryoku-update` to pull the latest changes, apply migrations, and keep system packages and AUR packages in sync.
+  </Step>
+</Steps>
+
+<Note>
+  Ryoku Arch is pre-alpha. The ISO installs cleanly in VMs and is in tester-grade rotation on real hardware, but breaking changes may occur between updates.
+</Note>

@@ -1,0 +1,216 @@
+---
+title: "Hardware detection, GPU modes, and auth setup in Ryoku"
+description: "Use ryoku-hw-* commands to detect your hardware, and ryoku-setup-*, ryoku-toggle-*, and ryoku-update-* commands to configure hardware-specific features."
+---
+
+Ryoku Arch ships a set of hardware detection and configuration commands that make it straightforward to check what hardware you have and enable features specific to it. Detection commands (`ryoku-hw-*`) return exit codes so they compose naturally in scripts. Setup and toggle commands handle the heavier lifting — installing packages, configuring PAM, and prompting for confirmation before making system changes.
+
+<Note>
+Ryoku auto-detects common hardware profiles at install time and enables relevant features automatically (for example, ASUS ROG keyboard RGB, Framework 16 QMK HID access rules, and hybrid GPU tooling). The commands on this page let you check detection results manually and run optional setup steps that require your direct input — such as enrolling a fingerprint or registering a hardware security key.
+</Note>
+
+## Hardware detection commands
+
+These commands exit `0` (true) if the hardware is detected, or `1` (false) if it is not. Use them in scripts to make hardware-conditional decisions.
+
+| Command | What it detects |
+|---------|----------------|
+| `ryoku-hw-asus-rog` | ASUS ROG hardware (vendor + ROG product family) |
+| `ryoku-hw-framework16` | Framework Laptop 16 |
+| `ryoku-hw-dell-xps-oled` | Dell XPS with OLED display |
+| `ryoku-hw-hybrid-gpu` | System with two or more GPUs (hybrid laptop GPU setup) |
+| `ryoku-hw-intel` | Intel CPU (`GenuineIntel` vendor ID) |
+| `ryoku-hw-touchpad` | Touchpad or trackpad device visible to Hyprland; prints the device name |
+| `ryoku-hw-vulkan` | Vulkan ICD driver installed in `/usr/share/vulkan/icd.d/` |
+
+### Examples
+
+```bash
+# Check if you are on an ASUS ROG machine
+if ryoku-hw-asus-rog; then
+  echo "ROG hardware detected"
+fi
+
+# Check for hybrid GPU before toggling GPU mode
+if ryoku-hw-hybrid-gpu; then
+  ryoku-toggle-hybrid-gpu
+fi
+
+# Print the touchpad device name
+ryoku-hw-touchpad
+```
+
+## GPU mode — `ryoku-toggle-hybrid-gpu`
+
+On laptops with a hybrid GPU (integrated + discrete), you can switch between Hybrid mode (both GPUs active) and Integrated-only mode (discrete GPU powered off for better battery life). A reboot is required for the change to take effect.
+
+```bash
+ryoku-toggle-hybrid-gpu
+```
+
+The command installs `supergfxctl` if it is not already present, reads your current GPU mode, and prompts for confirmation before making any change:
+
+<Tabs>
+  <Tab title="Hybrid → Integrated">
+    Switches to integrated GPU only. Useful when you want maximum battery life and are not running GPU-intensive workloads.
+
+    ```bash
+    ryoku-toggle-hybrid-gpu
+    # Prompt: Use only integrated GPU and reboot? [y/N]
+    ```
+  </Tab>
+  <Tab title="Integrated → Hybrid">
+    Re-enables the discrete GPU. Use this before running compute tools, GPU-accelerated analysis, or gaming.
+
+    ```bash
+    ryoku-toggle-hybrid-gpu
+    # Prompt: Enable dedicated GPU and reboot? [y/N]
+    ```
+  </Tab>
+</Tabs>
+
+<Warning>
+`ryoku-toggle-hybrid-gpu` modifies `/etc/supergfxd.conf` and system sleep hooks. Only use it on systems where `ryoku-hw-hybrid-gpu` returns exit 0. On non-hybrid hardware the command will print an error and exit.
+</Warning>
+
+## Touchpad — `ryoku-toggle-touchpad`
+
+Enable, disable, or toggle your touchpad at runtime without a reboot. The state persists across Hyprland restarts via a toggle config snippet.
+
+```bash
+ryoku-toggle-touchpad          # Toggle (default)
+ryoku-toggle-touchpad on       # Enable
+ryoku-toggle-touchpad off      # Disable
+```
+
+A SwayOSD overlay confirms the new state. The default media key binding for touchpad toggle is already wired up in Ryoku's default bindings.
+
+## Fingerprint authentication — `ryoku-setup-fingerprint`
+
+Set up your fingerprint sensor for use with `sudo`, `polkit`, and the Hyprland lock screen. The setup wizard installs `fprintd`, configures PAM, and guides you through enrolling your right index finger.
+
+<Steps>
+  <Step title="Run the setup wizard">
+    ```bash
+    ryoku-setup-fingerprint
+    ```
+  </Step>
+  <Step title="Scan your finger">
+    Follow the prompt to repeatedly scan your right index finger until enrollment completes.
+  </Step>
+  <Step title="Verify enrollment">
+    The wizard automatically runs `fprintd-verify` after enrollment to confirm the fingerprint works.
+  </Step>
+</Steps>
+
+After setup, your fingerprint works for:
+- `sudo` commands in the terminal
+- Polkit authorization prompts (e.g. package manager GUIs)
+- The lock screen (Super + Escape)
+
+To remove fingerprint authentication and uninstall `fprintd`:
+
+```bash
+ryoku-setup-fingerprint --remove
+```
+
+## FIDO2 / hardware security key — `ryoku-setup-fido2`
+
+Register a FIDO2-compatible hardware key (such as a YubiKey or Nitrokey) for `sudo` and `polkit` authentication.
+
+<Steps>
+  <Step title="Plug in your FIDO2 key">
+    Insert the hardware key and unlock it if required.
+  </Step>
+  <Step title="Run the setup wizard">
+    ```bash
+    ryoku-setup-fido2
+    ```
+  </Step>
+  <Step title="Touch your key when prompted">
+    The wizard registers your key and writes the credential to `/etc/fido2/fido2`.
+  </Step>
+  <Step title="Test with sudo">
+    The wizard runs a `sudo` test automatically. Touch your key when it lights up to confirm it works.
+  </Step>
+</Steps>
+
+After setup, touching your key works in place of your password for `sudo` and polkit prompts. To remove FIDO2 authentication:
+
+```bash
+ryoku-setup-fido2 --remove
+```
+
+## Brightness controls
+
+Ryoku provides brightness commands that display a SwayOSD overlay to show the new level. These are already bound to the appropriate media keys in Ryoku's default Hyprland bindings.
+
+```bash
+# Adjust display brightness (accepts brightnessctl step values)
+ryoku-brightness-display +5%     # Increase by 5%
+ryoku-brightness-display 5%-     # Decrease by 5%
+
+# Cycle keyboard backlight through steps
+ryoku-brightness-keyboard up
+ryoku-brightness-keyboard down
+ryoku-brightness-keyboard cycle  # Wrap around: max → off → low → ...
+```
+
+## Wi-Fi power saving — `ryoku-wifi-powersave`
+
+Enable or disable Wi-Fi power management across all wireless interfaces. Power saving improves battery life but can increase latency on some adapters.
+
+```bash
+ryoku-wifi-powersave on    # Enable power saving
+ryoku-wifi-powersave off   # Disable power saving
+```
+
+<Note>
+This change is not persistent across reboots. If you want to make it permanent, add the command to your `~/.config/hypr/autostart.conf` or a systemd user service.
+</Note>
+
+## Firmware updates — `ryoku-update-firmware`
+
+Update system firmware using `fwupd`. The command installs `fwupd` if it is missing, ensures the fwupd EFI binary is in place for UEFI capsule updates, and then fetches and applies any available firmware updates.
+
+```bash
+ryoku-update-firmware
+```
+
+Run this periodically, especially after major Ryoku updates, to keep your hardware firmware current. Framework laptops in particular ship firmware updates frequently via `fwupd`.
+
+## Hibernation
+
+Ryoku supports suspend-then-hibernate on compatible hardware using a Btrfs swapfile.
+
+### Check availability — `ryoku-hibernation-available`
+
+Returns exit 0 if hibernation is currently configured and available:
+
+```bash
+if ryoku-hibernation-available; then
+  echo "Hibernation is ready"
+else
+  echo "Hibernation is not configured"
+fi
+```
+
+### Set up hibernation — `ryoku-hibernation-setup`
+
+Configures hibernation for the first time. This command:
+
+- Creates a Btrfs subvolume and swapfile sized to your RAM
+- Adds the swapfile to `/etc/fstab`
+- Installs a `resume` hook in the initramfs
+- Adds `resume=` kernel parameters via the Limine bootloader
+- Offers to reboot to activate the changes
+
+```bash
+ryoku-hibernation-setup
+```
+
+<Warning>
+Hibernation setup requires the Limine bootloader and a Btrfs root partition — both are standard in a Ryoku Arch install. The swapfile will be the same size as your installed RAM. Make sure you have enough free space on your boot drive before running this command.
+</Warning>
+
+Once hibernation is set up, the system will automatically suspend-then-hibernate after the idle timeout configured in `~/.config/hypr/hypridle.conf`.

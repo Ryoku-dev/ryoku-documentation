@@ -1,0 +1,265 @@
+---
+title: "Customize Hyprland keybinds, monitors, and idle settings"
+description: "Edit keybinds, monitor layout, input settings, idle timeouts, and visual style in your Hyprland config files under ~/.config/hypr/ in Ryoku Arch."
+---
+
+Ryoku Arch uses Hyprland as its Wayland compositor. Your Hyprland configuration lives under `~/.config/hypr/` and is split into focused files — one for keybinds, one for input, one for visual style, and so on. This structure means you can tweak individual areas without touching unrelated settings.
+
+## How the config is loaded
+
+The top-level `~/.config/hypr/hyprland.conf` sources everything in order: Ryoku's defaults first, then your user files, then any active toggle snippets:
+
+```conf
+# ~/.config/hypr/hyprland.conf
+
+# Ryoku defaults (don't edit these paths directly)
+source = ~/.local/share/ryoku/default/hypr/autostart.conf
+source = ~/.local/share/ryoku/default/hypr/bindings/media.conf
+source = ~/.local/share/ryoku/default/hypr/bindings/clipboard.conf
+source = ~/.local/share/ryoku/default/hypr/bindings/tiling-v2.conf
+source = ~/.local/share/ryoku/default/hypr/bindings/utilities.conf
+source = ~/.local/share/ryoku/default/hypr/envs.conf
+source = ~/.local/share/ryoku/default/hypr/looknfeel.conf
+source = ~/.local/share/ryoku/default/hypr/input.conf
+source = ~/.local/share/ryoku/default/hypr/windows.conf
+source = ~/.config/ryoku/current/theme/hyprland.conf
+
+# Your user overrides (edit these)
+source = ~/.config/hypr/monitors.conf
+source = ~/.config/hypr/input.conf
+source = ~/.config/hypr/bindings.conf
+source = ~/.config/hypr/looknfeel.conf
+source = ~/.config/hypr/autostart.conf
+
+# Toggle config flags (managed automatically by ryoku-* commands)
+source = ~/.local/state/ryoku/toggles/hypr/*.conf
+```
+
+Because your user files are sourced after the defaults, any setting you define there overrides the corresponding Ryoku default.
+
+<Warning>
+Avoid adding personal config directly to `~/.config/hypr/hyprland.conf`. Use the dedicated files (`bindings.conf`, `looknfeel.conf`, etc.) instead — they are designed for your additions and will not conflict with future Ryoku updates. If you do add settings at the bottom of `hyprland.conf`, they work, but keep them clearly separated with comments.
+</Warning>
+
+## Keybinds — `bindings.conf`
+
+Add your own application shortcuts and web app launchers to `~/.config/hypr/bindings.conf`. Settings here override any conflicting default bindings.
+
+```conf
+# ~/.config/hypr/bindings.conf
+
+# Launch applications
+bindd = SUPER, RETURN, Terminal, exec, uwsm-app -- xdg-terminal-exec
+bindd = SUPER SHIFT, RETURN, Browser, exec, ryoku-launch-browser
+
+# Open a web app in a dedicated browser window
+bindd = SUPER SHIFT, A, ChatGPT, exec, ryoku-launch-webapp "https://chatgpt.com"
+
+# Add your own bindings below
+# bindd = SUPER SHIFT, R, SSH to server, exec, alacritty -e ssh your-server
+```
+
+To override an existing Ryoku default binding, unbind it first and then define your replacement:
+
+```conf
+# Put Ryoku Menu on Super + Space instead of the default
+unbind = SUPER, SPACE
+bindd = SUPER, SPACE, Ryoku menu, exec, ryoku-menu
+```
+
+<Tip>
+Use `bindd` (with description) rather than `bind` so your keybinds appear correctly in the Ryoku help overlay.
+</Tip>
+
+## Input — `input.conf`
+
+Control your keyboard layout, repeat rate, touchpad behavior, and compose key in `~/.config/hypr/input.conf`. Uncomment the lines you want to change:
+
+```conf
+# ~/.config/hypr/input.conf
+
+input {
+  # Use multiple keyboard layouts; switch with Left Alt + Right Alt
+  # kb_layout = us,dk,eu
+
+  # Use a specific keyboard variant (e.g. intl for international keyboards)
+  # kb_variant = intl
+
+  # Compose key on Caps Lock (default)
+  kb_options = compose:caps
+
+  # Keyboard repeat rate (characters per second) and delay (ms before repeat starts)
+  repeat_rate = 40
+  repeat_delay = 250
+
+  # Start with numlock on
+  numlock_by_default = true
+
+  # Increase pointer sensitivity (default: 0, range: -1 to 1)
+  # sensitivity = 0.35
+
+  # Disable mouse acceleration
+  # force_no_accel = true
+
+  touchpad {
+    # Natural (inverse) scrolling
+    # natural_scroll = true
+
+    # Two-finger tap for right-click instead of lower-right corner click
+    # clickfinger_behavior = true
+
+    # Scrolling speed factor
+    scroll_factor = 0.4
+
+    # Keep touchpad active while typing
+    # disable_while_typing = false
+  }
+}
+```
+
+For gesture-based workspace switching with three-finger swipes, uncomment the relevant lines at the bottom of the file:
+
+```conf
+# Swipe three fingers horizontally to change workspaces
+gesture = 3, horizontal, workspace
+```
+
+## Look and feel — `looknfeel.conf`
+
+Adjust gaps, borders, window rounding, animations, and layout in `~/.config/hypr/looknfeel.conf`. All lines are commented out by default — uncomment the ones you want:
+
+```conf
+# ~/.config/hypr/looknfeel.conf
+
+general {
+  # Remove all gaps and borders
+  # gaps_in = 0
+  # gaps_out = 0
+  # border_size = 0
+
+  # Switch to a niri-like side-scrolling layout
+  # layout = scrolling
+}
+
+decoration {
+  # Round window corners
+  # rounding = 8
+
+  # Dim unfocused windows
+  # dim_inactive = true
+  # dim_strength = 0.15
+}
+
+animations {
+  # Disable all animations
+  # enabled = no
+}
+
+layout {
+  # Prevent overly wide single-window layouts on ultrawide screens
+  # single_window_aspect_ratio = 1 1
+}
+```
+
+## Monitor layout — `monitors.conf`
+
+Configure your display setup in `~/.config/hypr/monitors.conf`. Run `hyprctl monitors` to list detected monitors and their available resolutions.
+
+```conf
+# ~/.config/hypr/monitors.conf
+# Format: monitor = [port], resolution, position, scale
+
+# Auto-configure all monitors at their preferred resolution and scale
+monitor=,preferred,auto,auto
+
+# HiDPI setup for retina-class displays (2.8K 13", 5K 27", 6K 32")
+env = GDK_SCALE,2
+monitor=,preferred,auto,auto
+
+# 4K monitor at a fractional scale (good compromise for 27" or 32")
+# env = GDK_SCALE,1.75
+# monitor=,preferred,auto,1.6
+
+# 1080p or 1440p — straight 1x setup
+# env = GDK_SCALE,1
+# monitor=,preferred,auto,1
+
+# Rotated secondary monitor (transform: 1 = 90°, 3 = 270°)
+# monitor = DP-2, preferred, auto, 1, transform, 1
+
+# Framework 13 with Apple 6K XDR display
+# monitor = DP-5, 6016x3384@60, auto, 2
+# monitor = eDP-1, 2880x1920@120, auto, 2
+```
+
+<Note>
+`GDK_SCALE` controls scaling for GTK applications. Set it to the nearest whole number to your display scale to avoid blurry GTK UIs. For a 1.6× Hyprland scale, use `GDK_SCALE=2` (scale up) or `GDK_SCALE=1` (scale down and let Hyprland handle it).
+</Note>
+
+## Idle behavior — `hypridle.conf`
+
+Configure what happens when your system sits idle in `~/.config/hypr/hypridle.conf`. Timeouts are in seconds:
+
+```conf
+# ~/.config/hypr/hypridle.conf
+
+general {
+    lock_cmd = ryoku-lock-screen          # Lock screen command (includes 1Password)
+    before_sleep_cmd = loginctl lock-session   # Lock before suspend
+    after_sleep_cmd = sleep 1 && hyprctl dispatch dpms on  # Turn display on after wake
+    inhibit_sleep = 3                          # Wait until screen is locked before sleeping
+}
+
+listener {
+    timeout = 150                              # 2.5 min: launch screensaver
+    on-timeout = pidof hyprlock || ryoku-launch-screensaver
+}
+
+listener {
+    timeout = 151                              # 5 min: lock screen
+    on-timeout = loginctl lock-session
+}
+
+listener {
+    timeout = 330                              # 5.5 min: turn off keyboard backlight
+    on-timeout = brightnessctl -sd '*::kbd_backlight' set 0
+    on-resume = brightnessctl -rd '*::kbd_backlight'
+}
+
+listener {
+    timeout = 330                              # 5.5 min: turn off display
+    on-timeout = hyprctl dispatch dpms off
+    on-resume = hyprctl dispatch dpms on && brightnessctl -r
+}
+```
+
+Change the `timeout` values to adjust when each idle action fires. You can add additional listeners for custom actions.
+
+## Autostart — `autostart.conf`
+
+Add apps that should launch automatically when Hyprland starts by editing `~/.config/hypr/autostart.conf`. Ryoku's own autostart daemons run from a separate default file, so you only need to list your additions here:
+
+```conf
+# ~/.config/hypr/autostart.conf
+
+# Launch 1Password in the background on startup
+exec-once = uwsm-app -- 1password --silent
+
+# Start a VPN client
+exec-once = uwsm-app -- mullvad-vpn
+```
+
+## Resetting a Hyprland config file
+
+To restore any Hyprland config file to its Ryoku default (with an automatic backup of your current version):
+
+```bash
+ryoku-refresh-config hypr/bindings.conf
+ryoku-refresh-config hypr/input.conf
+ryoku-refresh-config hypr/looknfeel.conf
+ryoku-refresh-config hypr/monitors.conf
+ryoku-refresh-config hypr/hypridle.conf
+ryoku-refresh-config hypr/hyprland.conf
+```
+
+The backup is saved as `<filename>.bak.<timestamp>` in the same directory.

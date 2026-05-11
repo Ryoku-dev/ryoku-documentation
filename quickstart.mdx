@@ -1,0 +1,154 @@
+---
+title: "First steps after installing and booting Ryoku Arch"
+sidebarTitle: "Quick Start"
+description: "Set your first theme, learn keybindings, launch apps, run your first update, and install packages — the essential ryoku-* commands to know after install."
+---
+
+Once Ryoku has installed and you have logged in through the SDDM greeter, you are inside a Hyprland session configured with Ryoku's defaults. This guide walks you through the first things to do: pick a theme that suits you, orient yourself with the keybinding menu, launch your core apps, and keep your system up to date.
+
+## First steps
+
+<Steps>
+  <Step title="Check your Ryoku version">
+    Confirm the installation completed correctly and see which version you are running:
+
+    ```bash
+    ryoku-version
+    ```
+  </Step>
+
+  <Step title="List the available themes">
+    Ryoku ships 19 themes out of the box. Print the full list to pick one:
+
+    ```bash
+    ryoku-theme-list
+    ```
+
+    **Dark themes:** `catppuccin`, `ethereal`, `everforest`, `gruvbox`, `hackerman`, `kanagawa`, `lumon`, `matte-black`, `miasma`, `nord`, `osaka-jade`, `retro-82`, `ristretto`, `rose-pine`, `tokyo-night`, `vantablack`
+
+    **Light themes:** `catppuccin-latte`, `flexoki-light`, `white`
+  </Step>
+
+  <Step title="Set your theme">
+    Apply any theme at runtime. The change takes effect immediately across your terminal, Waybar, lock screen, and browser:
+
+    ```bash
+    ryoku-theme-set tokyo-night
+    ```
+
+    Swap to any other theme the same way. For example:
+
+    ```bash
+    ryoku-theme-set catppuccin
+    ryoku-theme-set gruvbox
+    ryoku-theme-set rose-pine
+    ```
+
+    <Tip>
+      Run `ryoku-theme-set` without arguments to see usage. The theme name must match one of the names returned by `ryoku-theme-list` exactly.
+    </Tip>
+  </Step>
+
+  <Step title="Learn the keybindings">
+    Open the keybinding reference to see all configured Hyprland shortcuts:
+
+    ```bash
+    ryoku-menu-keybindings
+    ```
+
+    You can also open the full Ryoku menu to navigate settings, updates, and tools:
+
+    ```bash
+    ryoku-menu
+    ```
+  </Step>
+
+  <Step title="Launch your core apps">
+    Ryoku provides named launch commands for the apps wired into your session. Use these instead of searching for binary names:
+
+    ```bash
+    ryoku-launch-browser    # Opens your configured web browser
+    ryoku-launch-editor     # Opens your configured text editor
+    ryoku-launch-shell      # Opens a terminal shell
+    ```
+
+    <Info>
+      These commands use `ryoku-launch-or-focus` under the hood, so they bring an existing window into focus instead of opening a duplicate if the app is already running.
+    </Info>
+
+    Other useful launchers:
+
+    ```bash
+    ryoku-launch-audio        # Audio settings
+    ryoku-launch-bluetooth    # Bluetooth settings
+    ryoku-launch-wifi         # Wi-Fi settings
+    ryoku-launch-clipboard    # Clipboard manager
+    ryoku-launch-drun         # Application launcher (Walker)
+    ```
+  </Step>
+
+  <Step title="Run your first system update">
+    Keep Ryoku, your Arch packages, AUR packages, and firmware up to date with one command:
+
+    ```bash
+    ryoku-update
+    ```
+
+    <Note>
+      On a freshly installed offline ISO system, `ryoku-update` also bootstraps `yay` on its first run so AUR packages can be managed going forward.
+    </Note>
+  </Step>
+
+  <Step title="Add packages">
+    Install any package from the official Arch repositories or the AUR:
+
+    ```bash
+    ryoku-pkg-add <package>
+    ```
+
+    For example:
+
+    ```bash
+    ryoku-pkg-add nmap
+    ryoku-pkg-add wireshark-qt
+    ```
+
+    `ryoku-pkg-add` detects whether a package is in the official repos or the AUR and uses the right tool automatically. You do not need to call `pacman` or `yay` directly.
+  </Step>
+</Steps>
+
+## Common next steps
+
+<CardGroup cols={2}>
+  <Card title="Optional software" icon="package" href="/guides/optional-software">
+    Install extras like Steam, VSCode, Docker databases, NordVPN, Tailscale, or Dropbox using `ryoku-install-*` commands.
+  </Card>
+  <Card title="Hardware setup" icon="cpu" href="/configuration/hardware">
+    Configure fingerprint auth, FIDO2 keys, DNS, power profiles, and display scaling for your specific machine.
+  </Card>
+  <Card title="Themes in depth" icon="palette" href="/themes/overview">
+    Learn how themes are structured, how to install extra lock screen themes with `ryoku-install-qylock`, and how to create your own.
+  </Card>
+  <Card title="Full command reference" icon="terminal" href="/commands/overview">
+    Browse all 230+ `ryoku-*` commands organized by prefix category.
+  </Card>
+</CardGroup>
+
+## Useful commands to know early
+
+| Command | What it does |
+|---|---|
+| `ryoku-theme-set <name>` | Switch to a named theme |
+| `ryoku-theme-list` | List all available themes |
+| `ryoku-theme-current` | Show the currently active theme |
+| `ryoku-pkg-add <package>` | Install a package (pacman or AUR) |
+| `ryoku-pkg-drop <package>` | Remove a package |
+| `ryoku-update` | Update the full system |
+| `ryoku-version` | Show the installed Ryoku version |
+| `ryoku-menu` | Open the Ryoku control menu |
+| `ryoku-menu-keybindings` | Show all keybindings |
+| `ryoku-refresh-config <path>` | Reset a config file to the Ryoku default |
+| `ryoku-restart-waybar` | Restart the status bar |
+| `ryoku-toggle-nightlight` | Toggle night light (blue light filter) |
+| `ryoku-toggle-touchpad` | Toggle touchpad on or off |
+| `ryoku-lock-screen` | Lock the screen immediately |

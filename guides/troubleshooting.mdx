@@ -1,0 +1,262 @@
+---
+title: "Fix common problems in Ryoku Arch: desktop and system"
+description: "Fixes for common Ryoku Arch problems: restart desktop components, restore corrupted configs, collect debug info, and roll back after a broken update."
+---
+
+Most Ryoku issues fall into one of a few categories: a desktop component that stopped responding, a config file that diverged from the defaults, a package or service misbehaving after an update, or something more unusual that requires a debug log. Start with the restart commands for the component in question before reaching for heavier tools.
+
+<Tip>
+When something is wrong and you cannot identify the cause, run `ryoku-debug` first. It collects system information, kernel messages, journal errors, and installed package list into a single file. You can upload it directly from the command and share the URL in a GitHub issue.
+
+```bash
+ryoku-debug
+```
+</Tip>
+
+---
+
+<AccordionGroup>
+
+<Accordion title="Desktop components not responding">
+Ryoku's Wayland desktop stack is composed of independent services. If one component hangs or stops updating, restart it individually rather than logging out.
+
+**Waybar (status bar):**
+
+```bash
+ryoku-restart-waybar
+```
+
+**Mako (notifications):**
+
+```bash
+ryoku-restart-mako
+```
+
+**PipeWire (audio):**
+
+```bash
+ryoku-restart-pipewire
+```
+
+**Bluetooth:**
+
+```bash
+ryoku-restart-bluetooth
+```
+
+**Wi-Fi:**
+
+```bash
+ryoku-restart-wifi
+```
+
+**Hyprland compositor (via hyprctl):**
+
+```bash
+ryoku-restart-hyprctl
+```
+
+**Hypridle (idle daemon):**
+
+```bash
+ryoku-restart-hypridle
+```
+
+**Hyprsunset (night light):**
+
+```bash
+ryoku-restart-hyprsunset
+```
+
+**Walker (app launcher):**
+
+```bash
+ryoku-restart-walker
+```
+
+**SwayOSD (on-screen display for volume/brightness):**
+
+```bash
+ryoku-restart-swayosd
+```
+
+**tmux:**
+
+```bash
+ryoku-restart-tmux
+```
+
+**Trackpad:**
+
+```bash
+ryoku-restart-trackpad
+```
+
+</Accordion>
+
+<Accordion title="Audio issues">
+
+If audio is not working or the wrong output is active, restart PipeWire first:
+
+```bash
+ryoku-restart-pipewire
+```
+
+If PipeWire is running but you need to switch between audio outputs (speakers, headphones, Bluetooth):
+
+```bash
+ryoku-cmd-audio-switch
+```
+
+This opens an interactive picker listing all available audio sinks. Select the one you want to use.
+
+</Accordion>
+
+<Accordion title="Theme not applying or visual glitches">
+
+If you switch themes and the change does not fully take effect across all components, force a theme refresh:
+
+```bash
+ryoku-theme-refresh
+```
+
+This re-applies the current theme to all configured surfaces, including Waybar, Hyprland, the terminal, and the lock screen. If a specific component still looks wrong after a refresh, check whether its config needs to be reset to defaults (see the "Config got corrupted or diverged" section below).
+
+</Accordion>
+
+<Accordion title="Config got corrupted or diverged from defaults">
+
+If a config file is broken or you have made changes you want to discard, restore it to the Ryoku default with `ryoku-refresh-config`. Your existing file is backed up with a timestamp before the default is copied over.
+
+```bash
+ryoku-refresh-config hypr/hyprland.conf
+ryoku-refresh-config hypr/hyprlock.conf
+ryoku-refresh-config waybar/config.jsonc
+```
+
+The argument is the path relative to `~/.config/`. After restoring, restart the affected component:
+
+```bash
+ryoku-restart-waybar      # if you refreshed the Waybar config
+ryoku-restart-hyprctl     # if you refreshed the Hyprland config
+```
+
+</Accordion>
+
+<Accordion title="Screen recording not working">
+
+If `gpu-screen-recorder` or OBS Studio is not capturing correctly, check whether the screen recording command is available:
+
+```bash
+ryoku-cmd-screenrecord
+```
+
+This verifies that the recording dependencies are in place and starts a screen recording session. If it fails, check that `gpu-screen-recorder` is installed and that you have the correct GPU driver loaded.
+
+</Accordion>
+
+<Accordion title="Need to roll back after a bad update">
+
+**Take a snapshot before updating** (see the [updating guide](/guides/updating#snapshots-and-rollback) for the full workflow).
+
+If you have already updated and the system is broken, restore from the snapshot taken automatically at update time:
+
+```bash
+ryoku-snapshot restore
+```
+
+This presents a menu of available btrfs snapshots at the next boot. Select the snapshot taken just before the problematic update.
+
+For a migration-based Ryoku install that needs to revert to the pre-Ryoku state (Omarchy):
+
+```bash
+ryoku-rollback
+```
+
+<Warning>
+`ryoku-rollback` restores `/` and `/home` to the pre-migration snapshot. All files written after the snapshot was taken will be lost. The system reboots immediately after the rollback is queued.
+</Warning>
+
+</Accordion>
+
+<Accordion title="Full reinstall options">
+
+When a selective fix is not enough, Ryoku provides granular reinstall commands.
+
+**Reinstall everything** (packages, configs, and git state). All user config changes will be lost:
+
+```bash
+ryoku-reinstall
+```
+
+**Reinstall only the git repository** (pull a fresh copy of the Ryoku scripts):
+
+```bash
+ryoku-reinstall-git
+```
+
+**Reinstall only the default packages** (re-run the base package install):
+
+```bash
+ryoku-reinstall-pkgs
+```
+
+**Reinstall only the default configs** (reset all `~/.config/` files to Ryoku defaults):
+
+```bash
+ryoku-reinstall-configs
+```
+
+**Remove pre-installed apps** you do not want:
+
+```bash
+ryoku-remove-preinstalls
+```
+
+</Accordion>
+
+<Accordion title="Collecting debug information">
+
+`ryoku-debug` generates a comprehensive log file containing system information (`inxi`), kernel messages (`dmesg`), journal errors, and the full installed package list. It then offers to upload the log, view it in the pager, or save it locally.
+
+```bash
+ryoku-debug
+```
+
+Options:
+
+```bash
+ryoku-debug --print       # print the log to stdout and exit
+ryoku-debug --no-sudo     # skip dmesg (useful if sudo is unavailable)
+```
+
+**Uploading logs for support:**
+
+To share a specific log type with a maintainer, use `ryoku-upload-log`. Logs are uploaded to `0x0.st` and expire after 24 hours.
+
+```bash
+ryoku-upload-log install        # installation log (default)
+ryoku-upload-log this-boot      # current boot journal
+ryoku-upload-log last-boot      # previous boot journal
+ryoku-upload-log installed      # system info + full package list
+```
+
+The command prints a URL you can paste into a GitHub issue. Files expire after 24 hours, so share the URL promptly.
+
+<Tip>
+If you are reporting a bug, `ryoku-upload-log this-boot` or `ryoku-debug` (then "Upload log") gives maintainers the most useful information. Include your `ryoku-version` output alongside the log URL.
+</Tip>
+
+</Accordion>
+
+</AccordionGroup>
+
+---
+
+## Getting further help
+
+If none of the above resolves your issue, open an issue at [github.com/neur0map/ryoku-arch/issues](https://github.com/neur0map/ryoku-arch/issues). Include:
+
+- Output of `ryoku-version`
+- A `ryoku-debug` or `ryoku-upload-log` URL
+- A description of what you did before the issue appeared
