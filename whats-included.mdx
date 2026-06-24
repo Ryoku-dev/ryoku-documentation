@@ -1,0 +1,87 @@
+---
+title: "What's included in Ryoku Arch"
+sidebarTitle: "What's included"
+description: "Everything a Ryoku ISO install gives you: the Ryoku desktop, a curated app and tool set, developer toolchains, and the full system stack — a complete, pre-riced Arch-based distribution from first boot."
+---
+
+A Ryoku ISO install gives you a **complete, pre-riced desktop from first boot** — not a bare Arch system you then have to decorate. The guided installer partitions the disk (Btrfs with snapshots), pacstraps the package set below, pulls the Ryoku desktop from the signed `[ryoku]` repository, and sets up the Limine boot chain. Nothing else is required to land in a working, themed Hyprland session.
+
+<Note>
+**Ryoku is an Arch-based distribution**, not a script you run on top of Arch. It ships its own ISO and guided installer, its own signed package repository and keyring, its own desktop (the Quickshell-based Ryoku shell), its own package manager (GlazePKG), and its own update/recovery CLI. It is *built on* Arch — it uses Arch's repositories, `pacman`, and the AUR — so you keep Arch's rolling release and ecosystem underneath.
+</Note>
+
+## The Ryoku desktop
+
+Installed from the signed `[ryoku]` repository as the `ryoku-desktop` meta-package:
+
+| Package | What it is |
+|---|---|
+| `ryoku-shell` | The Quickshell desktop shell: the island/pill bar, launcher, lock screen, panels, and screen tools |
+| `ryoku-hub` | The settings app (`Super` + `,`) — Displays, Appearance, Lockscreen, Animations, Input, Keybinds, Window/Layer Rules, Shell, Connections, Updates, Extras |
+| `ryoku` | The control CLI: `update`, `doctor`, `rollback`, `recovery`, `snapshots`, `status` |
+| `ryoku-blobs` | The QML rendering plugin behind the shell's frame and surfaces |
+| `gpk` | GlazePKG, the Ryoku package manager |
+| `ryoku-keyring` | The signing keyring that trusts the `[ryoku]` repo |
+
+## Apps you'll use
+
+Ryoku ships tuned configs for these under `~/.config`. They are refreshed in place on update, while your own `*/user.*` override files always win.
+
+| App | Role |
+|---|---|
+| **Kitty** | Terminal, themed live from the wallpaper palette |
+| **Chromium** | Web browser |
+| **Nautilus** | Graphical file manager |
+| **Yazi** | Terminal file manager |
+| **mpv** | Media player |
+| **Neovim** | Editor (LazyVim starter) |
+| **Fish** + **Starship** | Shell and prompt |
+| **Fastfetch** | Branded system readout |
+
+**Terminal toolkit** wired into Fish by default: `bat` · `btop` · `eza` · `fd` · `fzf` · `ripgrep` · `zoxide` · `git` · `github-cli` · `lazygit`.
+
+## Developer toolchains
+
+Every machine is dev-ready out of the box (`dev.packages`):
+
+`go` · `nodejs` + `npm` · `rust` · `python` + `pip` + `pipx` · `mise` (runtime version manager)
+
+## Desktop & shell stack
+
+| | |
+|---|---|
+| **Compositor** | Hyprland (+ Xwayland, `xdg-desktop-portal-hyprland`/`-gtk`, `hyprpolkitagent`) |
+| **Shell runtime** | Quickshell + the `ryoku-blobs` plugin; `cava` (audio visualizer), `cliphist` (clipboard), `hyprpicker` (color picker), `openrgb` (keyboard/LED color) |
+| **Login & lock** | SDDM greeter + the qylock lock screen |
+| **Audio** | PipeWire (+ ALSA/Pulse bridges, WirePlumber), `playerctl` |
+| **Theming** | `wallust` generates the palette from your wallpaper; `awww` drives animated wallpaper transitions |
+| **Idle / power** | `hypridle`, `upower`, `brightnessctl` |
+
+## Screen, media & capture tools
+
+Driven by the shell's screen toolkit (`Super` + `D`) and the pill:
+
+`gpu-screen-recorder` (+ `wf-recorder` fallback) · `grim` + `slurp` (capture) · `tesseract` (OCR) · `zbar` (QR scan) · `hyprsunset` (night light) · `wtype` + Handy (voice dictation) · `localsend` (LAN file share) · `yt-dlp` · `ffmpeg` · `imagemagick`
+
+## System, boot & recovery
+
+| | |
+|---|---|
+| **Boot** | Limine + Plymouth, with UKI generation and snapshot-sync hooks |
+| **Filesystem** | Btrfs with subvolumes; `snapper` + `snap-pac` take automatic pre/post snapshots around every package transaction |
+| **Networking** | NetworkManager + iwd |
+| **AUR** | `yay` (bootstrapped on first install) |
+
+## Hardware drivers
+
+The installer detects your GPU and installs the generation-correct driver automatically — `nvidia-open` for Turing and newer, the proprietary `nvidia` stack for older cards, `vulkan-radeon` / `vulkan-intel` for AMD/Intel — plus the matching CPU microcode (`amd-ucode` / `intel-ucode`). Virtual machines use Mesa's virtio-gpu.
+
+## Fonts
+
+**Inter** (UI text) · **JetBrains Mono Nerd** (terminal and code) · **Noto Sans CJK** + **Noto Emoji**, so Japanese labels and the 力 mark render everywhere.
+
+---
+
+## What's *not* in the base
+
+Ryoku ships deliberately lean. Heavier or task-specific software — Steam, Docker, editors, security tooling, creative suites — installs **on demand as one-click extras kits** from the Hub's Extras page, so the base ISO stays small and fast. See [Optional software](/guides/optional-software).
