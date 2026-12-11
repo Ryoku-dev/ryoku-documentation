@@ -1,0 +1,33 @@
+:root { --ryoku-docs-ad-space: 112px; }
+
+#content-area { position: relative; }
+#content-area::before {
+  content: "";
+  display: block;
+  height: var(--ryoku-docs-ad-space);
+}
+#ryoku-docs-sponsor {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  min-height: var(--ryoku-docs-ad-space);
+  padding-block: 12px;
+  padding-inline: inherit;
+}
+#docs-inline {
+  min-height: calc(var(--ryoku-docs-ad-space) - 24px);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  font-family: inherit;
+  --ea-font-size: 14px;
+  --ea-bgcolor: transparent;
+  --ea-bgcolor-dark: transparent;
+}
+#docs-inline .ea-content { margin: 0; padding: 0; }
+#docs-inline .ea-callout { margin: 6px 0 0; padding: 0; text-align: left; }
+
+@media (max-width: 820px) {
+  :root { --ryoku-docs-ad-space: 128px; }
+}
+@media (max-width: 520px) {
+  :root { --ryoku-docs-ad-space: 148px; }
+}
