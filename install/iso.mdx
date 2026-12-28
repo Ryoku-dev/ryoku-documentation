@@ -13,7 +13,8 @@ There are ISOs for Arch Linux, CachyOS and Void Linux. See [Editions](/editions)
 - Arch and CachyOS need UEFI. The Void ISO boots on BIOS or UEFI.
 - Turn Secure Boot off in the firmware settings while you install.
 - A USB stick you can erase.
-- A working internet connection.
+
+The ISO carries everything it needs, so you can install without internet. Extra apps you pick may need it.
 
 ## Download
 
@@ -37,7 +38,7 @@ sudo dd if=ryoku.iso of=/dev/sdX bs=4M status=progress oflag=sync
 
 Check the name twice. `dd` overwrites whatever disk you give it.
 
-Ventoy is not supported.
+Ventoy does not work with the Arch and CachyOS ISOs. The Void ISO also starts from Ventoy.
 
 ## Boot
 
