@@ -1,0 +1,46 @@
+---
+title: "Updates"
+description: "Update Ryoku, and go back if you need to."
+---
+
+## Update
+
+```bash
+ryoku update
+```
+
+This updates Ryoku. Where your system supports snapshots, it takes one first. It also runs a health check.
+
+```bash
+ryoku update --system
+```
+
+This updates Ryoku and the Linux system underneath, including the kernel.
+
+`ryoku status` shows your version and what is waiting.
+
+On NixOS, updates work differently. See [the port](https://github.com/Ryoku-dev/Ryoku-on-NixOS).
+
+## Go back
+
+```bash
+ryoku rollback
+```
+
+This lists the releases you can return to, and snapshots where your system has them.
+
+```bash
+ryoku rollback --to <version>
+```
+
+This moves Ryoku to that version. It does not move the Linux system or the kernel. To follow new releases again, run `ryoku track stable`.
+
+For restoring a whole snapshot, read [rollback](https://github.com/Ryoku-dev/ryoku/blob/main/docs/cli.md).
+
+## Other commands
+
+Commands like `sudo pacman -Syu`, `sudo xbps-install -Syu` or `sudo dnf upgrade --refresh` are fine for the base system. But they can also install a newer Ryoku, and then only part of the update happens. The health check does not run, and your desktop can look reset.
+
+Use `ryoku update --system` instead.
+
+If you already ran one and it brought a new Ryoku, run `ryoku update` as your own user before you change any settings.
