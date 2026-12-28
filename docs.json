@@ -1,16 +1,16 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "name": "Ryoku Arch",
+  "name": "Ryoku",
   "theme": "aspen",
   "colors": {
     "primary": "#F25623",
     "light": "#FF6A3A"
   },
-  "favicon": "https://media.brand.dev/288cc7c4-5cef-4376-950b-bdf0083eedae.png",
+  "favicon": "/favicon.png",
   "navbar": {
     "primary": {
       "type": "github",
-      "href": "https://github.com/neur0map/ryoku-arch"
+      "href": "https://github.com/Ryoku-dev/ryoku"
     }
   },
   "navigation": {
@@ -18,52 +18,32 @@
       {
         "tab": "Documentation",
         "groups": [
-          {
-            "group": "Get Started",
-            "pages": [
-              "introduction",
-              "whats-included",
-              "installation",
-              "quickstart"
-            ]
-          },
-          {
-            "group": "Themes",
-            "pages": [
-              "themes/overview",
-              "themes/switching",
-              "themes/custom"
-            ]
-          },
-          {
-            "group": "Commands",
-            "pages": [
-              "commands/overview",
-              "commands/package-management",
-              "commands/system",
-              "commands/desktop"
-            ]
-          },
-          {
-            "group": "Configuration",
-            "pages": [
-              "configuration/overview",
-              "configuration/hyprland",
-              "configuration/hooks",
-              "configuration/hardware"
-            ]
-          },
-          {
-            "group": "Guides",
-            "pages": [
-              "guides/security-tooling",
-              "guides/optional-software",
-              "guides/updating",
-              "guides/troubleshooting"
-            ]
-          }
+          { "group": "Ryoku", "pages": ["index", "editions", "people"] },
+          { "group": "Install", "pages": ["install/iso", "install/existing-system"] },
+          { "group": "Use", "pages": ["update", "help", "guides"] }
         ]
       }
     ]
-  }
+  },
+  "redirects": [
+    { "source": "/introduction", "destination": "/" },
+    { "source": "/whats-included", "destination": "/guides" },
+    { "source": "/installation", "destination": "/install/iso" },
+    { "source": "/quickstart", "destination": "/" },
+    { "source": "/themes/overview", "destination": "/guides" },
+    { "source": "/themes/switching", "destination": "/guides" },
+    { "source": "/themes/custom", "destination": "/guides" },
+    { "source": "/commands/overview", "destination": "/guides" },
+    { "source": "/commands/package-management", "destination": "/update" },
+    { "source": "/commands/system", "destination": "/update" },
+    { "source": "/commands/desktop", "destination": "/guides" },
+    { "source": "/configuration/overview", "destination": "/guides" },
+    { "source": "/configuration/hyprland", "destination": "/guides" },
+    { "source": "/configuration/hooks", "destination": "/guides" },
+    { "source": "/configuration/hardware", "destination": "/guides" },
+    { "source": "/guides/security-tooling", "destination": "/" },
+    { "source": "/guides/optional-software", "destination": "/guides" },
+    { "source": "/guides/updating", "destination": "/update" },
+    { "source": "/guides/troubleshooting", "destination": "/help" }
+  ]
 }

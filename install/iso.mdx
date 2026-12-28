@@ -1,0 +1,55 @@
+---
+title: "From ISO"
+description: "Download, check, write to a USB stick and boot."
+---
+
+This is a fresh install. The installer can erase a whole disk, so copy anything you care about somewhere else first.
+
+There are two kinds of ISO:
+
+- **The online installer** is one small image for Arch Linux, CachyOS, Void Linux and NixOS. You pick one, and it downloads the newest packages. It needs internet during the install.
+- **The offline images** are bigger, one each for Arch Linux, CachyOS, Void Linux and NixOS. The packages are on the stick, so you can install without internet. Extra apps you pick may still need it.
+
+Not sure which system to pick? See [Editions](/editions).
+
+## Before
+
+- A 64-bit computer (x86_64) with at least 4 GB of memory, 8 GB recommended, and 32 GB of disk. For NixOS, 8 GB of memory and 64 GB of disk.
+- Arch, CachyOS and the offline NixOS image need UEFI. The Void ISO boots on BIOS or UEFI.
+- The online installer erases the whole disk for NixOS.
+- Turn Secure Boot off in the firmware settings while you install.
+- A USB stick you can erase.
+
+## Download
+
+Get the ISO from [ryoku.dev](https://ryoku.dev).
+
+## Verify
+
+This checks that the file is the one Ryoku made. Follow the steps at [ryoku.dev/verify](https://ryoku.dev/verify). If a check fails, do not use the file. Delete it and download it again.
+
+## Write
+
+The stick will be erased.
+
+On Windows, use Rufus and choose DD mode.
+
+On Linux, run `lsblk` to find the name of your stick. Then run this, with your file name in place of `ryoku.iso` and your stick in place of `/dev/sdX`:
+
+```bash
+sudo dd if=ryoku.iso of=/dev/sdX bs=4M status=progress oflag=sync
+```
+
+Check the name twice. `dd` overwrites whatever disk you give it.
+
+Ventoy works too. If the ISO does not start from it, write the stick as above.
+
+## Boot
+
+Plug the stick in and restart. Open the boot menu (often F12, F9 or Esc) and pick the stick. The installer guides you from there.
+
+Keeping Windows on the same machine? Read [installing on real hardware](https://github.com/Ryoku-dev/ryoku/blob/main/docs/installation-hardware.md) first. It needs UEFI.
+
+## Afterwards
+
+To turn Secure Boot back on with Arch or CachyOS, read [Secure Boot](https://github.com/Ryoku-dev/ryoku/blob/main/docs/cli.md#secure-boot).
