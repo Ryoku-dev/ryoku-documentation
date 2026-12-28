@@ -5,16 +5,19 @@ description: "Download, check, write to a USB stick and boot."
 
 This is a fresh install. The installer can erase a whole disk, so copy anything you care about somewhere else first.
 
-There are ISOs for Arch Linux, CachyOS and Void Linux. See [Editions](/editions).
+There are two kinds of ISO:
+
+- **The online installer** is one small image for Arch Linux, CachyOS, Void Linux and NixOS. You pick one, and it downloads the newest packages. It needs internet during the install.
+- **The offline images** are bigger, one each for Arch Linux, CachyOS, Void Linux and NixOS. The packages are on the stick, so you can install without internet. Extra apps you pick may still need it.
+
+Not sure which system to pick? See [Editions](/editions).
 
 ## Before
 
-- A 64-bit computer (x86_64) with at least 4 GB of memory, 8 GB recommended, and 32 GB of disk.
+- A 64-bit computer (x86_64) with at least 4 GB of memory, 8 GB recommended, and 32 GB of disk. For NixOS, plan on 8 GB of memory and 40 GB of disk.
 - Arch and CachyOS need UEFI. The Void ISO boots on BIOS or UEFI.
 - Turn Secure Boot off in the firmware settings while you install.
 - A USB stick you can erase.
-
-The ISO carries everything it needs, so you can install without internet. Extra apps you pick may need it.
 
 ## Download
 
@@ -38,7 +41,7 @@ sudo dd if=ryoku.iso of=/dev/sdX bs=4M status=progress oflag=sync
 
 Check the name twice. `dd` overwrites whatever disk you give it.
 
-Ventoy does not work with the Arch and CachyOS ISOs. The Void ISO also starts from Ventoy.
+Ventoy works too. If the ISO does not start from it, write the stick as above.
 
 ## Boot
 
