@@ -13,7 +13,7 @@ source: "https://github.com/Ryoku-dev/ryostore/tree/unstable-dev/subshells/netsc
 
 ![The Hi Widgets subshell](../images/subshells/netscope.webp)
 
-Desktop widgets that show information on your wallpaper, such as download and upload speed.
+Desktop widgets that show information on your wallpaper, such as LeetCode solved counts and download and upload speed.
 
 ## What it brings
 

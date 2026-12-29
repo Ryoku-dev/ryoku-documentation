@@ -68,7 +68,7 @@ UPSTREAM = {
 TEXT = {
     "netscope": {
         "summary": "Desktop widgets for solved puzzle counts and network speed.",
-        "description": "Desktop widgets that show information on your wallpaper, such as download and upload speed.",
+        "description": "Desktop widgets that show information on your wallpaper, such as LeetCode solved counts and download and upload speed.",
     },
 }
 
@@ -359,6 +359,8 @@ def brings(item):
         widgets = [w["label"] for group in (item["row"].get("widgets") or {}).values() for w in group]
     kinds = [p.split("/")[0] for p in parts]
     lines = [f"- {text}" for kind, text in KINDS.items() if kind in kinds]
+    if "desktop" in kinds and "bar" not in kinds and not item["meta"].get("shell", {}).get("componentsOnly"):
+        lines.insert(0, "- Its own bar and panels, with the whole desktop")
     if widgets:
         lines.append("- Desktop widgets: " + ", ".join(dict.fromkeys(widgets)))
     elif "desktopWidgets" in kinds:

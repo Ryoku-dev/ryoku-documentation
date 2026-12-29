@@ -22,6 +22,7 @@ The Caelestia shell's framed bar, dashboard, launcher, utilities, session menu, 
 
 ## What it brings
 
+- Its own bar and panels, with the whole desktop
 - An app launcher
 - A recording card
 - A lock screen
