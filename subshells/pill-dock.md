@@ -9,7 +9,7 @@ licence: "MIT"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/pill-dock"
 ---
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The Pill Dock subshell](../images/subshells/pill-dock.webp)
 
@@ -31,4 +31,4 @@ ryostore install subshells pill-dock
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/pill-dock/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/pill-dock/README.md)

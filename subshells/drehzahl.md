@@ -35,4 +35,4 @@ ryostore install subshells drehzahl
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/unstable-dev/subshells/drehzahl/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/unstable-dev/subshells/drehzahl/README.md)

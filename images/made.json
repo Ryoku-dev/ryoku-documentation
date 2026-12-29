@@ -5,8 +5,8 @@
     "source": "ryostore:subshells/arcane/preview.webp"
   },
   "images/subshells/caelestia.webp": {
-    "sha256": "92483d8b1a942af286ab5bb03373bf6c84ce32569bb153b705bbf4e85b149aac",
-    "source": "ryostore:subshells/caelestia/preview.webp"
+    "sha256": "19b860f1b3c955efed42978963391c39982e37a8f1d1f75076255e52eddcbcb7",
+    "source": "ryostore:subshells/caelestia/screenshots/performance.webp"
   },
   "images/subshells/chroma.webp": {
     "sha256": "d0a74705161c37fe9431d35802a634abac256a3a558bf89fcde49aa785862483",
@@ -30,20 +30,21 @@
     "source": "ryostore:subshells/glasspane/preview.webp"
   },
   "images/subshells/gokko.webp": {
-    "sha256": "d7dcf714cf6ec414e32550897603dd48bb47b7b8f976f2313e0f0fe8c1cc06d0",
-    "source": "ryostore:subshells/gokko/screenshots/launcher/apps.png"
+    "sha256": "e5fc35589f76cf23960c014d79b8f2e02c63c3088f3afc7149dcea0cd24f5046",
+    "source": "ryostore:subshells/gokko/screenshots/subshell/widgets.png"
   },
   "images/subshells/hakuspace.webp": {
-    "sha256": "f0e7881e256f28d9009543c60f31743453b57886170c9f371cab93401fdeb11d",
-    "source": "ryostore:subshells/hakuspace/preview.webp"
+    "sha256": "ac803b16ac97659047d262768cde7324ec8503d6b03045b916565e206db39d14",
+    "source": "ryostore:subshells/hakuspace/screenshots/hikai-2.webp"
   },
   "images/subshells/ii-p3drovfx.webp": {
     "sha256": "3cf00a6269beb9f0beeace69e5bbc3895e3d285eecd38a935a06f73f08e14218",
     "source": "ryostore:subshells/ii-p3drovfx/preview.webp"
   },
   "images/subshells/imi.webp": {
-    "sha256": "eb0a8159fe63996f96f7a0503c6f01c00fc37b1d7f0c99522cebd3fa03275f45",
-    "source": "ryostore:subshells/imi/preview.webp"
+    "crop": "1920x1010+0+66",
+    "sha256": "a642d373f1c0b7b8e6df2da29ecf966e93297005bee64fabc366217a9cf3fcee",
+    "source": "ryostore:subshells/imi/screenshots/subshell/dashboard.webp"
   },
   "images/subshells/internet-angel.webp": {
     "crop": "1920x1010+0+0",
@@ -55,7 +56,6 @@
     "source": "ryostore:subshells/iris/screenshots/subshell/launcher.png"
   },
   "images/subshells/kairos.webp": {
-    "crop": "475x630+420+90",
     "sha256": "56461a835f3063d43eda353b49c4906b3e905aa1464611b54b131a53395420de",
     "source": "ryoku:ryoku/shell/quickshell/shell/subshells/kairos/preview.webp"
   },
@@ -104,8 +104,8 @@
     "source": "ryostore-unstable:subshells/pill-launcher/screenshots/all.webp"
   },
   "images/subshells/python.webp": {
-    "sha256": "9bc0f5dd70dc1f04070fb8eb55e18fe97d9a8cb8048b008a50b8052668cd5361",
-    "source": "ryostore:subshells/python/preview.webp"
+    "sha256": "a76ab146f64fee07c5f3129a5500eb2bf330f3cd35b375886cfcaac3798acfa1",
+    "source": "ryostore:subshells/python/screenshots/subshell/launcher.png"
   },
   "images/subshells/qsbar.webp": {
     "sha256": "b648168484ee9e1125980523bb170b71d22d71244d5a8a527c1082cddbeba2c2",

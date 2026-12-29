@@ -9,7 +9,7 @@ licence: "MIT"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/minecraft-clock"
 ---
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The Minecraft Clock subshell](../images/subshells/minecraft-clock.webp)
 
@@ -31,4 +31,4 @@ ryostore install subshells minecraft-clock
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/minecraft-clock/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/minecraft-clock/README.md)

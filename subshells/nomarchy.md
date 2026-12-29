@@ -10,9 +10,9 @@ licence: "MIT"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/nomarchy"
 ---
 
-Nomarchy is a port of [Omarchy](https://github.com/basecamp/omarchy) by 37signals LLC and Omarchy contributors, with Noctalia contributors. Thank them there: if you like it, support that project.
+Nomarchy is a port of [Omarchy](https://github.com/basecamp/omarchy) by 37signals LLC and Omarchy contributors, with Noctalia contributors. If you like it, please support the original.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 > **Unstable** The unstable track has Nomarchy 1.4.1; this page describes 1.4.0.
 
@@ -48,5 +48,5 @@ ryoku-shell shells apply nomarchy
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/nomarchy/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/nomarchy/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/nomarchy/data/KEYBINDINGS.md)

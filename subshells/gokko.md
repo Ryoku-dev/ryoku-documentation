@@ -10,9 +10,9 @@ licence: "MIT AND GPL-3.0-only"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/gokko"
 ---
 
-MacShell is a port of [MacShell](https://github.com/0-ss/MacShell) by Rickky (0-ss). Thank them there: if you like it, support that project. Ported to Ryoku by aethctl and the Ryoku Team.
+MacShell is a port of [MacShell](https://github.com/0-ss/MacShell) by Rickky (0-ss). If you like it, please support the original. Ported to Ryoku by aethctl and the Ryoku Team.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 > **Unstable** The unstable track has MacShell 0.7.2; this page describes 0.7.1.
 
@@ -51,5 +51,5 @@ ryoku-shell shells apply gokko
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/gokko/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/gokko/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/gokko/data/KEYBINDINGS.md)

@@ -10,9 +10,9 @@ licence: "AGPL-3.0-or-later"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/python"
 ---
 
-Python is a port of [Serpantinum](https://github.com/ilyamiro/serpantinum) by ilyamiro. Thank them there: if you like it, support that project. Ported to Ryoku by the Ryoku Team.
+Python is a port of [Serpantinum](https://github.com/ilyamiro/serpantinum) by ilyamiro. If you like it, please support the original. Ported to Ryoku by the Ryoku Team.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 > **Unstable** The unstable track has Python 1.5.2; this page describes 1.5.1.
 
@@ -31,7 +31,7 @@ Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop f
 - Notification cards
 - A wallpaper picker
 - A password prompt
-- Desktop widgets: Python Visualizer, Snake, Python Clock, Python Music, Python Weather, Python Image, Python User, Python CPU, Python RAM, Python Temperature, Python Disk, Python Battery, Python GitHub, Python Notes, Python Timer, Python Text
+- 16 desktop widgets, such as Python Visualizer, Snake, Python Clock, Python Music, Python Weather, Python Image
 - 95 presets
 - 94 colour schemes
 
@@ -51,5 +51,5 @@ ryoku-shell shells apply python
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/python/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/python/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/python/data/KEYBINDINGS.md)

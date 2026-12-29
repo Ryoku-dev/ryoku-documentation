@@ -10,9 +10,9 @@ licence: "GPL-3.0-only"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/iris"
 ---
 
-Shima is a port of [iNiR](https://github.com/snowarch/iNiR) by snowarch and iNiR contributors. Thank them there: if you like it, support that project. Ported to Ryoku by the Ryoku Team.
+Shima is a port of [iNiR](https://github.com/snowarch/iNiR) by snowarch and iNiR contributors. If you like it, please support the original. Ported to Ryoku by the Ryoku Team.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 > **Unstable** The unstable track has Shima 4.0.4; this page describes 3.0.4.
 
@@ -32,7 +32,7 @@ Shima adapts iNiR 3's iRiS family as a modular subshell: the Island bar with its
 - A power menu
 - A wallpaper picker
 - A password prompt
-- Desktop widgets: Weather, Clock, World clock, Day, Uptime, Now Playing, Shima Visualizer, Vitals, Batteries, Notes, Up next, Calendar, Date, Tasks, Timers, News, Profile, Custom Image, Image Converter, Japanese Type, Editorial, Shape, Controls, Screen Time, Palette, Lyrics
+- 26 desktop widgets, such as Weather, Clock, World clock, Day, Uptime, Now Playing
 - 76 presets
 - 48 colour schemes
 
@@ -52,5 +52,5 @@ ryoku-shell shells apply iris
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/iris/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/iris/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/iris/data/KEYBINDINGS.md)

@@ -37,4 +37,4 @@ ryostore install subshells pill-launcher
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/unstable-dev/subshells/pill-launcher/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/unstable-dev/subshells/pill-launcher/README.md)

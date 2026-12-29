@@ -32,12 +32,15 @@ PICTURES = {
     "arcane": ("preview.webp", "1920x1035+0+45", "top bar shows a temperature"),
     "dynamic-island": ("screenshots/controls.webp", None, "preview shows almost nothing"),
     "glasspane": ("preview.webp", "1920x1035+0+45", "top bar shows a network address"),
-    "gokko": ("screenshots/launcher/apps.png", None, "preview and desktop shots show weather and a city"),
+    "caelestia": ("screenshots/performance.webp", None, "preview shows no panel"),
+    "gokko": ("screenshots/subshell/widgets.png", None, "preview shows weather and a city"),
+    "hakuspace": ("screenshots/hikai-2.webp", None, "preview shows no panel"),
+    "imi": ("screenshots/subshell/dashboard.webp", "1920x1010+0+66", "preview shows no panel; the cut part greets a person"),
     "internet-angel": ("screenshots/control-panel.webp", "1920x1010+0+0", "preview and taskbar show window titles"),
     "iris": ("screenshots/subshell/launcher.png", None, "preview shows city clocks"),
-    "kairos": ("preview.webp", "475x630+420+90", "preview shows weather in a city"),
     "minflair": ("screenshots/convex.webp", None, "preview shows little"),
     "pill-launcher": ("screenshots/all.webp", None, "preview shows file names"),
+    "python": ("screenshots/subshell/launcher.png", None, "preview shows no panel"),
     "sparkfrost": ("screenshots/launcher.webp", None, "preview shows a note with a name"),
     "tansu": ("screenshots/subshell/desktop.webp", None, "preview shows a user and PC name"),
     "valentines": ("screenshots/synth-launcher.webp", None, "preview shows a user name and a camera film"),
@@ -362,7 +365,9 @@ def brings(item):
     if "desktop" in kinds and "bar" not in kinds and not item["meta"].get("shell", {}).get("componentsOnly"):
         lines.insert(0, "- Its own bar and panels, with the whole desktop")
     if widgets:
-        lines.append("- Desktop widgets: " + ", ".join(dict.fromkeys(widgets)))
+        names = list(dict.fromkeys(widgets))
+        lines.append("- Desktop widgets: " + ", ".join(names) if len(names) <= 12 else
+                     f"- {len(names)} desktop widgets, such as " + ", ".join(names[:6]))
     elif "desktopWidgets" in kinds:
         lines.append("- Desktop widgets")
     for kind, one, many in (("preset", "preset", "presets"), ("colorscheme", "colour scheme", "colour schemes")):
@@ -402,14 +407,14 @@ def subshell_page(item, has_picture):
     if ported:
         porters = meta.get("porters")
         out.append(f"{name} is a port of [{UPSTREAM[item['id']]}]({upstream}) by {item['maker']}. "
-                   "Thank them there: if you like it, support that project."
+                   "If you like it, please support the original."
                    + (f" Ported to Ryoku by {people(porters)}.".replace("Ryoku Team", "the Ryoku Team") if porters else ""))
     if item["shipped"]:
-        out.append(f"{name} comes with Ryoku: everybody has it.")
+        out.append(f"{name} comes with Ryoku, so you already have it.")
     elif item["stable"] == "not yet":
         out.append(f"> **Unstable** Only people on the unstable track see {name} for now.")
     else:
-        out.append("Pinned for stable: everybody can install it.")
+        out.append("It is in the Store for everybody, on stable and on unstable.")
         if item["unstable"] != item["stable"]:
             out.append(f"> **Unstable** The unstable track has {name} {item['unstable']}; "
                        f"this page describes {item['stable']}.")
@@ -427,7 +432,7 @@ def subshell_page(item, has_picture):
     if access:
         out.append("## What it can reach\n\n" + "\n".join(
             f"- **{key.capitalize()}**: {value}" for key, value in access.items()))
-    links = [f"- [README]({item['url'].replace('/tree/', '/blob/')}/README.md)"]
+    links = [f"- [Its page in the Store's source]({item['url'].replace('/tree/', '/blob/')}/README.md)"]
     if (item["folder"] / "data/KEYBINDINGS.md").exists():
         links.append(f"- [Shortcuts]({item['url'].replace('/tree/', '/blob/')}/data/KEYBINDINGS.md)")
     out.append("## More\n\n" + "\n".join(links))
@@ -435,13 +440,18 @@ def subshell_page(item, has_picture):
 
 
 def index_list(found):
-    lines = []
-    for item in sorted(found, key=lambda i: (i["stable"] == "not yet", i["name"].lower())):
-        page = f"{item['id']}.md"
-        only = " Unstable only." if item["stable"] == "not yet" else ""
-        lines.append(f"- [![{item['name']}](../images/subshells/{item['id']}.webp)]({page}) "
-                     f"**[{item['name']}]({page})** by {item['maker']}. {item['summary']}{only}\n")
-    return "\n" + "".join(lines) + "\n"
+    groups = (("Comes with Ryoku", "", lambda i: i["shipped"]),
+              ("In the Store, for everybody", "", lambda i: not i["shipped"] and i["stable"] != "not yet"),
+              ("In the Store, unstable only", "These are new. People on the [unstable track](../keep/tracks.md) see them.\n\n",
+               lambda i: i["stable"] == "not yet"))
+    out = "\n"
+    for title, lead, belongs in groups:
+        rows = [f"- [![{i['name']}](../images/subshells/{i['id']}.webp)]({i['id']}.md) "
+                f"**[{i['name']}]({i['id']}.md)** by {i['maker']}. {i['summary']}\n"
+                for i in sorted(filter(belongs, found), key=lambda i: i["name"].lower())]
+        if rows:
+            out += f"## {title}\n\n{lead}{''.join(rows)}\n"
+    return out
 
 
 def single_parts(found):

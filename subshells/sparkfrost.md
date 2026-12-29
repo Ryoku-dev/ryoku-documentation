@@ -52,4 +52,4 @@ ryoku-shell shells apply sparkfrost
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/unstable-dev/subshells/sparkfrost/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/unstable-dev/subshells/sparkfrost/README.md)

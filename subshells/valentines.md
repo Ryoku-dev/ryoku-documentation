@@ -9,7 +9,7 @@ licence: "GPL-3.0-only"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/valentines"
 ---
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 > **Unstable** The unstable track has Valentines 2.1.4; this page describes 2.1.3.
 
@@ -52,5 +52,5 @@ ryoku-shell shells apply valentines
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/valentines/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/valentines/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/valentines/data/KEYBINDINGS.md)

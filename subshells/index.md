@@ -9,6 +9,13 @@ See [Install and switch](use.md) and [Parts, bars and rices](parts.md).
 
 <!-- made: subshells -->
 
+## Comes with Ryoku
+
+- [![Kairos](../images/subshells/kairos.webp)](kairos.md) **[Kairos](kairos.md)** by Ryoku Team. A clock island that opens into Android-style quick settings.
+- [![Orpheus](../images/subshells/orpheus.webp)](orpheus.md) **[Orpheus](orpheus.md)** by Ryoku Team. A fluid edge shell shaped by music and motion.
+
+## In the Store, for everybody
+
 - [![0xta](../images/subshells/oxta.webp)](oxta.md) **[0xta](oxta.md)** by Axenide. Ambxst's unified bar, island and dock, in Ryoku colours.
 - [![Arcane](../images/subshells/arcane.webp)](arcane.md) **[Arcane](arcane.md)** by aethctl. An antique tarot deck brought to life as a desktop bar.
 - [![Caelestia](../images/subshells/caelestia.webp)](caelestia.md) **[Caelestia](caelestia.md)** by caelestia-dots contributors. Framed Material 3 shell.
@@ -19,7 +26,6 @@ See [Install and switch](use.md) and [Parts, bars and rices](parts.md).
 - [![HakuSpace](../images/subshells/hakuspace.webp)](hakuspace.md) **[HakuSpace](hakuspace.md)** by Hakuimaku. HakuSpace's Hikai shell: flared top bar, HakuMenu, dock and dashboard.
 - [![ii-p3drovfx](../images/subshells/ii-p3drovfx.webp)](ii-p3drovfx.md) **[ii-p3drovfx](ii-p3drovfx.md)** by P3DROVFX, Scrimas, vaguesyntax and end-4. P3DROVFX's illogical-impulse desktop, part by part.
 - [![Imi](../images/subshells/imi.webp)](imi.md) **[Imi](imi.md)** by P3DROVFX, Scrimas, vaguesyntax and end-4. Imi's complete desktop, with an independent bar, dock, pop-ups and session screen.
-- [![Kairos](../images/subshells/kairos.webp)](kairos.md) **[Kairos](kairos.md)** by Ryoku Team. A clock island that opens into Android-style quick settings.
 - [![Karuma](../images/subshells/karuma.webp)](karuma.md) **[Karuma](karuma.md)** by feelyourwarmth. Paper-and-ink adaptive bar.
 - [![Lumania](../images/subshells/lumania.webp)](lumania.md) **[Lumania](lumania.md)** by rover. Notches on a screen frame.
 - [![MacShell](../images/subshells/gokko.webp)](gokko.md) **[MacShell](gokko.md)** by Rickky (0-ss). macOS-inspired Liquid Glass subshell.
@@ -28,7 +34,6 @@ See [Install and switch](use.md) and [Parts, bars and rices](parts.md).
 - [![Morph](../images/subshells/sukunabikona.webp)](sukunabikona.md) **[Morph](sukunabikona.md)** by aethctl. Five designs. One adaptive subshell.
 - [![Nomarchy](../images/subshells/nomarchy.webp)](nomarchy.md) **[Nomarchy](nomarchy.md)** by 37signals LLC and Omarchy contributors, with Noctalia contributors. Omarchy's plugin-driven bar and panels adapted to Ryoku.
 - [![Orbit](../images/subshells/orbit.webp)](orbit.md) **[Orbit](orbit.md)** by aethctl. Animated trajectory bar.
-- [![Orpheus](../images/subshells/orpheus.webp)](orpheus.md) **[Orpheus](orpheus.md)** by Ryoku Team. A fluid edge shell shaped by music and motion.
 - [![Pill Dock](../images/subshells/pill-dock.webp)](pill-dock.md) **[Pill Dock](pill-dock.md)** by steve. A floating pill of app icons with equal spacing.
 - [![Python](../images/subshells/python.webp)](python.md) **[Python](python.md)** by ilyamiro. Serpantinum's complete shell look, adapted for Ryoku.
 - [![QS Bar](../images/subshells/qsbar.webp)](qsbar.md) **[QS Bar](qsbar.md)** by HANCORE-linux. Hancore's adaptable top bar.
@@ -36,11 +41,16 @@ See [Install and switch](use.md) and [Parts, bars and rices](parts.md).
 - [![Shima](../images/subshells/iris.webp)](iris.md) **[Shima](iris.md)** by snowarch and iNiR contributors. Island bar, Shima dock, Spotlight and widgets for Ryoku.
 - [![Tansu](../images/subshells/tansu.webp)](tansu.md) **[Tansu](tansu.md)** by Blapples. A keycap desktop with a phone control centre: bar, dock, lock screen, widgets and more.
 - [![Valentines](../images/subshells/valentines.webp)](valentines.md) **[Valentines](valentines.md)** by dodo986. Valen-inspired Wayland desktop shell and official Ryoku subshell by dodo986.
-- [![Drehzahl](../images/subshells/drehzahl.webp)](drehzahl.md) **[Drehzahl](drehzahl.md)** by steve. A lock screen with a rev counter around the time. Unstable only.
-- [![Hi Widgets](../images/subshells/netscope.webp)](netscope.md) **[Hi Widgets](netscope.md)** by Himanshu Chandani. Desktop widgets for solved puzzle counts and network speed. Unstable only.
-- [![Internet Angel](../images/subshells/internet-angel.webp)](internet-angel.md) **[Internet Angel](internet-angel.md)** by dodo986. NEEDY STREAMER OVERDOSE Windose 20 desktop shell and Ryoku subshell by dodo986. Unstable only.
-- [![Pill Launcher](../images/subshells/pill-launcher.webp)](pill-launcher.md) **[Pill Launcher](pill-launcher.md)** by steve. One search pill for apps, documents and sums. Unstable only.
-- [![SparkFrost](../images/subshells/sparkfrost.webp)](sparkfrost.md) **[SparkFrost](sparkfrost.md)** by BRSDaniel2. A frosted bar, launcher and sound mixer that move. Unstable only.
-- [![Waage](../images/subshells/waage.webp)](waage.md) **[Waage](waage.md)** by steve. One centered bar in balance: places, time, state. Unstable only.
+
+## In the Store, unstable only
+
+These are new. People on the [unstable track](../keep/tracks.md) see them.
+
+- [![Drehzahl](../images/subshells/drehzahl.webp)](drehzahl.md) **[Drehzahl](drehzahl.md)** by steve. A lock screen with a rev counter around the time.
+- [![Hi Widgets](../images/subshells/netscope.webp)](netscope.md) **[Hi Widgets](netscope.md)** by Himanshu Chandani. Desktop widgets for solved puzzle counts and network speed.
+- [![Internet Angel](../images/subshells/internet-angel.webp)](internet-angel.md) **[Internet Angel](internet-angel.md)** by dodo986. NEEDY STREAMER OVERDOSE Windose 20 desktop shell and Ryoku subshell by dodo986.
+- [![Pill Launcher](../images/subshells/pill-launcher.webp)](pill-launcher.md) **[Pill Launcher](pill-launcher.md)** by steve. One search pill for apps, documents and sums.
+- [![SparkFrost](../images/subshells/sparkfrost.webp)](sparkfrost.md) **[SparkFrost](sparkfrost.md)** by BRSDaniel2. A frosted bar, launcher and sound mixer that move.
+- [![Waage](../images/subshells/waage.webp)](waage.md) **[Waage](waage.md)** by steve. One centered bar in balance: places, time, state.
 
 <!-- /made -->

@@ -9,7 +9,7 @@ licence: "GPL-3.0-only"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/sukunabikona"
 ---
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The Morph subshell](../images/subshells/sukunabikona.webp)
 
@@ -35,5 +35,5 @@ ryoku-shell shells apply sukunabikona
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/sukunabikona/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/sukunabikona/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/sukunabikona/data/KEYBINDINGS.md)

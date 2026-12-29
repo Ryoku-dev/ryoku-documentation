@@ -9,7 +9,7 @@ licence: "GPL-3.0-only"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/orbit"
 ---
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The Orbit subshell](../images/subshells/orbit.webp)
 
@@ -35,5 +35,5 @@ ryoku-shell shells apply orbit
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/orbit/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/orbit/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/orbit/data/KEYBINDINGS.md)

@@ -9,7 +9,7 @@ licence: "GPL-3.0-or-later"
 source: "https://github.com/Ryoku-dev/ryoku/tree/main/ryoku/shell/quickshell/shell/subshells/orpheus"
 ---
 
-Orpheus comes with Ryoku: everybody has it.
+Orpheus comes with Ryoku, so you already have it.
 
 ![The Orpheus subshell](../images/subshells/orpheus.webp)
 
@@ -31,4 +31,4 @@ ryoku-shell shells apply orpheus
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryoku/blob/main/ryoku/shell/quickshell/shell/subshells/orpheus/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryoku/blob/main/ryoku/shell/quickshell/shell/subshells/orpheus/README.md)

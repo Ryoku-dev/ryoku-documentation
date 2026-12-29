@@ -10,9 +10,9 @@ licence: "GPL-3.0-only"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/tansu"
 ---
 
-Tansu is a port of [SekaiPop](https://github.com/Blapples/SekaiPop) by Blapples. Thank them there: if you like it, support that project. Ported to Ryoku by dodo986 and the Ryoku Team.
+Tansu is a port of [SekaiPop](https://github.com/Blapples/SekaiPop) by Blapples. If you like it, please support the original. Ported to Ryoku by dodo986 and the Ryoku Team.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 > **Unstable** The unstable track has Tansu 3.1.4; this page describes 3.1.3.
 
@@ -55,5 +55,5 @@ ryoku-shell shells apply tansu
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/tansu/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/tansu/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/tansu/data/KEYBINDINGS.md)

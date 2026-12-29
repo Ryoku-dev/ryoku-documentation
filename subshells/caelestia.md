@@ -10,9 +10,9 @@ licence: "GPL-3.0-only"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/caelestia"
 ---
 
-Caelestia is a port of [the Caelestia shell](https://github.com/caelestia-dots/shell) by caelestia-dots contributors. Thank them there: if you like it, support that project. Ported to Ryoku by lhen.
+Caelestia is a port of [the Caelestia shell](https://github.com/caelestia-dots/shell) by caelestia-dots contributors. If you like it, please support the original. Ported to Ryoku by lhen.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 > **Unstable** The unstable track has Caelestia 2.5.1; this page describes 2.5.0.
 
@@ -46,5 +46,5 @@ ryoku-shell shells apply caelestia
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/caelestia/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/caelestia/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/caelestia/data/KEYBINDINGS.md)

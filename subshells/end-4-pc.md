@@ -10,9 +10,9 @@ licence: "GPL-3.0-only"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/end-4-pc"
 ---
 
-end-4-PC is a port of [end-4-PC](https://github.com/pctrade/end4-pC) by pc trade and end4-pC contributors, with end-4 and illogical-impulse contributors. Thank them there: if you like it, support that project.
+end-4-PC is a port of [end-4-PC](https://github.com/pctrade/end4-pC) by pc trade and end4-pC contributors, with end-4 and illogical-impulse contributors. If you like it, please support the original.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The end-4-PC subshell](../images/subshells/end-4-pc.webp)
 
@@ -33,7 +33,7 @@ A faithful port of end-4-PC by pc trade, the maintained fork of end-4's illogica
 - A password prompt
 - A lock screen
 - Its own settings
-- Desktop widgets: Visualizer, Custom image, Image card, Sticker, Calendar, Weather, Clock, Notes, Media, Image converter, Resources, World clock, User card, To-do, Timers, Custom text
+- 16 desktop widgets, such as Visualizer, Custom image, Image card, Sticker, Calendar, Weather
 - 17 presets
 - 16 colour schemes
 
@@ -53,5 +53,5 @@ ryoku-shell shells apply end-4-pc
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/end-4-pc/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/end-4-pc/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/end-4-pc/data/KEYBINDINGS.md)

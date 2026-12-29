@@ -9,7 +9,7 @@ licence: "GPL-3.0-or-later"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/glasspane"
 ---
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The Glasspane subshell](../images/subshells/glasspane.webp)
 
@@ -39,5 +39,5 @@ ryoku-shell shells apply glasspane
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/glasspane/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/glasspane/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/glasspane/data/KEYBINDINGS.md)

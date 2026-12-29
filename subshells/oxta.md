@@ -10,9 +10,9 @@ licence: "AGPL-3.0-only"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/oxta"
 ---
 
-0xta is a port of [Ambxst](https://github.com/Axenide/Ambxst) by Axenide. Thank them there: if you like it, support that project. Ported to Ryoku by the Ryoku Team.
+0xta is a port of [Ambxst](https://github.com/Axenide/Ambxst) by Axenide. If you like it, please support the original. Ported to Ryoku by the Ryoku Team.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The 0xta subshell](../images/subshells/oxta.webp)
 
@@ -52,5 +52,5 @@ ryoku-shell shells apply oxta
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/oxta/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/oxta/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/oxta/data/KEYBINDINGS.md)

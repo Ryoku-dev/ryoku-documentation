@@ -10,9 +10,9 @@ licence: "MIT"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/hakuspace"
 ---
 
-HakuSpace is a port of [HakuSpace](https://github.com/hakuimaku/hakuspace) by Hakuimaku. Thank them there: if you like it, support that project. Ported to Ryoku by the Ryoku Team.
+HakuSpace is a port of [HakuSpace](https://github.com/hakuimaku/hakuspace) by Hakuimaku. If you like it, please support the original. Ported to Ryoku by the Ryoku Team.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The HakuSpace subshell](../images/subshells/hakuspace.webp)
 
@@ -51,5 +51,5 @@ ryoku-shell shells apply hakuspace
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/hakuspace/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/hakuspace/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/hakuspace/data/KEYBINDINGS.md)

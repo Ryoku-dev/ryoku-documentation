@@ -9,7 +9,7 @@ licence: "GPL-3.0-or-later"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/arcane"
 ---
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The Arcane subshell](../images/subshells/arcane.webp)
 
@@ -22,7 +22,7 @@ An antique instrument rail, a compact rotating tarot deck and the Grimoire appli
 - Notification cards
 - A wallpaper picker
 - Its own settings
-- Desktop widgets: Arcane Astrarium, Arcane Muse, Arcane Wheel, Arcane Deck Quick Access, Arcane Celestial Visualiser, Arcane Weather Almanac, Arcane The Magician (Decorative), Arcane The High Priestess (Decorative), Arcane The Hermit (Decorative), Arcane Wheel of Fortune (Decorative), Arcane Temperance (Decorative), Arcane The Star (Decorative), Arcane The Moon (Decorative), Arcane The Sun (Decorative), Arcane The Chariot (Decorative)
+- 15 desktop widgets, such as Arcane Astrarium, Arcane Muse, Arcane Wheel, Arcane Deck Quick Access, Arcane Celestial Visualiser, Arcane Weather Almanac
 
 ## Install
 
@@ -40,5 +40,5 @@ ryoku-shell shells apply arcane
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/arcane/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/arcane/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/arcane/data/KEYBINDINGS.md)

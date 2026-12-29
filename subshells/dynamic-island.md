@@ -10,9 +10,9 @@ licence: "MIT"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/dynamic-island"
 ---
 
-Dynamic Island is a port of [quickshell-DynamicIsland](https://github.com/Alan-Betty/quickshell-DynamicIsland) by Alan-Betty. Thank them there: if you like it, support that project. Ported to Ryoku by eduardoaugustolb.
+Dynamic Island is a port of [quickshell-DynamicIsland](https://github.com/Alan-Betty/quickshell-DynamicIsland) by Alan-Betty. If you like it, please support the original. Ported to Ryoku by eduardoaugustolb.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The Dynamic Island subshell](../images/subshells/dynamic-island.webp)
 
@@ -41,5 +41,5 @@ ryoku-shell shells apply dynamic-island
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/dynamic-island/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/dynamic-island/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/dynamic-island/data/KEYBINDINGS.md)

@@ -9,7 +9,7 @@ Power settings are in **Settings**, **Power & battery**.
 
 Ryoku warns at 25% and again at 10%. You can change both numbers or turn either alert off. Only the second one shows through Do Not Disturb.
 
-## Power profiles
+## Power mode
 
 **Power saver**, **Balanced** and **Performance** change how fast the processor runs. **Power saver** also turns off motion, blur and shadows. On battery it dims the keyboard and the screen and slows the built-in screen to 60 Hz. Each of these has its own switch.
 

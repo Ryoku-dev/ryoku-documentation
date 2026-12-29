@@ -10,9 +10,9 @@ licence: "MIT"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/qsbar"
 ---
 
-QS Bar is a port of [Quickshell Rise](https://github.com/HANCORE-linux/quickshell-dots) by HANCORE-linux. Thank them there: if you like it, support that project.
+QS Bar is a port of [Quickshell Rise](https://github.com/HANCORE-linux/quickshell-dots) by HANCORE-linux. If you like it, please support the original.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The QS Bar subshell](../images/subshells/qsbar.webp)
 
@@ -39,5 +39,5 @@ ryoku-shell shells apply qsbar
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/qsbar/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/qsbar/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/qsbar/data/KEYBINDINGS.md)

@@ -9,7 +9,7 @@ licence: "MIT"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/karuma"
 ---
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The Karuma subshell](../images/subshells/karuma.webp)
 
@@ -37,5 +37,5 @@ ryoku-shell shells apply karuma
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/karuma/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/karuma/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/karuma/data/KEYBINDINGS.md)

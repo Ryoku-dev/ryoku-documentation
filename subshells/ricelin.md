@@ -10,9 +10,9 @@ licence: "MIT"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/ricelin"
 ---
 
-Ricelin is a port of [Ricelin](https://github.com/Gakuseei/Ricelin) by Gakuseei. Thank them there: if you like it, support that project. Ported to Ryoku by feelyourwarmth and Ryoku contributors.
+Ricelin is a port of [Ricelin](https://github.com/Gakuseei/Ricelin) by Gakuseei. If you like it, please support the original. Ported to Ryoku by feelyourwarmth and Ryoku contributors.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The Ricelin subshell](../images/subshells/ricelin.webp)
 
@@ -46,5 +46,5 @@ ryoku-shell shells apply ricelin
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/ricelin/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/ricelin/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/ricelin/data/KEYBINDINGS.md)

@@ -9,7 +9,7 @@ licence: "GPL-3.0-or-later"
 source: "https://github.com/Ryoku-dev/ryoku/tree/main/ryoku/shell/quickshell/shell/subshells/kairos"
 ---
 
-Kairos comes with Ryoku: everybody has it.
+Kairos comes with Ryoku, so you already have it.
 
 ![The Kairos subshell](../images/subshells/kairos.webp)
 
@@ -31,4 +31,4 @@ ryoku-shell shells apply kairos
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryoku/blob/main/ryoku/shell/quickshell/shell/subshells/kairos/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryoku/blob/main/ryoku/shell/quickshell/shell/subshells/kairos/README.md)

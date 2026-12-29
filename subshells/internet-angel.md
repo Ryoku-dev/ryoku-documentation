@@ -59,4 +59,4 @@ ryoku-shell shells apply internet-angel
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/unstable-dev/subshells/internet-angel/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/unstable-dev/subshells/internet-angel/README.md)

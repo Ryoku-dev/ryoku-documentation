@@ -10,9 +10,9 @@ licence: "MIT"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/chroma"
 ---
 
-Chroma is a port of [Chroma Shell](https://github.com/aethctl/chroma-shell) by aethctl. Thank them there: if you like it, support that project.
+Chroma is a port of [Chroma Shell](https://github.com/aethctl/chroma-shell) by aethctl. If you like it, please support the original.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 > **Unstable** The unstable track has Chroma 1.5.0; this page describes 1.4.2.
 
@@ -48,5 +48,5 @@ ryoku-shell shells apply chroma
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/chroma/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/chroma/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/chroma/data/KEYBINDINGS.md)

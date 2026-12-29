@@ -10,9 +10,9 @@ licence: "GPL-3.0-only"
 source: "https://github.com/Ryoku-dev/ryostore/tree/main/subshells/minflair"
 ---
 
-Minflair is a port of [Minflair](https://github.com/t4lentles5/minflair) by t4lentles5 (Omar Obregon). Thank them there: if you like it, support that project.
+Minflair is a port of [Minflair](https://github.com/t4lentles5/minflair) by t4lentles5 (Omar Obregon). If you like it, please support the original.
 
-Pinned for stable: everybody can install it.
+It is in the Store for everybody, on stable and on unstable.
 
 ![The Minflair subshell](../images/subshells/minflair.webp)
 
@@ -51,5 +51,5 @@ ryoku-shell shells apply minflair
 
 ## More
 
-- [README](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/minflair/README.md)
+- [Its page in the Store's source](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/minflair/README.md)
 - [Shortcuts](https://github.com/Ryoku-dev/ryostore/blob/main/subshells/minflair/data/KEYBINDINGS.md)
