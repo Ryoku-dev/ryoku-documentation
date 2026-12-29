@@ -8,6 +8,8 @@ source: "[Ryoku-dev/oni-helper](https://github.com/Ryoku-dev/oni-helper)"
 
 Oni Helper puts a small menu next to text you select, so you can explain, translate or rewrite it, or ask a question about it. Computer use lets an AI agent look at your screen and use your mouse and keyboard.
 
+![Selected text in a window with the Oni Helper menu under it, offering to ask, translate, explain or summarise](../images/apps/oni-helper.webp)
+
 ## Get Oni Helper
 
 Oni Helper comes inside [Ryoni](ryoni.md), on Arch Linux and CachyOS. There is no Ryoni package for Void Linux or Fedora.
@@ -27,6 +29,8 @@ It uses [Ember](../account/ember.md) if your Ryoku Account has a plan with it. O
 The actions are **Translate**, **Explain**, **Summarize**, **Answer this question**, **Explain code**, **Improve writing**, **Fix grammar**, **Make shorter**, **Make longer** and **Reply**. A single word to translate gets a dictionary card.
 
 In an answer you can type a follow-up, press **Regenerate**, **Copy**, **Replace** where the editor allows it, **Read aloud** (needs a voice on the computer), or **Pin: keep it open**.
+
+![Oni Helper's answer window explaining the selected passage, with buttons to copy, read aloud and regenerate, and a box for a follow up](../images/apps/oni-helper-answer.webp)
 
 ## In the browser
 

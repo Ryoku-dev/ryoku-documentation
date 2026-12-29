@@ -77,7 +77,7 @@ Run `ryoku doctor`. It checks the portal settings and session. Then log out and 
 
 ## Shortcuts do nothing in one app
 
-`Super + Shift + Escape` passes every shortcut to the app in front. Press it again.
+On niri and Umbriel, `Super + Shift + Escape` passes every shortcut to the app in front. Press it again to get them back. Hyprland cannot do this: close the app, or turn off in its own settings that it catches shortcuts.
 
 ## Only 2.4 GHz Wi-Fi shows
 

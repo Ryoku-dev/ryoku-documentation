@@ -9,7 +9,7 @@ For a fresh install, the NixOS choice is also on [the ISOs](iso.md). It erases t
 
 ## Updates
 
-Your system follows one branch of the port through the flake in `/etc/nixos`: `main` for stable, `unstable-dev` for unstable.
+The port has one rolling branch, `main`, which your flake in `/etc/nixos` follows. It is taken from Ryoku's unstable version after its tests have passed. So there is no choice between stable and unstable, and what you see can be newer than the stable version in these docs.
 
 ```bash
 ryoku update

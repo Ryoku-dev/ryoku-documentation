@@ -48,7 +48,7 @@ Switch to a text console with `Ctrl + Alt + F3`, log in and try `ryoku doctor`, 
 
 ## The last resort
 
-`ryoku recovery` is for Arch and CachyOS. It updates the system, builds the current stable release again and puts every Ryoku setting back to its default.
+`ryoku recovery` is for Arch and CachyOS. It updates the system, builds the current stable release again and puts Ryoku's settings back to their defaults. Your saved rices and your screen layout stay.
 
 > **Careful** It makes no backup. It deletes your Ryoku settings, your window manager settings and your own changes to them, and everything of your own in `~/ryoku-arch`. Copy `~/.config` somewhere else first.
 

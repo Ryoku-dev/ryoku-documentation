@@ -46,17 +46,17 @@ A chat can open these beside it: **Browser**, **Terminal**, **Files**, **Diff**,
 2. Each bot has its own folder, chats and notes. Choose a project if it should work there.
 3. Press **New goal**, or type `/goal` and what you want, to give it a job.
 
-Questions and decisions wait in **Inbox**. **New team** and **Team map** put bots together. **Teams and plans** holds shared chats, deadlines and spending limits.
+Questions and decisions wait in **Inbox**. The **...** menu at the top of **Bots** has **Teams and plans**, where **New team** puts bots together and you set shared chats, deadlines and spending limits. **Team map** shows who works with whom.
 
 ![Ryoni's Bots page, with a team of named bots on the left, a chat with a developer bot and its tasks and runs on the right](../images/apps/ryoni-bots.webp)
 
 ## Schedules
 
-Open **Schedule** and press **Schedule a task**. A task repeats hourly, daily, on weekdays, weekly or once, or follows a cron or RRULE line. To keep them running with the window closed, turn on **Start at sign-in** in Ryoni's settings.
+Open **Schedule** and press **New automation**. You need at least one bot. A task repeats hourly, daily, on weekdays, weekly or once, or follows a cron or RRULE line. To keep them running with the window closed, turn on **Start at sign-in** in Ryoni's settings.
 
 ## Git and GitHub
 
-The **Diff** panel shows what changed. In a project folder the sidebar has **Issues**, **PRs** and **Project map** for its GitHub repositories. Sign in first with `gh auth login` in a terminal.
+The **Diff** panel shows what changed. In a project folder the sidebar has **Issues** and **Pull requests** at the bottom, and **Project map**, for its GitHub repositories. Sign in first with `gh auth login` in a terminal.
 
 ## Memory
 

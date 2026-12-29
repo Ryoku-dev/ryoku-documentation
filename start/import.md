@@ -21,11 +21,11 @@ Reading niri files needs niri to be installed.
 
 - **Hyprland and niri**: shortcuts, window rules, input, appearance, startup programs and similar. Lines Ryoku cannot translate are kept in your own config file and listed for you.
 - **kitty**, **fish** and **fastfetch**: added on top of Ryoku's own settings for these.
-- Other config folders: copied only if you choose them.
+- **Other config folders**: chosen from the start, so untick the ones you do not want. The files of each are joined into one `user.conf` in that app's folder.
 
 ## Undo
 
-Press **Undo** on the same page, or run:
+Press **Undo the import** on the same page, or run:
 
 ```bash
 ryoku import --undo

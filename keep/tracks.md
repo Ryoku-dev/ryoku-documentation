@@ -35,4 +35,4 @@ Use a release tag from `ryoku rollback`. Your computer then stays on that versio
 
 ## NixOS
 
-Your track is the branch in your flake: `main` is stable and `unstable-dev` is unstable. See [NixOS](../start/nixos.md).
+There are no two tracks on NixOS. The port has one rolling branch, taken from Ryoku's unstable version after its tests. `ryoku track stable` and `ryoku track unstable` both only run the update there. See [NixOS](../start/nixos.md).
