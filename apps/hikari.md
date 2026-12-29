@@ -1,7 +1,7 @@
 ---
 title: "Hikari"
 description: "A game launcher for Steam, Epic, GOG, Amazon and your own games, with a mods page."
-stable: "0.10.4"
+stable: "0.10.5"
 unstable: "0.10.5"
 maker: "dodo986"
 licence: "GPL-3.0-or-later"

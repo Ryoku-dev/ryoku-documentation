@@ -1,7 +1,7 @@
 ---
 title: "Ryofiles"
 description: "Ryoku's file manager, drawn in your desktop's style."
-stable: "0.36.1.r231"
+stable: "0.36.1.r521"
 unstable: "0.36.1.r521"
 maker: "Ryoku, started by Clem"
 licence: "GPL-3.0-only"
@@ -41,13 +41,17 @@ Start typing in the bar at the foot, labelled **Find, go to, or ask**. It reads 
 
 Press **Keep** to keep a search under a name.
 
-> **Unstable** An **Ask** button takes a job in your own words, such as finding a file you can only describe, renaming files or sorting a folder. It needs [Oni Helper](oni-helper.md), where you also choose the model.
+## Ask
+
+The **Ask** button beside the views takes a job in your own words, such as finding a file you can only describe, renaming files or sorting a folder. When nothing has the name you typed, the bar offers **Ask** too. Before anything changes, you see the plan and say yes or no.
+
+Ask needs [Oni Helper](oni-helper.md), where you also choose the model. Oni Helper comes with Ryoni, so this works on Arch Linux and CachyOS only.
+
+To find words inside your documents, turn on **Look inside documents** in Ryofiles settings, under **Ask**. It is off until you allow it. See [what is sent](../account/privacy.md#ask).
 
 ## Right-click
 
-A file or folder has **Open**, **Rename**, **Copy**, **Cut**, **Keep on the Shelf**, **Compress**, **Recipes**, **Move to Trash** and **Properties**. A folder also has **Open in New Tab**, **Open Beside** and **What Fills It**.
-
-> **Unstable** The menu also has **Open With**, and **Set as Wallpaper** for a picture.
+A file or folder has **Open**, **Rename**, **Copy**, **Cut**, **Keep on the Shelf**, **Compress**, **Recipes**, **Move to Trash** and **Properties**. A folder also has **Open in New Tab**, **Open Beside** and **What Fills It**. A file also has **Open With**, and a picture **Set as Wallpaper**.
 
 ## Archives
 
@@ -91,6 +95,7 @@ When a name is taken, you choose **Skip**, **Keep Both** or **Replace**. **Repla
 | `Ctrl + F` | Search |
 | `Ctrl + T`, `Ctrl + W` | New tab, close tab |
 | `Ctrl + 1` to `Ctrl + 4` | Tiles, List, By day, Details |
+| `F9` | Expand or close the side bar |
 | `Ctrl + H` | Show or hide hidden files |
 | `Ctrl + I` | Show or hide the details panel |
 | `Ctrl + Shift + N` | New folder |
@@ -101,7 +106,7 @@ When a name is taken, you choose **Skip**, **Keep Both** or **Replace**. **Repla
 
 ## Settings and files
 
-`Ctrl + ,` opens Ryofiles settings: the view, thumbnails and shortcuts. Your view is saved in `~/.config/ryofiles/view.json`, and kept searches, recipes and workspaces in `~/.config/ryofiles/kept.json`.
+`Ctrl + ,` opens Ryofiles settings: the view, thumbnails, shortcuts and **Ask**. Your view is saved in `~/.config/ryofiles/view.json`, and kept searches, recipes and workspaces in `~/.config/ryofiles/kept.json`.
 
 ## Update and remove
 

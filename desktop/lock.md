@@ -24,7 +24,7 @@ On a laptop, Ryoku dims the screen, locks, turns the screen off and then sleeps 
 | Screen off | 5 minutes 30 seconds | 11 minutes |
 | Sleep | 15 minutes | 30 minutes |
 
-To change the times, open Ryoku Settings, then **System**, then **Power & battery**. **Act when idle** turns all of it off. A time of 0 means never.
+To change the times, open Ryoku Settings, then **System**, then **Power & battery**. **Act when idle** turns all of it off. A time of 0, shown as **Never**, turns that step off.
 
 A computer without a battery does none of this until you turn on **Use on a computer without a battery**.
 

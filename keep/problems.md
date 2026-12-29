@@ -45,6 +45,16 @@ Check that the date and time are right. Then run `ryoku doctor`. On Void, if it 
 sudo xbps-install -S ryoku-keyring
 ```
 
+## Update to 2.1.1 waits forever on Void
+
+This is for Void with Umbriel or the CachyOS kernel. UniversalRepository, where these come from, has a new signing key, and the update waits for an answer you cannot see. Stop it, then run:
+
+```bash
+sudo xbps-install -S
+```
+
+It shows the new key. Compare it with the one in the [2.1.1 release notes](https://github.com/Ryoku-dev/ryoku/releases/tag/v2.1.1), under Updates. If it is the same, accept it and run `ryoku update` again. If not, type `n` and [ask for help](help.md).
+
 ## Subshell does not start
 
 Run `ryoku doctor`. It checks that the subshell and its parts are installed. Then run `ryoku reload`. You can pick another one in Settings, see [Install and switch](../subshells/use.md).

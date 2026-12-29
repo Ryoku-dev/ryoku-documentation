@@ -23,7 +23,7 @@ This downloads the source and builds Ryoku on your computer, in `~/ryoku-arch`. 
 ryoku track stable
 ```
 
-This returns you to the signed stable packages.
+This returns you to the signed stable packages. Ryoku's apps go back to their stable versions too. An app you turned off stays as it is.
 
 ## Stay on one version
 

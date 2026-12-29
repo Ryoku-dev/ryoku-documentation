@@ -47,9 +47,7 @@ With **Say punctuation** on, words such as "comma", "period" and "new line" writ
 | Sound and system | "volume 40", "next song", "lock the screen" |
 | Words and keys | "type hello there", "paste", "undo" |
 
-For anything else, Ryoku can hand the task to Ryoni, the agent app, with **Ask Ryoni when Ryoku doesn't know a command**. It can also use a model service to match your words to a command, which sends your words to that service. **Understand other ways of saying it with** chooses which one.
-
-> **Unstable** **Understand other ways of saying it with** also has **Off**, so no model is asked.
+For anything else, Ryoku can hand the task to Ryoni, the agent app, with **Ask Ryoni when Ryoku doesn't know a command**. It can also use a model service to match your words to a command, which sends your words to that service. For a click it also gets the app, the window's title and the names of its buttons, and to find something on the screen it gets a picture. **Understand other ways of saying it with** chooses which service, or **Off** so no model is asked this way. Ryoni is available on Arch Linux and CachyOS only.
 
 **Listen for "Hey computer"** lets you start without a key. The microphone then stays open, and a mark at the top left of the screen says so.
 

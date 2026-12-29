@@ -44,7 +44,7 @@ sudo dd if=ryoku.iso of=/dev/sdX bs=4M status=progress oflag=sync
 
 Check the name twice. `dd` overwrites whatever disk you give it.
 
-Ventoy works too. If the ISO does not start from it, write the stick as above.
+Ventoy works too. If the ISO does not start from it, start it again in Ventoy's GRUB2 mode (`Ctrl + R` in its menu), or write the stick as above.
 
 ## Boot
 

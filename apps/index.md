@@ -40,6 +40,8 @@ Programs made by others that come with Ryoku, such as the browser and terminal, 
 
 Open **Settings**, **Apps**, **Ryoku apps**. **Install** adds an app. **Turn off** hides it from app search, stops its background service and leaves it out of updates. **Turn on** brings it back. **Remove** takes it off your PC, and updates do not bring it back.
 
+You can also install Ryoni, Ryotunes and Ryoport from [Ryostore](ryostore.md). Ryoni is there on Arch Linux and CachyOS only.
+
 `ryoku apps list` shows the same apps and their state in a terminal.
 
 ## Update

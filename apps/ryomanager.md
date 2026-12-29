@@ -1,8 +1,8 @@
 ---
 title: "RyoManager"
 description: "The system manager: what runs, what uses the network, what starts at sign-in, your drives and your apps."
-stable: "0.6.31"
-unstable: "0.6.32"
+stable: "0.6.33"
+unstable: "0.6.33"
 maker: "Ryoku"
 licence: "GPL-3.0"
 source: "[Ryoku-dev/ryomanager](https://github.com/Ryoku-dev/ryomanager)"

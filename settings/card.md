@@ -9,7 +9,7 @@ Ryoku draws a system card from your computer: your name, picture and a few facts
 
 On Home, choose **Customise**, or open **Card Studio** from the launcher. Under **Your card** you set the picture, how it is framed, the words and what Home shows. A picture can move: a GIF or animated WebP up to 60 seconds and 10 MB. Videos need a team badge.
 
-In Card Studio's **Create** you can start a design of your own from a blank canvas or a picture, and draw on it with layers.
+In Card Studio's **Create** you can start a design of your own from a blank canvas or a picture, and draw on it with layers. A design you delete goes to the Trash, and you can take it back from there.
 
 ![Card Studio on its Create page, with a pixel art dragon as the card's picture and other designs to choose from](../images/settings/card-studio.webp)
 

@@ -3,7 +3,7 @@ title: "Credits and licence"
 description: "The projects Ryoku is built on, who made the shells it brought over, and the licence."
 ---
 
-Ryoku is built on a lot of other people's work. If you like it because of one of these projects, go there first and thank its people. The full list, with each licence, is in [CREDITS.md](https://github.com/Ryoku-dev/ryoku/blob/unstable-dev/CREDITS.md).
+Ryoku is built on a lot of other people's work. If you like it because of one of these projects, go there first and thank its people. The full list, with each licence, is in [CREDITS.md](https://github.com/Ryoku-dev/ryoku/blob/main/CREDITS.md).
 
 ## Underneath
 

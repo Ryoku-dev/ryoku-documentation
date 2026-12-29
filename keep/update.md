@@ -15,7 +15,7 @@ ryoku update --system
 
 This updates Ryoku and the Linux system underneath, including the kernel.
 
-`ryoku status` shows your version and what is waiting.
+`ryoku status` shows your version and what is waiting. What each version brings is in the [release notes](https://github.com/Ryoku-dev/ryoku/releases).
 
 ## If a build is not ready
 

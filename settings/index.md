@@ -11,11 +11,15 @@ Press `Super + ,` to open Ryoku Settings. `ryoku-shell settings` does the same.
 
 Start typing in **Search settings**. `/`, `Ctrl + K` and `Ctrl + F` put you in that box. `Ctrl + Tab` and `Ctrl + Shift + Tab` step through the pages. `Escape` goes back.
 
-> **Unstable** An **Ask** button at the top of Settings opens a question bubble from Oni Helper, so you can ask about a setting in your own words. Nothing is sent until you send it.
+An **Ask** button at the top of Settings opens a question bubble from Oni Helper, so you can ask about a setting in your own words. Nothing is sent until you send it. Searching also offers **Ask Settings** with what you typed.
+
+Oni Helper comes with [Ryoni](../apps/ryoni.md), which is available on Arch Linux and CachyOS only. If Oni Helper is not installed, **Ask** opens its page in Settings instead.
+
+When the answer would change something, a card first lists each setting with its old and new value, and a warning where one is needed. Nothing changes until you press **Change**; **No** leaves it as it is. **Put back** undoes the change. Some settings, such as sign-in, can be shown but not changed this way.
 
 ## Undo a change
 
-A small notice after a change has an **Undo** button. `Ctrl + Z` also undoes the newest change on the page you are on.
+A small notice after a change has an **Undo** button. `Ctrl + Z` also undoes the newest change on the page you are on. On most pages, if something else has changed the setting since, **Undo** leaves it alone and says so.
 
 ## Back up, restore and start over
 

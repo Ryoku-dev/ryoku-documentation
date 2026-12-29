@@ -51,7 +51,9 @@ A library of terminal commands, in **Ryoku**, **Linux** and **Saved**. `Enter` c
 
 **Ryoku Hub** pairs your phone, sends files both ways and mirrors the screen. **KDE Connect** shows the phone's notifications, contacts and apps, rings it, and can use it as a webcam or microphone.
 
-> **Unstable** The phone can be allowed to keep Ryoni working while the computer is locked, with **Ryoni while locked**.
+Under **Ryoku Hub**, **Access** says what each phone may do.
+
+> **Unstable** **Ryoni while locked** needs version 0.35 of the phone app, which is not released yet. It lets a phone go on working with Ryoni while the computer is locked; it cannot unlock it. It is on for newly paired phones and off for phones paired before Ryoku 2.1.1.
 
 ### Dev tools
 

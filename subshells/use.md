@@ -38,6 +38,8 @@ Switching selects the subshell's bar and applies its default preset. Your apps a
 
 A preset can also change your window style, fonts, light or dark mode, colour scheme and wallpaper. Ryoku keeps your own look first, and **Restore my previous look** on the **Subshells** page puts it back.
 
+Some subshells also colour your terminals, GTK and Qt apps, folder icons and window borders while you use them. When you switch away, these return to the desktop's colours.
+
 ## Go back to Orpheus
 
 Press **Use** on Orpheus on the **Subshells** page, or run:

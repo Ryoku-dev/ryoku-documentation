@@ -1,8 +1,8 @@
 ---
 title: "Ryoport"
 description: "Virtual machines, SSH servers, consoles and containers in one window."
-stable: "2.2.3"
-unstable: "2.2.8"
+stable: "2.2.9"
+unstable: "2.2.9"
 maker: "Ryoku"
 licence: "GPL-3.0-or-later"
 source: "[Ryoku-dev/ryoport](https://github.com/Ryoku-dev/ryoport)"
@@ -79,9 +79,6 @@ Virtual machines are in `~/.local/share/ryoku/vms`. Saved consoles and settings 
 ## When something is wrong
 
 - **A machine cannot be created.** Read the hint on the page. You may need `quickemu`, `spice-gtk` or `libisoburn`.
-- **A server says signing in failed, but Connect works.** Version 2.2.3 has this fault on servers without ZFS.
-
-> **Unstable** Version 2.2.4 fixes the signing-in message, and 2.2.5 stops Hyprland saying Ryoport is not responding while it is on another workspace.
 
 ## Who made it
 

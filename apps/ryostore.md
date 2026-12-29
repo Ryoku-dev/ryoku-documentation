@@ -33,6 +33,8 @@ Ryostore is part of Ryoku. Press `Super + Space`, type `Ryostore` and press `Ent
 | **Apps & tools** | Programs from your system, the AUR, Flatpak, Nix and other package managers |
 | **Library** | **Installed**, **Updates** and **Downloads** |
 
+Ryoku's own apps, such as Ryotunes and Ryoport, can be installed from here too. The **Ryoku apps** switch in Ryostore's **Settings** turns that on and off.
+
 **Creators** shows who made what.
 
 ## Keys

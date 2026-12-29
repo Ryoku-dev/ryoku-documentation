@@ -45,4 +45,4 @@ These people made their own work for the Store or brought a shell to it. The mak
 
 > **Unstable** Drehzahl, Hi Widgets, Internet Angel, Pill Launcher, SparkFrost, Waage and the rices Bernina, obsidian-python and The Study Room are in the unstable version of the Store only.
 
-The full list of authors, testers and code contributors is in [CREDITS.md](https://github.com/Ryoku-dev/ryoku/blob/unstable-dev/CREDITS.md).
+The full list of authors, testers and code contributors is in [CREDITS.md](https://github.com/Ryoku-dev/ryoku/blob/main/CREDITS.md).
