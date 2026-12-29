@@ -1,0 +1,41 @@
+name: check
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: docs
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Ryoku-dev/ryoku
+          ref: main
+          path: ryoku
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Ryoku-dev/ryostore
+          ref: unstable-dev
+          path: ryostore
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Ryoku-dev/ryostore
+          ref: main
+          path: ryostore-stable
+          persist-credentials: false
+      - run: python3 tools/test_make.py
+        working-directory: docs
+      - run: python3 tools/check.py
+        working-directory: docs
