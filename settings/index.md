@@ -5,6 +5,8 @@ description: "Open Ryoku Settings, find a setting, undo a change and back up you
 
 Press `Super + ,` to open Ryoku Settings. `ryoku-shell settings` does the same.
 
+![Ryoku Settings on the Window style page, with the list of pages on the left](../images/settings/index.webp)
+
 ## Find a setting
 
 Start typing in **Search settings**. `/`, `Ctrl + K` and `Ctrl + F` put you in that box. `Ctrl + Tab` and `Ctrl + Shift + Tab` step through the pages. `Escape` goes back.
