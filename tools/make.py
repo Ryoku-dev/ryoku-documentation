@@ -184,7 +184,8 @@ def keys_page(ryoku):
             out.append(f"\n## {category}\n\n| Keys | What it does |\n| --- | --- |\n")
         text = [row["Label"]]
         if row.get("Hint"):
-            text.append(row["Hint"])
+            # Orpheus has no window of its own for Super + ., and the page that opens does not close again
+            text.append(row["Hint"].removesuffix("; press again to close"))
         if row["ID"] in renamed:
             text.append(f"On niri: {renamed[row['ID']]}")
         for name, reasons in missing.items():

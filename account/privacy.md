@@ -11,7 +11,7 @@ Updates come from `repo.ryoku.dev` and your distribution's servers. Ryoku and it
 
 ## Weather, holidays and lyrics
 
-The weather comes from Open-Meteo. With no **Location** set, Ryoku asks `ipwho.is` where your internet address is. Set **Location** in [Time and language](../settings/system.md#language-and-time) to avoid that. The calendar gets public holidays from `nagerholidays.com` and lyrics come from `lrclib.net`, which receives the song's name and artist.
+The weather comes from Open-Meteo. With no **Location** set, Ryoku asks `ipwho.is` where your internet address is. Set **Location** in [Time and language](../settings/system.md#language-and-time) to avoid that. The calendar gets public holidays from `nagerholidays.com` and lyrics come from `lrclib.net`, which receives the song's name, artist, album and length. When a player gives no cover picture, Ryoku looks for one at Deezer and then Apple with the title and artist.
 
 ## Install counts and crash reports
 
@@ -27,7 +27,7 @@ By default speech is turned into text on your computer. If you choose a cloud se
 
 ## Ember
 
-When you use Ember, your messages, attached pictures or screenshots and what the app tells the model about its tools go through Ryoku to the companies that write the answer. Ryoku does not keep your messages or answers as part of usage records and does not train on them. It does keep usage numbers, your account details and service logs.
+When you use Ember, your messages, attached pictures or screenshots and what the app tells the model about its tools go through Ryoku to the companies that write the answer. A service that chooses the model may also get your latest message. For a voice command, or to find something on your screen, it can get your words, the names of apps and windows, the text shown there and a picture of the screen. Ryoku does not keep your messages or answers as part of usage records and does not train on them. It does keep usage numbers, your account details and service logs.
 
 A model on your own computer keeps everything on it. A model you connect with your own key gets your question under that company's terms.
 

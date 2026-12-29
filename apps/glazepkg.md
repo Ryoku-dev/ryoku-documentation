@@ -1,7 +1,7 @@
 ---
 title: "GlazePKG"
 description: "One tool, called gpk, for every package manager on your PC: search, install, remove and update."
-stable: "0.7.1"
+stable: "0.7.0"
 unstable: "0.7.1"
 maker: "neur0map"
 licence: "GPL-3.0"

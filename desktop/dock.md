@@ -3,7 +3,7 @@ title: "Dock"
 description: "A row of pinned and open apps along one edge: turn it on, pin apps, move it and change its look."
 ---
 
-The dock is a row of your pinned and open apps along one edge of the screen. By default it sits on the edge opposite the bar.
+The dock is a row of your pinned and open apps along one edge of the screen. It sits on the edge opposite the bar until you move it. If you see none, it is off.
 
 ## Turn it on or off
 

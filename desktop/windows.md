@@ -89,7 +89,7 @@ niri and Umbriel show their own overview. A subshell can also bring its own. See
 | `Super + Alt + arrows` | Focus the screen in that direction |
 | `Super + Alt + Shift + arrows` | Send the window to that screen |
 | `Super + Ctrl + Alt + arrows` | Send the whole workspace to that screen |
-| `Super + P` | Cycle between the built-in screen only, the external only, and both |
+| `Super + P` | Change which screens are used. See [Displays](../settings/displays.md) |
 
 Set up resolution and position in [Displays](../settings/displays.md).
 

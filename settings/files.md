@@ -5,7 +5,7 @@ description: "Put your own settings where an update leaves them alone, and go ba
 
 Try Settings first. For what it cannot do, write your own config.
 
-> **Careful** An update writes Ryoku's own files in `~/.config` again. A change made directly in one of them is lost.
+> **Careful** Do not edit Ryoku's own files in `~/.config` directly. At the next update a changed file is moved to `~/.config/ryoku/user_edits`, where it wins over Ryoku's from then on. A change in `~/.config/quickshell` is lost.
 
 ## Your file for your compositor
 
@@ -51,7 +51,7 @@ mkdir -p ~/.config/ryoku/user_edits/hypr/modules
 cp ~/.config/hypr/modules/binds.lua ~/.config/ryoku/user_edits/hypr/modules/
 ```
 
-Your copy now wins at each update, so you do not get Ryoku's later changes to that file. `ryoku doctor` warns when an update changes the original.
+Your copy now wins at each update, so you do not get Ryoku's later changes to that file.
 
 ## Go back to Ryoku's
 

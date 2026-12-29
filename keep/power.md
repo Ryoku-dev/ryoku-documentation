@@ -21,7 +21,7 @@ If your laptop supports it, set a limit such as 80% to make the battery last lon
 
 ## Closing the lid
 
-Closing the lid locks the computer and puts it to sleep. To keep it running, turn on **Keep running with the lid closed**. That works while it is plugged in. To allow it on battery too, open more options and turn off **Only when plugged in**.
+Closing the lid locks the computer and puts it to sleep. Plugged in and with an external screen, it stays awake. To keep it running without one, turn on **Keep running with the lid closed**. That works while it is plugged in. To allow it on battery too, open more options and turn off **Only when plugged in**.
 
 > **Careful** A closed laptop running in a bag can overheat and drain the battery.
 

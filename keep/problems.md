@@ -19,7 +19,7 @@ Press `Super + Shift + A` to restart the sound system. If there is still no soun
 
 ## Login loop, back at the login screen
 
-With NVIDIA this can mean the driver did not build for your kernel. Run `ryoku doctor` on a text console. It rebuilds what is missing.
+With NVIDIA this can mean the driver did not build for your kernel. Run `ryoku doctor` on a text console. It rebuilds the start files, and goes back to the free driver when no kernel has an NVIDIA one.
 
 ## Update stops or fails
 

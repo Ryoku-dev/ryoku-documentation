@@ -132,7 +132,7 @@ These are the shortcuts as Ryoku ships them. `Super` is the key with the Windows
 | `Super + `` | Voice. Types what you say, or runs it as a command; tap again to stop |
 | `Super + Ctrl + Esc` | Stop AI agents. Take the mouse and keyboard back from computer use |
 | `Super + ,` | Settings |
-| `Super + .` | Subshell settings. The settings of the subshell in use; press again to close |
+| `Super + .` | Subshell settings. The settings of the subshell in use |
 | `Super + Shift + D` | Stage Editor. Edit the desktop on the focused screen |
 | `Super + Shift + S` | Capture. Screenshot and recording |
 | `Print Screen` | Screenshot |

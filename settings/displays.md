@@ -14,7 +14,7 @@ Drag a display to where it sits on your desk. Edges snap together.
 - **Match scale** gives each display a scale that suits its pixel density.
 - **Set as main** picks the display that holds the pointer and new windows when you sign in.
 
-`Super + P` steps through: built-in screen only, external screens only, both.
+What `Super + P` does depends on your compositor. On Hyprland it mirrors the screens, and the next press puts them back. On niri it steps through built-in screen only, external only and both. On Umbriel it switches between all screens and only the first.
 
 ## Each display
 

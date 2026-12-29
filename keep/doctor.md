@@ -23,7 +23,7 @@ This changes nothing and lists every check, including the ones that are fine. To
 
 ## Ask for help with what is left
 
-- `ryoku doctor --ask` opens a chat with Doctor, the repair bot in Ryoni. It asks before it repairs anything.
+- `ryoku doctor --ask` opens a chat with Doctor, the repair bot in [Ryoni](../apps/ryoni.md). Ryoni must be installed. It asks before it repairs anything.
 - `ryoku doctor --explain` sends a report to an AI service and prints its advice. It changes nothing. It only works if you have set your own key.
 
 ## Make a report

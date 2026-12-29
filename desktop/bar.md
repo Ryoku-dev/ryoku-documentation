@@ -20,10 +20,12 @@ From left to right, as it ships: the Ryoku logo and your workspaces, the middle 
 
 ## Change what it shows
 
-Press `Super + .`, or click the logo, to open the Orpheus settings.
+Click the logo to open the Orpheus settings.
 
-- **Bar** sets the layout (**Islands**, **Joined** or **Full width**), size, opacity, **Hide the bar** and what each workspace looks like.
+- **Bar** sets the layout (**Islands**, **Fused** or **Full**), size, opacity, **Hide the bar** and what each workspace looks like.
 - **Layout** puts parts on the bar or takes them off. Weather, system monitor, VPN, updates, pinned apps and others can be added.
+
+`Super + .` opens the page for your subshell in Ryoku Settings, with most of the same choices.
 
 ## Choose another bar
 

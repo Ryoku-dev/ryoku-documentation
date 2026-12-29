@@ -14,9 +14,9 @@ Not sure which system to pick? See [Editions](editions.md).
 
 ## Before
 
-- A 64-bit computer (x86_64) with at least 4 GB of memory, 8 GB recommended, and 32 GB of disk. For NixOS, 8 GB of memory and 64 GB of disk.
+- A 64-bit computer (x86_64) with at least 4 GB of memory, 8 GB recommended, and a disk of more than 32 GB. A disk sold as 32 GB is too small. For NixOS, 8 GB of memory and 64 GB of disk.
 - Arch, CachyOS and the offline NixOS image need UEFI. The Void ISO boots on BIOS or UEFI.
-- The online installer erases the whole disk for NixOS.
+- NixOS always takes the whole disk and erases it. Its installer has no disk encryption, no **Layout** page and fewer apps to choose from.
 - Turn Secure Boot off in the firmware settings while you install.
 - A USB stick you can erase.
 
@@ -56,6 +56,8 @@ The boot menu also has:
 - A **safe graphics** entry, for a black or garbled screen.
 - A **copy to RAM** entry, for a slow USB stick.
 
+On the Void image these entries end in **(text)**, **(graphics disabled)** and **(RAM)**.
+
 ## Answer the installer
 
 Nothing is written to your disk until you hold the last button. The pages come in this order.
@@ -68,7 +70,7 @@ Nothing is written to your disk until you hold the last button. The pages come i
 6. **Hardware**: check the graphics profile. The installer picks one for you. On a laptop with two graphics cards, keep the recommended mode unless you know you want another.
 7. **Disk**: see below.
 8. **Desktop**: the window manager. Hyprland, niri or Umbriel, depending on the edition. If you do not know, keep the first one.
-9. **Apps**: browser (Firefox, Chromium, Zen or none), login shell (Fish, Zsh or Bash), file manager (Files, Dolphin or Thunar) and extra apps. You can change these later.
+9. **Apps**: browser (Firefox, Chromium, Zen or none), login shell (Fish, Zsh or Bash), file manager (Files, Dolphin or Thunar) and extra apps. You can change these later. On NixOS you choose the browser, Firefox or Chromium.
 10. **Account**: your name, username, computer name, password and time zone.
 11. **People**: optional. More accounts, and whether `root` gets its own password. Locked `root` with `sudo` is the default. The NixOS installer does not have this page.
 12. **Review**: read every choice, then **Hold to install Ryoku**.
@@ -85,7 +87,7 @@ Under **Layout** you can change the boot partition size, swap, snapshots, a sepa
 - **Encrypt the disk** asks for a passphrase at every start. It needs at least 8 characters. If you forget it, your files are lost.
 - **Prepare Secure Boot** (Arch and CachyOS, whole disk) signs the boot files. See [Secure Boot](../keep/secure-boot.md).
 
-For NixOS, you type the disk's path, such as `/dev/nvme0n1`, to confirm that it will be erased.
+NixOS has neither of these two. There you type the disk's path, such as `/dev/nvme0n1`, to confirm that it will be erased.
 
 ## First start
 

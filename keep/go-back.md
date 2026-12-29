@@ -19,7 +19,7 @@ This moves Ryoku to that version. It does not move the Linux system or the kerne
 
 ## Snapshots
 
-A snapshot is a saved copy of the whole system. Arch, CachyOS and Void installs from the ISO use them. Other installs can use them if their disk is set up for it. `ryoku snapshots` lists them.
+A snapshot is a saved state of the system: programs and system settings. Your own files in `/home` are not in it, so it is not a backup. Arch, CachyOS and Void installs from the ISO use them. Other installs can use them if their disk is set up for it. `ryoku snapshots` lists them.
 
 On Arch, CachyOS and Void:
 
@@ -38,7 +38,9 @@ A Fedora snapshot forgets its changes, including in your home folder, unless you
 
 ## It goes back by itself
 
-If the desktop does not come up twice after an update to a new release, Ryoku moves back to the previous version by itself. It then stays on that version. Run `ryoku track stable` when the release is fixed, or `ryoku track unstable` if you were on that track.
+If the desktop does not come up twice after an update to a new release, Ryoku moves back to the previous version by itself. It then stays on that version. Run `ryoku track stable` when the release is fixed.
+
+Unstable does not go back by itself.
 
 ## When the desktop will not start
 

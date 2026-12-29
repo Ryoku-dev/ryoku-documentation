@@ -17,15 +17,14 @@ Team badges are for testers, contributors and team members. The **Badge** tab gi
 
 ## Share it
 
-**Share** on Home copies your card as **Share PNG** or **Share GIF**. In Card Studio, **Share your card** gives more:
+**Share** on Home copies your card as **Share PNG** or **Share GIF**. A friend can paste the picture into their Binder to keep your card. The picture carries your name and your computer's facts.
 
-- **Show it** makes a picture to look at. It carries your name and your computer's facts. Your friend's Binder can keep it and compare the two machines.
-- **Trade the design** makes two files: the sealed card (`.ryocard`) and a picture of its key. Friends can wear the design and change their own copy.
+**Share** in Card Studio opens **Share your card**, which has more. **Make a card file** makes one file with your whole card, and a QR picture that opens it. Send both. Whoever has both can open the card.
 
-Send the file as an attachment. A chat that resizes or re-draws the picture can break the code in it. Anyone who has both traded files can open the card.
+Send pictures and files as attachments. A chat that resizes or re-draws the picture can break the code in it.
 
 ## Cards from friends
 
-The **Binder** keeps them. Choose **Add a card**, or drop the file on its window. A traded card asks for its key: drop the key picture, choose it, or paste it.
+The **Binder** on Home keeps them. Copy the original picture or file and choose **Paste a card**, or choose **Open a card** and pick the file. A card file asks for its QR: **Scan the screen**, **Paste QR text** or **Choose a picture**.
 
 Before it adds a card, Ryoku checks it and shows **Only add cards from people you trust**. Some cards contain code. Ryoku runs that code in a locked box, which lowers the risk but cannot remove it. Hold the button to add the card.

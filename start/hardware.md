@@ -9,7 +9,7 @@ description: "What Ryoku needs, installing beside Windows, and common hardware t
 |---|---|---|
 | Processor | 64-bit x86_64, two cores | Four cores or more |
 | Memory | 4 GB | 8 GB, or 16 GB for programming |
-| Disk | 32 GB | 64 GB or more, on an SSD |
+| Disk | More than 32 GB | 64 GB or more, on an SSD |
 | Graphics | Any card with working OpenGL or Vulkan | A recent one |
 
 See [From ISO](iso.md) for NixOS, which needs more.

@@ -10,7 +10,7 @@ The installer picks the driver: AMD and Intel use the free drivers. NVIDIA uses 
 On a laptop, the built-in graphics draws the desktop by default to save battery. In **Settings**, **Graphics**, **Graphics mode** offers:
 
 - **Hybrid**: the built-in card draws the desktop and the large one is used when needed.
-- **Performance**: the large card draws the desktop. The screen must be wired to it.
+- **Performance**: the large card draws the desktop. The built-in screen must be wired to it, or a monitor plugged into it when you log in. With only the monitor, the built-in screen can stay dark.
 - **Passthrough**: the large card is kept for a virtual machine.
 
 A change takes effect after you log out.

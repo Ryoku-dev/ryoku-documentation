@@ -19,14 +19,14 @@ Press `Super + J`. If nothing opens, go to **Settings**, **Apps**, **Ryoku apps*
 1. Open Ryotunes and press `Ctrl + ,` for its settings.
 2. Under **Account**, sign in to the services you use. **Sign in with Google** is for YouTube Music. Spotify and TIDAL have their own **Sign in** buttons. A sign-in happens in your web browser.
 3. SoundCloud needs no account. Its public songs play for everyone.
-4. For your own files, open **Local music** and press **Add folder**.
+4. For your own files, open **Library**, **Local** and press **Add folder**.
 5. Press `Ctrl + K`, type a song or an artist, and play it.
 
 Spotify plays only with Spotify Premium.
 
 ## Library and playlists
 
-**Library** has the tabs **Playlists**, **Songs**, **Albums**, **Artists** and **Folders**. **New playlist** makes one and **Import playlist** reads one in: M3U and M3U8 files for music on your disk, JSON for online lists.
+**Library** has the tabs **Playlists**, **Songs**, **Albums**, **Artists** and **Local**. **New playlist** makes one and **Import playlist** reads one in: M3U and M3U8 files for music on your disk, JSON for online lists.
 
 **Rescan** reads your watched folders again. **Exclude** hides a folder inside one of them without deleting anything.
 
