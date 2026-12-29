@@ -11,7 +11,7 @@ Updates come from `repo.ryoku.dev` and your distribution's servers. Ryoku and it
 
 ## Weather, holidays and lyrics
 
-The weather comes from Open-Meteo. With no **Location** set, Ryoku asks `ipwho.is` where your internet address is. Set **Location** in [Time and language](../settings/system.md#language-and-time) to avoid that. The calendar gets public holidays from `nagerholidays.com` and lyrics come from `lrclib.net`, which receives the song's name, artist, album and length. When a player gives no cover picture, Ryoku looks for one at Deezer and then Apple with the title and artist.
+The weather comes from Open-Meteo. With no **Location** set, Ryoku asks `ipwho.is` where your internet address is. Set **Location** in [Time and language](../settings/system.md#language-and-time) to avoid that. The calendar gets public holidays from `nagerholidays.com` and lyrics come from `lrclib.net`, which receives the song's name, artist, album and length. When a player gives no cover picture, Ryoku looks for one at Deezer and then Apple, with the artist and the album or title.
 
 ## Install counts and crash reports
 

@@ -3,7 +3,7 @@ title: "Windows and workspaces"
 description: "Move, resize, float and tab windows, use workspaces, the scratchpad, the overview and more screens."
 ---
 
-`Super` is the key with the Windows logo. These are the shortcuts as Ryoku ships them. Press `Super + K` to see yours.
+`Super` is the key with the Windows logo. These are the shortcuts as Ryoku ships them. To see yours, press `Super + K` and choose **Keys**.
 
 ## Open and close
 

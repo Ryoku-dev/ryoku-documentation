@@ -3,7 +3,7 @@ title: "Ember"
 description: "Ryoku's paid AI plan: what it is, what it costs and what happens when you use it up."
 ---
 
-Ryoku Ember is an optional plan. It gives you AI that is ready to use in Ryoni and on your Ryoku desktop, with no keys to add. It works only there.
+Ryoku Ember is an optional plan. It gives you AI that is ready to use in Ryoni and on your Ryoku desktop, with no keys to add. The assistant works only there.
 
 With Ember you can use it for chats, coding and bots in [Ryoni](../apps/ryoni.md), for [Oni Helper](../apps/oni-helper.md), for spoken commands in your own words and for computer use.
 

@@ -3,7 +3,7 @@ title: "Shortcuts"
 description: "Change a key, turn a shortcut off, add your own and settle clashes."
 ---
 
-Press `Super + K` to see the shortcuts that work on your computer, with your changes. The list as Ryoku ships it is on [Keys](../reference/keys.md).
+Press `Super + K` and choose **Keys** to see the shortcuts that work on your computer, with your changes. The list as Ryoku ships it is on [Keys](../reference/keys.md).
 
 ## Change a shortcut
 

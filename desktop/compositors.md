@@ -30,7 +30,7 @@ Which ones you can have depends on your [edition](../start/editions.md). Void Li
 | Variable refresh rate | Yes | Yes | No |
 | Plugins and Hyprdrive | Yes | No | No |
 
-`Super + K` shows the shortcuts that work on the compositor you are running, with your own changes. See also [Keys](../reference/keys.md).
+`Super + K`, then **Keys**, shows the shortcuts that work on the compositor you are running, with your own changes. See also [Keys](../reference/keys.md).
 
 ## Switch
 

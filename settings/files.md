@@ -37,7 +37,7 @@ Umbriel:
 
 ```toml
 [keybinds]
-"Mod+Shift+T" = "spawn:kitty"
+"Mod+Shift+T" = "spawn kitty"
 ```
 
 Other files that are yours include `~/.config/kitty/user.conf` and `~/.config/fish/user.fish`.

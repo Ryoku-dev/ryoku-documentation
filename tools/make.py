@@ -185,7 +185,7 @@ def keys_page(ryoku):
     out = [front([("title", "Keys"), ("description", "Every shortcut Ryoku ships, by what it is for."), ("made", True)]),
            "\nThese are the shortcuts as Ryoku ships them. `Super` is the key with the Windows logo. "
            "Change them in **Settings**, **Windows**, **Keyboard shortcuts**.\n\n"
-           "`Super + K` shows the shortcuts that work on your computer, with your own changes. "
+           "`Super + K`, then **Keys**, shows the shortcuts that work on your computer, with your own changes. "
            "The notes in the tables are about Hyprland and niri. The end of this page has what is different on Umbriel.\n"]
     category = None
     for row in rows:

@@ -18,7 +18,7 @@ From left to right, as it ships: the Ryoku logo and your workspaces, the middle 
 | The bell | Your notifications. Right-click turns Do not disturb on or off |
 | Network and sound icons | Quick controls. Scroll to change the volume. Right-click Wi-Fi or Bluetooth for its list, or the sound icon to mute |
 | The battery | Battery health and lid settings |
-| What is playing | Playback controls. Right-click plays or pauses |
+| What is playing | Playback controls. Middle-click plays or pauses. Right-click opens the quick controls |
 
 ## Change what it shows
 

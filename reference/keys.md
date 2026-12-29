@@ -6,7 +6,7 @@ made: true
 
 These are the shortcuts as Ryoku ships them. `Super` is the key with the Windows logo. Change them in **Settings**, **Windows**, **Keyboard shortcuts**.
 
-`Super + K` shows the shortcuts that work on your computer, with your own changes. The notes in the tables are about Hyprland and niri. The end of this page has what is different on Umbriel.
+`Super + K`, then **Keys**, shows the shortcuts that work on your computer, with your own changes. The notes in the tables are about Hyprland and niri. The end of this page has what is different on Umbriel.
 
 ## Windows
 

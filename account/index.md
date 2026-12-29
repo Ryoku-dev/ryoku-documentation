@@ -21,6 +21,8 @@ On **Ryoku Account** in Settings, choose **Sign out**.
 
 ## Close the account
 
-Write to contact@ryoku.dev from the email address on your account and ask for it to be deleted. Ryoku deletes your account and request records within 30 days. Payment records stay as long as tax law requires. [The privacy policy](https://ai.ryoku.dev/legal/privacy) lists what else stays.
+Sign in at [ai.ryoku.dev](https://ai.ryoku.dev/account) and choose **Close your account** at the bottom of your profile page.
 
-Cancel a plan under **Billing** in your account first. See [Ember](ember.md#cancel-and-refunds).
+> **Careful** This takes effect at once. It also ends an Ember plan, and nothing is paid back by itself. If you are within the 14 days for a refund, ask for it first. See [Ember](ember.md#cancel-and-refunds). If you only want to stop paying, cancel under **Billing** instead.
+
+You can also write to contact@ryoku.dev from the email address on your account and ask for it to be deleted. Ryoku deletes your account and request records within 30 days. Payment records stay as long as tax law requires. [The privacy policy](https://ai.ryoku.dev/legal/privacy) lists what else stays.

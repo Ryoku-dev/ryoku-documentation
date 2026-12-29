@@ -42,4 +42,4 @@ Choose **Apply**. Then choose **Keep** within 15 seconds, or the old settings co
 
 **Size on all displays** makes Ryoku's bars, panels and text larger or smaller without changing app scale. You can also set it for one display.
 
-Night light is on [Wallpaper and colours](wallpaper.md#night-light). Brightness keys and a screen that turns off at zero are at the bottom of the page.
+**Night light** is on this page too. See [how it works](wallpaper.md#night-light). Brightness keys and a screen that turns off at zero are at the bottom of the page.
