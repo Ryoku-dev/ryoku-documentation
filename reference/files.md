@@ -19,7 +19,7 @@ Updates leave these alone.
 
 ## Replaced at an update
 
-Ryoku's config files are kept in `/usr/share/ryoku/config` and copied into `~/.config` again at each update. A change made directly in such a file is lost. Put it in one of the places above instead, see [Your own config](../settings/files.md).
+Ryoku's config files are kept in `/usr/share/ryoku/config` and copied into `~/.config` again at each update. Do not edit them there. At the next update a changed file is moved to `~/.config/ryoku/user_edits` and wins over Ryoku's from then on, so you no longer get Ryoku's changes to it. A change in `~/.config/quickshell` is lost. Use one of the places above instead, see [Your own config](../settings/files.md).
 
 To drop your own version of a file and take Ryoku's:
 

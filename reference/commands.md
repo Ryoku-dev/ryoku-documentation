@@ -21,7 +21,7 @@ Updates, repairs and plugins.
 | `ryoku doctor` | Checks the desktop and fixes what is safe to fix. `--check` only reports. |
 | `ryoku verify` | Reports where your packages differ from the release. |
 | `ryoku debug` | Prints a report to share in a bug report. |
-| `ryoku reload` | Restarts the shell and reloads the window manager. |
+| `ryoku reload` | Restarts the shell: the bar, the panels and the other parts of your desktop. Your windows stay open. |
 | `ryoku reset <file>` | Drops your change to a file and goes back to Ryoku's version. Without a file it asks, then resets all of them. |
 | `ryoku recovery` | Last resort, on Arch Linux and CachyOS: builds the stable release again and deletes your Ryoku settings, without a backup. Read [Go back](../keep/go-back.md) first. |
 | `ryoku import <path>` | Brings in keybinds and settings from another setup. |
