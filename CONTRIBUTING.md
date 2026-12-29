@@ -1,5 +1,5 @@
 # Contributing
 
-Fixes are welcome. Edit the page on GitHub or in your own clone and open a pull request.
+Fixes are welcome. Press **Edit this page** on the site, or change the page in your own clone and open a pull request.
 
-Write plain and short. Say only what you have checked. If you rename or remove a page, add a redirect in `docs.json`.
+Write plain and short, and say only what you have checked. [AGENTS.md](AGENTS.md) has the few rules.

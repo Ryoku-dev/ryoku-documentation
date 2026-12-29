@@ -1,0 +1,132 @@
+{
+  "release": "2.1",
+  "groups": [
+    {
+      "title": "Start",
+      "pages": [
+        ["index", "Ryoku"],
+        ["start/editions", "Editions"],
+        ["start/iso", "From ISO"],
+        ["start/existing-system", "Existing system"],
+        ["start/hardware", "Hardware and Windows"],
+        ["start/nixos", "NixOS"],
+        ["start/first-hour", "First hour"],
+        ["start/import", "Bring your setup"],
+        ["start/uninstall", "Uninstall"]
+      ]
+    },
+    {
+      "title": "Desktop",
+      "pages": [
+        ["desktop/tour", "Tour"],
+        ["desktop/compositors", "Compositors"],
+        ["desktop/windows", "Windows and workspaces"],
+        ["desktop/launcher", "Launcher and search"],
+        ["desktop/bar", "Bar"],
+        ["desktop/quick-settings", "Quick settings and notifications"],
+        ["desktop/dock", "Dock"],
+        ["desktop/stage", "Stage and widgets"],
+        ["desktop/kit", "Kit"],
+        ["desktop/clipboard", "Clipboard"],
+        ["desktop/capture", "Screenshots and recording"],
+        ["desktop/game-bar", "Game Bar"],
+        ["desktop/voice", "Voice typing"],
+        ["desktop/lock", "Lock and idle"]
+      ]
+    },
+    {
+      "title": "Make it yours",
+      "pages": [
+        ["settings/index", "Settings"],
+        ["settings/wallpaper", "Wallpaper and colours"],
+        ["settings/styles", "Styles"],
+        ["settings/shortcuts", "Shortcuts"],
+        ["settings/displays", "Displays"],
+        ["settings/sound", "Sound"],
+        ["settings/devices", "Keyboard, mouse, touchpad"],
+        ["settings/network", "Wi-Fi, Bluetooth, VPN"],
+        ["settings/system", "Apps, language and users"],
+        ["settings/card", "Card and Card Studio"],
+        ["settings/files", "Your own config"]
+      ]
+    },
+    {
+      "title": "Subshells",
+      "pages": [
+        ["subshells/index", "All subshells"],
+        ["subshells/use", "Install and switch"],
+        ["subshells/parts", "Parts, bars and rices"],
+        ["subshells/plugins", "Plugins"]
+      ]
+    },
+    {
+      "title": "Apps",
+      "pages": [
+        ["apps/index", "All apps"],
+        ["apps/ryofiles", "Ryofiles"],
+        ["apps/ryoni", "Ryoni"],
+        ["apps/ryoni-models", "Ryoni: models"],
+        ["apps/oni-helper", "Oni Helper and Oni Vision"],
+        ["apps/ryotunes", "Ryotunes"],
+        ["apps/ryomanager", "RyoManager"],
+        ["apps/ryoport", "Ryoport"],
+        ["apps/ryostore", "Ryostore"],
+        ["apps/ryogami", "Ryogami"],
+        ["apps/hikari", "Hikari"],
+        ["apps/glazepkg", "GlazePKG"],
+        ["apps/hub-companion", "Hub Companion"]
+      ]
+    },
+    {
+      "title": "Account",
+      "pages": [
+        ["account/index", "Ryoku Account"],
+        ["account/ember", "Ember"],
+        ["account/privacy", "What is sent where"]
+      ]
+    },
+    {
+      "title": "Keep it running",
+      "pages": [
+        ["keep/update", "Update"],
+        ["keep/tracks", "Stable and unstable"],
+        ["keep/go-back", "Go back"],
+        ["keep/doctor", "Doctor"],
+        ["keep/problems", "Common problems"],
+        ["keep/power", "Power and battery"],
+        ["keep/graphics", "Graphics cards"],
+        ["keep/gaming", "Gaming and kernels"],
+        ["keep/secure-boot", "Secure Boot"],
+        ["keep/help", "Get help"]
+      ]
+    },
+    {
+      "title": "Reference",
+      "pages": [
+        ["reference/keys", "Keys"],
+        ["reference/commands", "Commands"],
+        ["reference/settings", "Every setting"],
+        ["reference/files", "Files and folders"],
+        ["reference/preinstalled", "What is installed"]
+      ]
+    },
+    {
+      "title": "Make",
+      "pages": [
+        ["make/index", "Start making"],
+        ["make/subshell", "A subshell or a part"],
+        ["make/plugin", "A plugin"],
+        ["make/rice", "A rice"],
+        ["make/submit", "Your work in the Store"],
+        ["make/contribute", "Work on Ryoku"]
+      ]
+    },
+    {
+      "title": "Ryoku",
+      "pages": [
+        ["about/people", "People"],
+        ["about/credits", "Credits and licence"]
+      ]
+    }
+  ]
+}

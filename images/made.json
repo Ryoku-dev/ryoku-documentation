@@ -1,0 +1,138 @@
+{
+  "images/subshells/arcane.webp": {
+    "crop": "1920x1035+0+45",
+    "sha256": "6ecee288405b99e32a506f7a585d30c692183cb7f8688003f3b50f4bf71579c2",
+    "source": "ryostore:subshells/arcane/preview.webp"
+  },
+  "images/subshells/caelestia.webp": {
+    "sha256": "19b860f1b3c955efed42978963391c39982e37a8f1d1f75076255e52eddcbcb7",
+    "source": "ryostore:subshells/caelestia/screenshots/performance.webp"
+  },
+  "images/subshells/chroma.webp": {
+    "sha256": "d0a74705161c37fe9431d35802a634abac256a3a558bf89fcde49aa785862483",
+    "source": "ryostore:subshells/chroma/preview.webp"
+  },
+  "images/subshells/drehzahl.webp": {
+    "sha256": "aa01d7c5d57a156d87e27fd3801d625b8067286267be5f298dbe2c7408af5f46",
+    "source": "ryostore-unstable:subshells/drehzahl/preview.webp"
+  },
+  "images/subshells/dynamic-island.webp": {
+    "sha256": "c10801c10a0abde3db4e0b36571dc14b750051331376a24a4402e5764d41d005",
+    "source": "ryostore:subshells/dynamic-island/screenshots/controls.webp"
+  },
+  "images/subshells/end-4-pc.webp": {
+    "sha256": "89a8d009603b4e2e005309b2b9a44f9440896dcfc07196aa510bf6549610b698",
+    "source": "ryostore:subshells/end-4-pc/preview.webp"
+  },
+  "images/subshells/glasspane.webp": {
+    "crop": "1920x1035+0+45",
+    "sha256": "a2e90cd62ca23c1b2a846711e30677df0aea6547bb2a4e086b5d44f45f42414f",
+    "source": "ryostore:subshells/glasspane/preview.webp"
+  },
+  "images/subshells/gokko.webp": {
+    "sha256": "e5fc35589f76cf23960c014d79b8f2e02c63c3088f3afc7149dcea0cd24f5046",
+    "source": "ryostore:subshells/gokko/screenshots/subshell/widgets.png"
+  },
+  "images/subshells/hakuspace.webp": {
+    "sha256": "ac803b16ac97659047d262768cde7324ec8503d6b03045b916565e206db39d14",
+    "source": "ryostore:subshells/hakuspace/screenshots/hikai-2.webp"
+  },
+  "images/subshells/ii-p3drovfx.webp": {
+    "sha256": "3cf00a6269beb9f0beeace69e5bbc3895e3d285eecd38a935a06f73f08e14218",
+    "source": "ryostore:subshells/ii-p3drovfx/preview.webp"
+  },
+  "images/subshells/imi.webp": {
+    "crop": "1920x1010+0+66",
+    "sha256": "a642d373f1c0b7b8e6df2da29ecf966e93297005bee64fabc366217a9cf3fcee",
+    "source": "ryostore:subshells/imi/screenshots/subshell/dashboard.webp"
+  },
+  "images/subshells/internet-angel.webp": {
+    "crop": "1920x1010+0+0",
+    "sha256": "de861a8ac44141440373c6b7b0d74cd3bb99a3a1eb9a44b0e0b61806732f3408",
+    "source": "ryostore-unstable:subshells/internet-angel/screenshots/control-panel.webp"
+  },
+  "images/subshells/iris.webp": {
+    "sha256": "a9971593118774294460aa447feaba58cc3c7ba0b45361390c341bbfc4c8fdc8",
+    "source": "ryostore:subshells/iris/screenshots/subshell/launcher.png"
+  },
+  "images/subshells/kairos.webp": {
+    "sha256": "56461a835f3063d43eda353b49c4906b3e905aa1464611b54b131a53395420de",
+    "source": "ryoku:ryoku/shell/quickshell/shell/subshells/kairos/preview.webp"
+  },
+  "images/subshells/karuma.webp": {
+    "sha256": "bb8f47b090119d44bc31242a3e1ea9c9bdf0a68c2a63a8a184728a9ec59e4455",
+    "source": "ryostore:subshells/karuma/preview.webp"
+  },
+  "images/subshells/lumania.webp": {
+    "sha256": "424adce6552c8da35192b961a2e4bf35a05e606ea9d7810539b03a3229b4022a",
+    "source": "ryostore:subshells/lumania/preview.webp"
+  },
+  "images/subshells/minecraft-clock.webp": {
+    "sha256": "8faa353924c4322fac64955b31e762bae570a7a7f0c63d29896674544a713931",
+    "source": "ryostore:subshells/minecraft-clock/preview.webp"
+  },
+  "images/subshells/minflair.webp": {
+    "sha256": "636684019181a404ebf03a150ca0c5a880a304b634a2f5d40fb788d48c8dead4",
+    "source": "ryostore:subshells/minflair/screenshots/convex.webp"
+  },
+  "images/subshells/netscope.webp": {
+    "sha256": "506113fb19f8803b10cff9b6b4a3e3e7dfa26f267ec15669119ee7f14080c415",
+    "source": "ryostore-unstable:subshells/netscope/preview.webp"
+  },
+  "images/subshells/nomarchy.webp": {
+    "sha256": "d4f1d36500adfc88043efbd65187868400d4a0e8081de866f6aeb5b0c505d54d",
+    "source": "ryostore:subshells/nomarchy/preview.webp"
+  },
+  "images/subshells/orbit.webp": {
+    "sha256": "8a537808abefb1d211ce5db75fa36a9b70011b2d2dad702abce8af3a5973872d",
+    "source": "ryostore:subshells/orbit/preview.webp"
+  },
+  "images/subshells/orpheus.webp": {
+    "sha256": "f747b2e356403959b93b7cbe4eeb8581d5088f04ec5565d459244d5907073ace",
+    "source": "ryoku:ryoku/shell/quickshell/shell/subshells/orpheus/preview.webp"
+  },
+  "images/subshells/oxta.webp": {
+    "sha256": "02789f784d14e074088cacd4ed71f716d2de28737f0a6ad670fe1d13447ac5f2",
+    "source": "ryostore:subshells/oxta/preview.webp"
+  },
+  "images/subshells/pill-dock.webp": {
+    "sha256": "36ede9eca47ee664cdaca78ff114952755a2fffd2896fe23a2d5eb37524a5472",
+    "source": "ryostore:subshells/pill-dock/preview.webp"
+  },
+  "images/subshells/pill-launcher.webp": {
+    "sha256": "372d576d0f9c9181c2f65df8125bf1ae6a16410b8c3c433e2fd3496241a704bf",
+    "source": "ryostore-unstable:subshells/pill-launcher/screenshots/all.webp"
+  },
+  "images/subshells/python.webp": {
+    "sha256": "a76ab146f64fee07c5f3129a5500eb2bf330f3cd35b375886cfcaac3798acfa1",
+    "source": "ryostore:subshells/python/screenshots/subshell/launcher.png"
+  },
+  "images/subshells/qsbar.webp": {
+    "sha256": "b648168484ee9e1125980523bb170b71d22d71244d5a8a527c1082cddbeba2c2",
+    "source": "ryostore:subshells/qsbar/preview.webp"
+  },
+  "images/subshells/ricelin.webp": {
+    "sha256": "7a7066590c4f5f157bdc9da5036496b8997f6a766745eef64b06195d400f6597",
+    "source": "ryostore:subshells/ricelin/preview.webp"
+  },
+  "images/subshells/sparkfrost.webp": {
+    "sha256": "e3ba867e5cce46997824ea2c8cfc4b72cae39a0a2c082358d1fc220832c23a08",
+    "source": "ryostore-unstable:subshells/sparkfrost/screenshots/launcher.webp"
+  },
+  "images/subshells/sukunabikona.webp": {
+    "sha256": "84b0d07f89000933af8faf654eaea0cccc8d0be622022d40687f3299c2fba8d1",
+    "source": "ryostore:subshells/sukunabikona/preview.webp"
+  },
+  "images/subshells/tansu.webp": {
+    "sha256": "be0c7fc8ffc01c4a6f8c4ad1c62fbe9460a952ff719fc4e26b358f696425f00a",
+    "source": "ryostore:subshells/tansu/screenshots/subshell/desktop.webp"
+  },
+  "images/subshells/valentines.webp": {
+    "sha256": "60c1093ddd159c44b1b832058b35526f3a4922f872b2b2809c79bfe63e969103",
+    "source": "ryostore:subshells/valentines/screenshots/synth-launcher.webp"
+  },
+  "images/subshells/waage.webp": {
+    "sha256": "5ab94ff75b3b16fd3dde210f3def1b84258e8a895c3a629c1617ab1900113dd6",
+    "source": "ryostore-unstable:subshells/waage/preview.webp"
+  }
+}
