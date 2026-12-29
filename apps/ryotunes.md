@@ -12,7 +12,7 @@ Ryotunes plays music from streaming services, internet radio and your own folder
 
 ## Get it
 
-Press `Super + J`. If nothing opens, go to Settings > **Apps** > **Ryoku apps** and press **Install** beside Ryotunes. The installers for Arch Linux, CachyOS and Void Linux put it there unless you leave it out.
+Press `Super + J`. If nothing opens, go to **Settings**, **Apps**, **Ryoku apps** and press **Install** beside Ryotunes. The installers for Arch Linux, CachyOS and Void Linux put it there unless you leave it out.
 
 ## First use
 
@@ -81,7 +81,7 @@ Your library data is in `~/.local/share/dev.ryoku.ryotunes`, and your settings a
 
 ## Update and remove
 
-`ryoku update` updates Ryotunes. In Settings > **Apps** > **Ryoku apps** you can **Turn off** or **Remove** it. A removed app stays removed after updates.
+`ryoku update` updates Ryotunes. In **Settings**, **Apps**, **Ryoku apps** you can **Turn off** or **Remove** it. A removed app stays removed after updates.
 
 ## When something is wrong
 

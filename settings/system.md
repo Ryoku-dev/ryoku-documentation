@@ -29,7 +29,7 @@ Open **System**, **Time & language**.
 - **Time zone** sets the system clock.
 - **Location** and **Temperature units** are used by the weather.
 
-> **Unstable** Ryoku comes in eight languages: English, Spanish, German, Russian, Brazilian Portuguese, French, Hindi and Italian. The others are gone.
+> **Unstable** Ryoku comes in eight languages there: English, Spanish, German, Russian, Brazilian Portuguese, French, Hindi and Italian. The other ones were taken out.
 
 ## Users
 

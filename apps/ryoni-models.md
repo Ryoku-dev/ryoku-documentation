@@ -50,6 +50,6 @@ With a model on your computer, the model reads your chat there. Web searches and
 
 ## Keys
 
-Your model keys stay on this computer. They are plain files that only your account can read, not in the system keyring, in `~/.local/state/ryoku/ryoni-engine/harness/ryoni`.
+Your model keys stay on this computer, in files that only your account can read.
 
 See [What is sent where](../account/privacy.md) for the rest of Ryoku.
