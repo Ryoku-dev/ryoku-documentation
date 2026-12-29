@@ -27,8 +27,6 @@ Updates, repairs and plugins.
 | `ryoku import <path>` | Brings in keybinds and settings from another setup. |
 | `ryoku apps list` | Lists Ryoku's own apps with their versions. |
 | `ryoku plugin add <git-url or folder>` | Checks a plugin and installs it. See [Plugins](../subshells/plugins.md). |
-| `ryoku bar list` | Lists the parts of the bar. `add`, `remove`, `move`, `show` and `hide` change them. |
-| `ryoku bind list` | Lists shortcuts. `set` and `reset` change one. |
 | `ryoku profile status` | Shows the state of your user profile. |
 | `ryoku secureboot status` | Shows Secure Boot. `enable` and `disable` turn it on or off. |
 | `ryoku browser install <firefox or zen>` | Adds the Ryoku add-on to your browser. `status` and `remove` also work. |

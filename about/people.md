@@ -18,10 +18,10 @@ If you want to help, start at [Ryoku-dev/ryoku](https://github.com/Ryoku-dev/ryo
 | [Ryotunes](https://github.com/Ryoku-dev/ryotunes) | built on [LiMusic](https://github.com/SimoHypers/limusic) by SimoHypers |
 | [Hikari](https://github.com/Ryoku-dev/hikari) | [dodo986](https://github.com/dodo986) |
 | [Ryofiles](https://github.com/clem612/ryofiles) | [Clem](https://github.com/clem612) and the Ryofiles contributors |
-| [gpk](https://github.com/neur0map/glazepkg) | [neur0map](https://github.com/neur0map) |
+| [GlazePKG](https://github.com/neur0map/glazepkg) | [neur0map](https://github.com/neur0map) |
 | [Ryostore](https://github.com/Ryoku-dev/ryostore-app) | grew out of RyoMarket by Aether |
 
-[Ryoni](https://github.com/Ryoku-dev/ryoni), [Ryoport](https://github.com/Ryoku-dev/ryoport), [Ryomanager](https://github.com/Ryoku-dev/ryomanager), [Oni Helper](https://github.com/Ryoku-dev/oni-helper) and [Ryoku Hub Companion](https://github.com/Ryoku-dev/ryoku-hub-companion) are part of the Ryoku project.
+[Ryoni](https://github.com/Ryoku-dev/ryoni), [Ryoport](https://github.com/Ryoku-dev/ryoport), [RyoManager](https://github.com/Ryoku-dev/ryomanager), [Oni Helper](https://github.com/Ryoku-dev/oni-helper) and [Ryoku Hub Companion](https://github.com/Ryoku-dev/ryoku-hub-companion) are part of the Ryoku project.
 
 ## Made for the Store
 

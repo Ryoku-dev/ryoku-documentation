@@ -268,8 +268,9 @@ def command_names(ryoku):
     usage = text[text.index("func usage()"):text.index("func die(")]
     names = {"ryoku": set(re.findall(r"(?:\\n|\\n\\n)  ([a-z][a-z-]+)", usage))}
     names["ryoku"] |= set(re.findall(r'i18n\.T\("  ([a-z][a-z-]+)', usage))
-    # commands the help leaves out, taken from the dispatcher while they exist
-    names["ryoku"] |= set(re.findall(r'^\tcase "([a-z][a-z-]*)"', text, re.M)) & UNLISTED
+    # the help leaves some commands out and names some that do nothing: the dispatcher decides
+    runs = {name for line in re.findall(r"^\tcase (.*):$", text, re.M) for name in re.findall(r'"([a-z][a-z-]*)"', line)}
+    names["ryoku"] = (names["ryoku"] | UNLISTED) & runs
 
     text = (ryoku / "ryoku/shell/ipc/main.go").read_text()
     usage = text[text.index("func usage()"):]
