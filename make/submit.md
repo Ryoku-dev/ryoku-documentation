@@ -20,7 +20,7 @@ It asks you to confirm three promises, then opens the pull request, filled in. I
 ## What the Store asks for
 
 - One addition in one repo, with everything it needs inside. The repo name starts with `ryoku-subshell-`, `ryoku-widget-` or `ryoku-other-`.
-- At least five different, sharp pictures of it in use, 1280 by 720 or larger. `preview.webp` is 1920 by 1080.
+- At least five different, sharp WebP pictures of it in use, 1280 by 720 or larger. `preview.webp` is 1920 by 1080.
 - A description that says first what it is, then what it does.
 - A README under 250 words, not counting credits.
 - One sentence in `item.toml` for everything it touches.

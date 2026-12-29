@@ -39,7 +39,7 @@ A bar plugin shows while the **QS Bar** bar style is in use.
 | `bin/` | scripts the plugin runs |
 | `README.md`, `LICENSE`, `AGENTS.md` | what it is, its licence and the rules |
 
-Name every extra file in the `files` list of `manifest.json`. A file that is not listed is not installed.
+Name every extra file in the `files` list of `manifest.json`. Ryostore installs only the files on that list.
 
 Settings are not drawn by you. List them under `metadata.settings` in the manifest, and Ryoku shows the controls.
 

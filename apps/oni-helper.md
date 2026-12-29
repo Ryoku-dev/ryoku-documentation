@@ -38,7 +38,7 @@ On a web page, right-click a picture and choose **Ask Oni about this image**. In
 
 Selecting text sends nothing. When you run an action or send a question, the model you chose gets the text, the site's name for a web page, and what you add yourself. **Page** adds the page's title and address.
 
-Answers stay in memory: the newest 32, until they are two hours unused. Text you keep is saved on this computer.
+Answers stay in memory, the newest 32. One you have not used for two hours goes away the next time you ask something. Text you keep is saved on this computer.
 
 ## Keys
 

@@ -35,7 +35,9 @@ Press `Super + Shift + V`. If nothing opens, go to **Settings**, **Apps**, **Ryo
 
 On the machine's page you can start and stop it, **Take a snapshot** before a risky change, **Clone** it or delete it.
 
-> **Careful** **Delete with its disk** removes everything inside the machine. **Remove, keep the disk** does not.
+> **Careful** **Delete** removes the machine with its disk and all its snapshots. It cannot be brought back. Ryoport asks you to type the machine's name first.
+
+Only a graphics card passthrough guest also has **Remove, keep the disk**.
 
 ## Add a server
 

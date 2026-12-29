@@ -18,7 +18,7 @@ It is part of Ryoku. Press `Super + W`.
 
 1. Put pictures in `Pictures/Wallpapers`.
 2. Press `Super + W`.
-3. Choose one with the pointer or the arrow keys and press `Enter`.
+3. Choose one with the pointer or the arrow keys. Your desktop shows it right away. Press `Enter` to keep it, or `Esc` to go back to the one you had.
 
 Press `Super + Shift + W` for a random one at any time.
 
@@ -42,6 +42,10 @@ Add keys in the picker's settings, under **Sources**. A search goes to the site 
 Filter by type, colour, size or favourites, or search by tag. Press `F` on a wallpaper to make it a favourite. Folders inside `Pictures/Wallpapers` can be opened one at a time. Right-click a card to turn it over for **Open folder** and **Delete**.
 
 > **Careful** **Delete** removes the file from your disk.
+
+## Your pictures are made smaller
+
+Ryogami saves space by itself. When a new picture lands in the folder and a WebP copy is clearly smaller, the copy takes its place, at 2K size at most. Your original moves to `~/.local/share/ryogami/trash` and stays there. To leave your files as they are, press `Shift + S`, open **Wallpaper** and turn off **Auto-optimise new images**.
 
 ## Screens
 

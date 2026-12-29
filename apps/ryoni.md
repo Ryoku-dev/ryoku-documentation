@@ -26,7 +26,7 @@ The Arch Linux and CachyOS installers include it unless you untick it. Otherwise
 
 > **Careful** New chats and bots start with **Full access**. The agent edits files and runs commands without asking. Choose **Ask for approval** below the message box before you send, if you want to check each step.
 
-The levels are **Read-only tools**, **Ask for approval** and **Full access**. Screen and desktop changes, passwords and anything a connector or the secrets store touches always ask first.
+The levels are **Read-only tools**, **Ask for approval** and **Full access**. Desktop changes, passwords and anything a connector or the secrets store touches always ask first. A chat with **Full access** may look at your screen without asking.
 
 ## Chats and projects
 

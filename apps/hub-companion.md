@@ -25,7 +25,7 @@ You can also download it from [the releases page](https://github.com/Ryoku-dev/r
 2. In **Phone** on the PC, press **Start sharing**.
 3. Open Ryoku Hub on the phone and scan the pairing code. The code expires, so make a new one if needed.
 
-> **Careful** Pair only your own phone. A new pairing starts with PC control and Ryoni approvals turned on. Change them under **Access**.
+> **Careful** Pair only your own phone. A new phone may do nearly everything from the start: read and replace your clipboard, send and receive files, click and type on the PC, start and stop downloads, and open Ryoni, where a chat with full access can run commands. Turn off what you do not want under **Access**. If you lose the phone, press **Unpair** on the PC at once.
 
 ## What you can do
 
@@ -39,11 +39,15 @@ You can also download it from [the releases page](https://github.com/Ryoku-dev/r
 
 ## Phone to PC mirroring
 
-This needs Android's wireless debugging and `scrcpy` with the Android Platform Tools on the PC. The page under **Mirror screen** says what is missing.
+To watch the phone's screen you need nothing more. Open **Mirror screen** on the PC and press **Ask phone to share**.
+
+To control the phone from the PC you need Android's wireless debugging, and `scrcpy` with the Android Platform Tools on the PC. Press **Control phone with scrcpy**. The page says what is missing.
 
 ## Turn things off or unpair
 
-Under **Access** you choose what each phone may do. **Stop sharing** closes the connection. **Unpair** removes a phone. To use it again, pair it from the phone.
+Under **Access** you choose what your phones may do. **Mirror phone**, **Ryoni workspace** and **Ryoni approvals** are set for each phone. All other switches count for every paired phone.
+
+**Stop sharing** only ends the screen mirroring. To close the connection for all phones, turn off **Connect Ryoku Hub** in Settings, **Phone**. **Unpair** removes a phone. To use it again, pair it from the phone.
 
 ## Update and remove
 

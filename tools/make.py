@@ -162,6 +162,16 @@ def binds(ryoku):
     return rows
 
 
+# what Umbriel does with a shortcut that is not in Ryoku's own table, or differs from it
+UMBRIEL = [
+    ("Mod+Alt+Escape", "session-quit", "Ends the session and signs you out. Save your work first"),
+    ("Mod+R", "window-cycle-primary-extent", "Steps the window through its preset widths"),
+    ("Mod+Shift+L", "workspace-set-layout toggle scrolling dwindle master stacking", "Switches the workspace to the next layout"),
+    ("Mod+Alt+Tab", "scratchpad-focus-next", "Goes to the next window in the scratchpad"),
+    ("Shift+Print", "spawn ryoku-shell screenshot", "Opens the screenshot tool"),
+]
+
+
 def keys_page(ryoku):
     rows = binds(ryoku)
     hypr = (ryoku / "ryoku/wm/hyprland/legend.go").read_text()
@@ -176,7 +186,7 @@ def keys_page(ryoku):
            "\nThese are the shortcuts as Ryoku ships them. `Super` is the key with the Windows logo. "
            "Change them in **Settings**, **Windows**, **Keyboard shortcuts**.\n\n"
            "`Super + K` shows the shortcuts that work on your computer, with your own changes. "
-           "The notes below cover what Hyprland and niri cannot do; on Umbriel, look there.\n"]
+           "The notes in the tables are about Hyprland and niri. The end of this page has what is different on Umbriel.\n"]
     category = None
     for row in rows:
         if row["Category"] != category:
@@ -192,6 +202,14 @@ def keys_page(ryoku):
             if row["ID"] in reasons:
                 text.append(f"Not on {name}: {reasons[row['ID']].rstrip('.')}")
         out.append(f"| `{keys_of(row['Chord'])}` | {cell('. '.join(t.rstrip('.') for t in text))} |\n")
+    shipped = tomllib.loads((ryoku / "ryoku/wm/umbriel/binds.toml").read_text())["keybinds"]
+    out.append("\n## On Umbriel\n\n| Keys | What it does |\n| --- | --- |\n")
+    for chord, action, text in UMBRIEL:
+        now = shipped.get(chord)
+        now = now["action"] if isinstance(now, dict) else now
+        if now != action:
+            sys.exit(f"make.py: on Umbriel {chord} is {now} now, not {action}")
+        out.append(f"| `{keys_of(chord.replace('Mod', 'Super').replace('+', ' + '))}` | {text} |\n")
     return "".join(out)
 
 
@@ -434,7 +452,8 @@ def subshell_page(item, has_picture):
     if access:
         out.append("## What it can reach\n\n" + "\n".join(
             f"- **{key.capitalize()}**: {value}" for key, value in access.items()))
-    links = [f"- [Its page in the Store's source]({item['url'].replace('/tree/', '/blob/')}/README.md)"]
+    place = "Ryoku's" if "/Ryoku-dev/ryoku/" in item["url"] else "the Store's"
+    links = [f"- [Its page in {place} source]({item['url'].replace('/tree/', '/blob/')}/README.md)"]
     if (item["folder"] / "data/KEYBINDINGS.md").exists():
         links.append(f"- [Shortcuts]({item['url'].replace('/tree/', '/blob/')}/data/KEYBINDINGS.md)")
     out.append("## More\n\n" + "\n".join(links))

@@ -23,7 +23,7 @@ Updates, repairs and plugins.
 | `ryoku debug` | Prints a report to share in a bug report. |
 | `ryoku reload` | Restarts the shell and reloads the window manager. |
 | `ryoku reset <file>` | Drops your change to a file and goes back to Ryoku's version. Without a file it asks, then resets all of them. |
-| `ryoku recovery` | Last resort: installs Ryoku again from the stable branch and overwrites its config files. |
+| `ryoku recovery` | Last resort, on Arch Linux and CachyOS: builds the stable release again and deletes your Ryoku settings, without a backup. Read [Go back](../keep/go-back.md) first. |
 | `ryoku import <path>` | Brings in keybinds and settings from another setup. |
 | `ryoku apps list` | Lists Ryoku's own apps with their versions. |
 | `ryoku plugin add <git-url or folder>` | Checks a plugin and installs it. See [Plugins](../subshells/plugins.md). |
@@ -89,7 +89,7 @@ Ryostore from a terminal.
 | `ryostore install subshells <id>` | Installs a subshell without switching to it. |
 | `ryostore remove subshells <id>` | Removes it. |
 | `ryostore sources list` | Lists the stores it reads. `add <url>`, `remove`, `enable` and `disable` change them. |
-| `ryostore open library` | Opens Ryostore on a page: `discover`, `library`, `category` or `sources`. |
+| `ryostore open library` | Opens Ryostore on a page, such as `discover`, `library`, `subshells`, `plugins` or `sources`. |
 | `ryostore new <kind> <name>` | Starts your own subshell, widget, bar, dock or launcher. |
 | `ryostore test <folder>` | Checks it and puts it on this computer. |
 | `ryostore submit <folder or rice>` | Sends it to the Store. |

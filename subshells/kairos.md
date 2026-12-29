@@ -31,4 +31,4 @@ ryoku-shell shells apply kairos
 
 ## More
 
-- [Its page in the Store's source](https://github.com/Ryoku-dev/ryoku/blob/main/ryoku/shell/quickshell/shell/subshells/kairos/README.md)
+- [Its page in Ryoku's source](https://github.com/Ryoku-dev/ryoku/blob/main/ryoku/shell/quickshell/shell/subshells/kairos/README.md)

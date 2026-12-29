@@ -36,7 +36,7 @@ An orphan is a package that was installed for another one and is no longer neede
 
 ## Undo and back up
 
-- `gpk undo` reverses the last thing `gpk` did.
+- `gpk undo` reverses the last thing you did with a `gpk` command. It does not know what you removed in the `gpk` window.
 - `gpk hold <name>` keeps a package at its version during updates.
 - `gpk export -o pkgs.json` saves your list, and `gpk import pkgs.json` installs it on another PC.
 
@@ -52,6 +52,10 @@ An orphan is a package that was installed for another one and is no longer neede
 | `m`, then `Space` | Select several |
 | `u`, `x` | Update, remove |
 | `U` | Update all of this manager |
+| `f` | Filter by size or updates |
+| `s`, `d` | Take a snapshot of the list, compare with the last one |
+| `e` | Save the list to a file |
+| `t` | Choose a theme |
 | `r` | Scan again |
 | `?` | Help |
 | `q` | Quit |

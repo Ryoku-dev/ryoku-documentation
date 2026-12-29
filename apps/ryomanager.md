@@ -46,7 +46,7 @@ It opens on **Overview**, with graphs and the busiest programs. The sidebar has 
 
 ## Apps and tools
 
-**Apps & tools** lists everything installed, from the system packages to Flatpak, the AUR, npm, pip and more. Search, see the space each takes, clear its cache or remove it. Parts of the system have no **Remove** button.
+**Apps & tools** lists everything installed, from the system packages to Flatpak, the AUR, npm, pip and more. Search, see the space each takes, clear its cache or remove it. Parts of the system have no **Remove** button. For an app that no package manager installed, RyoManager deletes the files itself. It lists them first.
 
 ## Power
 
