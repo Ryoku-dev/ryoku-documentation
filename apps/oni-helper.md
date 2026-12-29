@@ -1,0 +1,78 @@
+---
+title: "Oni Helper and Oni Vision"
+description: "Ask about selected text, translate or rewrite it, and let an AI agent use your computer."
+maker: "Ryoku"
+licence: "GPL-3.0"
+source: "[Ryoku-dev/oni-helper](https://github.com/Ryoku-dev/oni-helper)"
+---
+
+Oni Helper puts a small menu next to text you select, so you can explain, translate or rewrite it, or ask a question about it. Computer use lets an AI agent look at your screen and use your mouse and keyboard.
+
+## Get Oni Helper
+
+Oni Helper comes inside [Ryoni](ryoni.md), on Arch Linux and CachyOS. There is no Ryoni package for Void Linux or Fedora.
+
+1. Open **Settings**, **Apps**, **Oni Helper**, and press **Open in Ryoni**.
+2. Press **Install Oni Helper**.
+3. Restart your browser if you want the menu on web pages.
+
+It uses [Ember](../account/ember.md) if your Ryoku Account has a plan with it. Otherwise choose a model on the same page. See [Ryoni: models](ryoni-models.md).
+
+## Ask about text
+
+1. Select text in an app.
+2. Press `Super + Alt + Space`, or `Super + Shift + O` for the actions.
+3. Pick an action or type a question.
+
+The actions are **Translate**, **Explain**, **Summarize**, **Answer this question**, **Explain code**, **Improve writing**, **Fix grammar**, **Make shorter**, **Make longer** and **Reply**. A single word to translate gets a dictionary card.
+
+In an answer you can type a follow-up, press **Regenerate**, **Copy**, **Replace** where the editor allows it, **Read aloud** (needs a voice on the computer), or **Pin: keep it open**.
+
+## In the browser
+
+Turn on **Show on browser selections** to get the menu when you select text on a page. It works in Firefox, Zen, LibreWolf, Chromium, Chrome, Brave, Edge and Vivaldi. Confirm the **Ryoku** extension if the browser asks.
+
+On a web page, right-click a picture and choose **Ask Oni about this image**. In Oni's settings you can see and remove the sites and apps it must not read.
+
+## What is sent
+
+Selecting text sends nothing. When you run an action or send a question, the model you chose gets the text, the site's name for a web page, and what you add yourself. **Page** adds the page's title and address.
+
+Answers stay in memory: the newest 32, until they are two hours unused. Text you keep is saved on this computer.
+
+## Keys
+
+| Keys | Does |
+| --- | --- |
+| `Super + Alt + Space` | Ask about the selection, or close |
+| `Super + Shift + O` | Show the actions |
+| `Esc` | Stop a reply or close |
+| `Shift + Enter` | New line in your question |
+| `Alt + Down` | Change the model |
+
+## Computer use
+
+An agent such as Ryoni, Claude Code or Codex can look at the screen and use the mouse and keyboard. It is off until you turn it on.
+
+1. Open **Settings**, **Apps**, **Voice and agents**.
+2. Turn on **Let AI agents use this computer**.
+
+Stop it at any time with `Super + Ctrl + Escape`. Agents then stay stopped until you press **Resume** under **Hand control back to agents**. Moving your own mouse or pressing a key makes an agent wait.
+
+The pictures of your screen go to the model the agent uses. Close private windows first. In [Ryoni](ryoni.md) you start a task from the **Desktop** panel, with **Do it for me** or **Show me how**.
+
+> **Unstable** Oni Vision is Ryoni's own computer use. You open **Vision**, turn it on and say what you want done, and Oni moves its own pointer while you watch. You choose which providers may see your screen, and no other provider gets it.
+
+## Update and remove
+
+Oni Helper updates with Ryoni. If Ryoni says it carries a newer version, press **Update**. To remove it, press **Uninstall Oni Helper** in Ryoni's Oni Helper settings. Your settings and saved text stay.
+
+## When something is wrong
+
+- **Shortcut unavailable**: another action uses the keys. Free them under [Shortcuts](../settings/shortcuts.md).
+- **Oni Helper is installed** but does not answer: press **Start Oni Helper**.
+- The browser menu is missing: restart the browser and allow selections in the Ryoku menu.
+
+## Who made it
+
+Ryoku. It began as part of the Ryoku desktop.
