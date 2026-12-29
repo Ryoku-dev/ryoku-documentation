@@ -50,6 +50,8 @@ ryoku wm use niri
 
 `ryoku wm status` says which one is running.
 
+> **Unstable** On Umbriel, **Windows**, **Window manager** also lists its visual effects, with buttons to set, install, update and remove each one.
+
 ## Your settings
 
 Your Ryoku settings and shortcuts are kept in one place and carry over. A setting the new compositor has no equivalent for stays saved and works again when you switch back. The **What this one cannot do** list on the same page names them.
