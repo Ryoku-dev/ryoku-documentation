@@ -22,7 +22,7 @@ These are the shortcuts as Ryoku ships them. `Super` is the key with the Windows
 | `Super + Shift + [` | Previous tab. Focus the previous window in the group |
 | `Super + Shift + ]` | Next tab. Focus the next window in the group |
 | `Super + D` | Maximise. Fill the screen width, keeping gaps and bar |
-| `Super + C` | Centre. Centre the focused window on screen |
+| `Super + C` | Centre window. Centre the focused window on screen |
 | `Alt + Tab` | Last window. Switch to the previously focused window |
 
 ## Focus

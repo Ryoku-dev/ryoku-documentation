@@ -28,7 +28,7 @@ Which ones you can have depends on your [edition](../start/editions.md). Void Li
 | Mirror a display | Yes | No | No |
 | HDR | Yes | No | Yes |
 | Variable refresh rate | Yes | Yes | No |
-| Plugins and Hyprdrive | Yes | No | No |
+| Hyprland plugins and Hyprdrive | Yes | No | No |
 
 `Super + K`, then **Keys**, shows the shortcuts that work on the compositor you are running, with your own changes. See also [Keys](../reference/keys.md).
 
@@ -50,7 +50,9 @@ ryoku wm use niri
 
 `ryoku wm status` says which one is running.
 
-> **Unstable** On Umbriel, **Windows**, **Window manager** also lists its visual effects, with buttons to set, install, update and remove each one.
+On Umbriel, **Windows**, **Window manager** also lists its visual effects under **Screen and window effects**, where you can install, update and set them. An effect you downloaded can be removed while you are not using it.
+
+For glass, open **Appearance**, **Window style** on Umbriel. **Glass behind windows** and **Glass behind the bar** choose the effect, and **Glass look** sets how strongly it blurs, bends and tints.
 
 ## Your settings
 

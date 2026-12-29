@@ -18,7 +18,7 @@ Oni Helper comes inside [Ryoni](ryoni.md), on Arch Linux and CachyOS. There is n
 2. Press **Install Oni Helper**.
 3. Restart your browser if you want the menu on web pages.
 
-It uses [Ember](../account/ember.md) if your Ryoku Account has a plan with it. Otherwise choose a model on the same page. See [Ryoni: models](ryoni-models.md).
+It uses [Ember](../account/ember.md) if your Ryoku Account has a plan with it. Without the plan you can use [free asks](../account/ember.md#free-asks), or choose a model on the same page. See [Ryoni: models](ryoni-models.md).
 
 ## Ask about text
 
@@ -29,6 +29,8 @@ It uses [Ember](../account/ember.md) if your Ryoku Account has a plan with it. O
 The actions are **Translate**, **Explain**, **Summarize**, **Answer this question**, **Explain code**, **Improve writing**, **Fix grammar**, **Make shorter**, **Make longer** and **Reply**. A single word to translate gets a dictionary card.
 
 In an answer you can type a follow-up, press **Regenerate**, **Copy**, **Replace** where the editor allows it, **Read aloud** (needs a voice on the computer), or **Pin: keep it open**.
+
+In Ryoku Settings and in [Ryofiles](ryofiles.md#ask), an **Ask** button opens Oni Helper for a job in that app. You see what would change, and nothing changes until you say yes.
 
 ![Oni Helper's answer window explaining the selected passage, with buttons to copy, read aloud and regenerate, and a box for a follow up](../images/apps/oni-helper-answer.webp)
 
@@ -63,9 +65,17 @@ An agent such as Ryoni, Claude Code or Codex can look at the screen and use the 
 
 Stop it at any time with `Super + Ctrl + Escape`. Agents then stay stopped until you press **Resume** under **Hand control back to agents**. Moving your own mouse or pressing a key makes an agent wait.
 
-The pictures of your screen go to the model the agent uses. Close private windows first. In [Ryoni](ryoni.md) you start a task from the **Desktop** panel, with **Do it for me** or **Show me how**.
+The pictures of your screen go to the model the agent uses. Close private windows first.
 
-> **Unstable** Oni Vision is Ryoni's own computer use. You open **Vision**, turn it on and say what you want done, and Oni moves its own pointer while you watch. You choose which providers may see your screen, and no other provider gets it.
+### Oni Vision
+
+Oni Vision is [Ryoni](ryoni.md)'s own computer use.
+
+1. Open **Vision** in Ryoni's left rail and press **Turn on Oni Vision**.
+2. Choose **Drive**, **Background**, **Guide** or **Dry run**. In **Drive** Oni uses your mouse and keyboard. In **Guide** it points and you click.
+3. Say what you want done and press **Start**.
+
+A provider gets nothing of your screen until you allow it. Unless you change it in Oni Vision's settings, the last press on a Send, Pay or Delete button is yours. If you have turned computer use off in Ryoku Settings, Oni Vision stays off too. See [what is sent](../account/privacy.md#oni-vision).
 
 ## Update and remove
 

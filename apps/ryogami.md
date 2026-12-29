@@ -1,7 +1,7 @@
 ---
 title: "Ryogami"
 description: "The wallpaper picker: still and moving wallpapers, downloads, folders, favourites and rotation."
-stable: "2.1.0"
+stable: "2.1.1"
 unstable: "2.1.1"
 maker: "Ryoku, started from skwd-wall by liixini"
 licence: "GPL-3.0-or-later"
@@ -18,7 +18,7 @@ It is part of Ryoku. Press `Super + W`.
 
 ## First use
 
-1. Put pictures in `Pictures/Wallpapers`.
+1. Put pictures in `Pictures/Wallpapers`. The folder may be on a FAT or exFAT drive, such as a USB stick.
 2. Press `Super + W`.
 3. Choose one with the pointer or the arrow keys. Your desktop shows it right away. Press `Enter` to keep it, or `Esc` to go back to the one you had.
 
@@ -94,8 +94,6 @@ It updates with `ryoku update`. It is part of the desktop and is not removed on 
 - **A source asks for a key.** Add it under **Sources**.
 - **YouTube says to install yt-dlp.** Install the `yt-dlp` package.
 - **A moving wallpaper slows the PC.** In **Wallpaper**, turn on **Pause on fullscreen** or **Pause when applications are running**.
-
-> **Unstable** Version 2.1.1 handles wallpaper folders on FAT and exFAT drives, such as USB sticks, better.
 
 ## Who made it
 

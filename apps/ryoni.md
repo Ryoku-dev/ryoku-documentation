@@ -1,8 +1,8 @@
 ---
 title: "Ryoni"
 description: "A desktop app for chats, coding and bots that work for you."
-stable: "0.5.25"
-unstable: "0.8.8"
+stable: "0.8.9"
+unstable: "0.8.9"
 maker: "Ryoku"
 licence: "GPL-3.0"
 source: "[Ryoku-dev/ryoni](https://github.com/Ryoku-dev/ryoni)"
@@ -11,10 +11,6 @@ source: "[Ryoku-dev/ryoni](https://github.com/Ryoku-dev/ryoni)"
 Ryoni is where you chat with AI agents, let them work in your project folders and give bots jobs to repeat. It runs on your computer, and you choose which [models](ryoni-models.md) answer.
 
 ![A coding chat in Ryoni, with the answer, a short piece of code and a table of checks, and past chats listed on the left](../images/apps/ryoni.webp)
-
-The stable and unstable versions differ a lot. This page describes stable, 0.5.25.
-
-> **Unstable** Version 0.8.8 adds [Oni Vision](oni-helper.md#computer-use), a **Local models** page that downloads and runs models on your computer, and a bot that changes Ryoku Settings for you after you allow each change.
 
 ## Get it
 
@@ -32,7 +28,7 @@ The levels are **Read-only tools**, **Ask for approval** and **Full access**. De
 
 ## Chats and projects
 
-The left rail has **Chat** for talking and **Code** for work on files. In Code, pick a project folder below the message box. **Explore project** and **Review changes** write a first question for you.
+The left rail has **Chat** for talking, **Code** for work on files and **Vision** for [jobs on your screen](oni-helper.md#computer-use). In Code, pick a project folder below the message box. **Explore project** and **Review changes** write a first question for you.
 
 `Ctrl + K` finds chats, bots and actions. A deleted chat stays in **Recently deleted** for 30 days.
 
@@ -66,6 +62,8 @@ Ryoni looks back at chats and keeps lasting facts and finished work. Each change
 
 On Ryoku, Ryoni comes with a bot called Doctor. Run `ryoku doctor --ask` to open a chat about what is wrong. It asks before each repair, and your password never reaches the model. See [Doctor](../keep/doctor.md).
 
+There is also a Settings bot. Say what should be different in Ryoku Settings and it finds the setting. You see each change on a card, and it is made only after you allow it.
+
 ## Keys
 
 | Keys | Does |
@@ -78,7 +76,7 @@ On Ryoku, Ryoni comes with a bot called Doctor. Run `ryoku doctor --ask` to open
 
 ## Files
 
-Your chats, bots and keys are in `~/.local/state/ryoku/ryoni-engine`.
+Your chats, bots and keys are in `~/.local/state/ryoku/ryoni-engine`. Models that Ryoni downloaded are in `~/.local/share/ryoni-local`, and they stay when you remove Ryoni.
 
 ## Update and remove
 

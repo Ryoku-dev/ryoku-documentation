@@ -60,7 +60,7 @@ python3 ryoku/i18n/tools/sync.py overrides
 
 A fix there is never overwritten, and every user gets it.
 
-> **Unstable** The unstable version has translations for eight languages: English, German, Spanish, French, Hindi, Italian, Brazilian Portuguese and Russian.
+Ryoku has eight languages: English, German, Spanish, French, Hindi, Italian, Brazilian Portuguese and Russian.
 
 ## Another compositor
 

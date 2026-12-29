@@ -1,16 +1,14 @@
 ---
 title: "Ryoni: models"
 description: "Connect Ember, your own plan or key, or a model on your computer, and see what is sent where."
-stable: "0.5.25"
-unstable: "0.8.8"
+stable: "0.8.9"
+unstable: "0.8.9"
 maker: "Ryoku"
 licence: "GPL-3.0"
 source: "[Ryoku-dev/ryoni](https://github.com/Ryoku-dev/ryoni)"
 ---
 
 A model is what answers in [Ryoni](ryoni.md). You add one under **Settings**, **Models**, with **Add a provider**, which asks how you want to pay.
-
-![Ryoni's model settings, with a model server on this computer added under Add a provider](../images/apps/ryoni-models.webp)
 
 ## Ember
 
@@ -31,19 +29,22 @@ These put several providers behind one name. **Ryoni Free** uses only free ones.
 
 ## A model on your computer
 
-Choose **On this computer** and run a model server yourself, such as Ollama or LM Studio. Give its address, which must be on the same computer, and a model name. Set **Context window (tokens)** to match the server. **Custom server** takes any other OpenAI-compatible address.
+Open **Settings**, **Local models**. **Find models** suggests models that suit your graphics card and memory. Ryoni downloads the one you choose and runs it with llama.cpp, Ollama or Strata. **Ryoni Local** is the name in the model menu for the one you pick.
 
-> **Unstable** A **Local models** page finds models that fit your hardware, downloads them and runs them with llama.cpp, Ollama or Strata.
+If you already run a server such as LM Studio or vLLM, add it under **A server you already run**. Give its address, a model ID and the **Context window (tokens)** it was started with.
+
+**Custom server**, under **Add a provider**, takes any other OpenAI-compatible address.
 
 ## Other agents
 
-Under **Other agents** you can run chats with Claude Code, Codex, OpenCode, Pi, little-coder or OMP instead of Ryoni's own agent. Each signs in with its own account. Bots always use Ryoni.
+Under **Other agents** you can run chats with Claude Code, Codex, OpenCode, Pi, little-coder or OMP instead of Ryoni's own agent. **Add agent** takes others that speak ACP. Each signs in with its own account. Bots always use Ryoni.
 
 ## What is sent where
 
 | What | Goes to |
 | --- | --- |
 | Your chat, and what the agent read | The model providers it answers with. **Ryoni Free** and **Ryoni Auto** may try several |
+| Chats with Ollama's cloud models, after you sign in to Ollama | Ollama's servers |
 | Web searches | DuckDuckGo, then Exa |
 | Update checks | GitHub and the OMP build server |
 | Voice and connectors | Their own services, only after you turn them on |

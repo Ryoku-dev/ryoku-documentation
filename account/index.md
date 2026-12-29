@@ -3,7 +3,7 @@ title: "Ryoku Account"
 description: "What the account is for, how to sign in and out, and how to close it."
 ---
 
-Ryoku works without an account. You need one for [Ember](ember.md), the paid AI plan.
+Ryoku works without an account. You need one for [Ember](ember.md), the paid AI plan, and for its [free asks](ember.md#free-asks).
 
 ## Sign in
 

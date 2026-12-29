@@ -26,9 +26,4 @@ Ryoku's apps, such as Settings, Ryofiles, Ryotunes and Ryoport, follow the chang
 
 ## Subshells and bars
 
-A subshell or a bar can have its own shapes and fonts. **Desktop component design** chooses between them:
-
-- **Ryoku style**: draw them in the style you picked.
-- **Subshell design**: keep what their makers drew.
-
-Your colours apply either way.
+A subshell or a bar can have its own shapes and fonts. By default they are drawn in the style you picked. On the **Style** page, turn on the **Subshell design** tile beside the four styles to keep what their makers drew. Your apps keep the style you picked, and your colours apply either way.

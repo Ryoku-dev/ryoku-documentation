@@ -47,6 +47,8 @@ To control the phone from the PC you need Android's wireless debugging, and `scr
 
 Under **Access** you choose what your phones may do. **Mirror phone**, **Ryoni workspace** and **Ryoni approvals** are set for each phone. All other switches count for every paired phone.
 
+> **Unstable** **Ryoni while locked**, also set for each phone, keeps Ryoni working from that phone while the PC is locked. It needs phone app 0.35.
+
 **Stop sharing** only ends the screen mirroring. To close the connection for all phones, turn off **Connect Ryoku Hub** in Settings, **Phone**. **Unpair** removes a phone. To use it again, pair it from the phone.
 
 ## Update and remove

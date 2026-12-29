@@ -16,7 +16,7 @@ Ten-workspace shortcuts change as a group: you pick the extra keys and the numbe
 
 ## Clashes
 
-If the keys are taken, you see **Already used by** and the name of the other shortcut. Where possible the button reads **Swap**, which gives each one the other's keys.
+If the keys are taken, you see **Already used by** and the name of the other shortcut. Where possible the button reads **Swap keys**, which gives each one the other's keys.
 
 ## Add your own
 

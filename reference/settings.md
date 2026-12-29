@@ -23,7 +23,7 @@ Open Ryoku Settings with `Super + ,`. The headings are the groups and pages in i
 | Setting | What it does |
 | --- | --- |
 | Design | Lithic, Material, Adwaita or Fluent for Ryoku apps and components using Ryoku style |
-| Desktop component design | Use the Ryoku style above, or each selected bar, dock, launcher and subshell's own shapes and fonts. Colours still follow your palette. |
+| Desktop component design | Every bar, dock, launcher and subshell keeps the shapes and fonts it was made with. Your apps keep the style above, and colours still follow your palette. |
 | Colours | Ryoku's own colours, the wallpaper's, or one fixed palette |
 | Fixed palette | The colour scheme used while Fixed palette is chosen |
 | Light or dark | For the whole desktop. Automatic follows the wallpaper's brightness, Sun the time of day |
@@ -400,6 +400,7 @@ What this page shows depends on what you have installed.
 | Opacity | How solid the window is, instead of the window style's opacity |
 | Corners | Its own corner radius; 0 is square |
 | Border | Its own border thickness; 0 is none |
+| Glass behind it | Its own glass where the window is see-through, instead of the window style's |
 | Blur behind it | Turn the blur behind this window off, or on where the window style has it off |
 | No shadow | Draw it without a shadow |
 | Never dim | It stays bright when another window has focus |
@@ -756,7 +757,8 @@ What this page shows depends on what you have installed.
 | Read answers aloud | Ryoku says its short answer as well as showing it, in the Piper voice Oni Helper reads with, or eSpeak NG. Pressing the shortcut stops it |
 | Install a voice to read with | Neither Piper nor eSpeak NG is installed, so answers stay on screen. This installs eSpeak NG |
 | Read answers with | The voice on this computer is free. OpenAI, ElevenLabs and xAI sound more natural, get each answer's text, and use your own API key, asked for once and kept in your keyring |
-| Understand other ways of saying it with | When Ryoku does not know a command, a decision model matches what you said to one. Ryoku Ember does this for you as part of your plan; TypeSafe Jev uses your own TypeSafe key; OpenAI uses your OpenAI key. Each gets what you say and the names of the window's buttons |
+| Understand other ways of saying it with | A decision model matches what you said to a command when Ryoku does not know it. Ryoku Ember does this for you as part of your plan; TypeSafe Jev and OpenAI use your own key. It gets your words and, for a click, the app, the window's title and the names of its buttons. To find something on the screen, a picture goes to Ryoku Ember. With your own key it goes to TypeSafe, also when OpenAI is chosen. With Off, no model is asked this way. Ryoku can still hand what you said to Ryoni; “Ask Ryoni” above decides that |
+| Understand other ways while Ryoku Ember is off | Ryoku Ember is off in Ryoni under Settings › Models. Until it is on again, your own TypeSafe key answers in its place if you have one. The model gets your words and, for a click, the app, the window's title and the names of its buttons. With a TypeSafe key, a picture goes to TypeSafe to find something on the screen, also when OpenAI is chosen. With Off, no model is asked this way. Ryoku can still hand what you said to Ryoni; “Ask Ryoni” above decides that |
 | Understand other ways of saying it | Only needed without Ryoku Ember. Adds a TypeSafe Jev key, kept in your keyring. Ryoku then sends what you say, with the names of the focused window's buttons, to TypeSafe to match it to a command in under a second, and a screenshot when an agent asks where something is on screen |
 | Remove the TypeSafe key | Deletes it from your keyring. Voice control goes back to its own commands and Ryoni |
 | Forget API keys | Deletes every key Ryoku kept for TypeSafe, OpenAI, Groq, xAI and ElevenLabs. Voice goes back to the models on this computer where it can |

@@ -25,7 +25,15 @@ You get an allowance each month. Ryoku Settings and your account show how much y
 
 When it is used up, Ember waits for the next month. You never pay extra. Ryoni keeps working with free models, your own keys or a model on your computer.
 
-> **Unstable** When Ryoku offers free questions, you can ask a few without the plan. You hold at most 10, and one comes back each day. A long task can cost more than one. There is also a limit for everybody together, and free questions stop when it is reached. Ryoku Settings shows how many are left. Chats in Ryoni are not included, and free asks cannot use your screen.
+## Free asks
+
+You can ask a few things without the plan. [Sign in](index.md#sign-in) to a Ryoku Account and accept its current terms. Free asks need Ryoni, so they work on Arch Linux and CachyOS only. Like the plan, they are not available in every country.
+
+They work in Ryoku's apps, such as Settings, Ryofiles and Oni Helper. Chats in Ryoni are not included, and a free ask cannot use your screen.
+
+You hold at most 10, and one comes back each day at midnight UTC. A long job can cost more than one. They are counted for your account and for your computer, and the lower number counts. There is also a daily and a monthly limit for everybody together.
+
+**Ryoku Account** in Settings and Oni Helper show how many are left. Ryoku may change or stop free asks.
 
 ## Cancel and refunds
 

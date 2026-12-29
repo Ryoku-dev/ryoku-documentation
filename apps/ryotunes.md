@@ -1,8 +1,8 @@
 ---
 title: "Ryotunes"
 description: "The music player: YouTube Music, Spotify, SoundCloud, TIDAL, internet radio and the music on your disk."
-stable: "2.13.59"
-unstable: "2.13.70"
+stable: "2.13.71"
+unstable: "2.13.71"
 maker: "Ryoku, started from LiMusic by SimoHypers"
 licence: "GPL-3.0"
 source: "[Ryoku-dev/ryotunes](https://github.com/Ryoku-dev/ryotunes)"
@@ -28,13 +28,13 @@ Spotify plays only with Spotify Premium.
 
 ## Library and playlists
 
-**Library** has the tabs **Playlists**, **Songs**, **Albums**, **Artists** and **Local**. **New playlist** makes one and **Import playlist** reads one in: M3U and M3U8 files for music on your disk, JSON for online lists.
+**Library** has the tabs **Playlists**, **Songs**, **Albums**, **Artists** and **Local**. **New playlist** makes one and **Import playlist** reads one in: M3U and M3U8 files for music on your disk, JSON for online lists. If you sign in to TIDAL, your liked songs, playlists, albums and artists there show in the library.
 
 **Rescan** reads your watched folders again. **Exclude** hides a folder inside one of them without deleting anything.
 
 ## Queue, lyrics and listening together
 
-The side panel has the tabs **Queue**, **Lyrics** and **Together**. Drag a row in the queue to move it. **Autoplay** in the settings carries on with related music when the queue ends.
+The side panel has the tabs **Queue**, **Lyrics** and **Together**. Drag a row in the queue to move it. The menu of a song in the queue also has **Stop queue here** and **Clear queue from here**. **Autoplay** in the settings carries on with related music when the queue ends.
 
 **Together** plays the same music for several people. One person presses **Create room** and sends the invite; the others paste it and press **Join**. The host approves who comes in.
 

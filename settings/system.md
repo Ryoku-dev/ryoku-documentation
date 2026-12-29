@@ -23,13 +23,11 @@ On **Terminal** you choose the **Login shell** (Fish, Zsh or Bash), the prompt s
 
 Open **System**, **Time & language**.
 
-- **Language** changes Settings, the bar, the panels and Ryoku's apps. **Auto** follows your system.
+- **Language** changes Settings, the bar, the panels and Ryoku's apps. **Auto** follows your system. Ryoku comes in English, Spanish, German, Russian, Brazilian Portuguese, French, Hindi and Italian. For any other system language it shows English.
 - **Regional formats** sets how dates and numbers are written.
 - **24-hour clock** shows `18:30` rather than `6:30 PM`.
 - **Time zone** sets the system clock.
 - **Location** and **Temperature units** are used by the weather.
-
-> **Unstable** Ryoku comes in eight languages there: English, Spanish, German, Russian, Brazilian Portuguese, French, Hindi and Italian. The other ones were taken out.
 
 ## Users
 

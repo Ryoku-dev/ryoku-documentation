@@ -106,7 +106,8 @@ def front(fields):
 
 def without_service(text):
     """Settings names the service behind Ember in one row. The docs do not: tools/check.py stops it."""
-    return re.sub(r"(Ryoku Ember) runs [^.;]+? as part of your plan", r"\1 does this for you as part of your plan", str(text or ""))
+    text = re.sub(r"(Ryoku Ember) runs [^.;]+? as part of your plan", r"\1 does this for you as part of your plan", str(text or ""))
+    return text.replace("Ryoku Ember or, with your own key, to ", "Ryoku Ember. With your own key it goes to ")
 
 
 def cell(text):
