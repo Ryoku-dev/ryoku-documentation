@@ -6,6 +6,8 @@
   "/help": "/keep/help",
   "/guides": "/",
   "/people": "/about/people",
+  "/docs/install": "/start/existing-system",
+  "/docs/dual-boot": "/start/hardware#beside-windows",
   "/introduction": "/",
   "/whats-included": "/reference/preinstalled",
   "/installation": "/start/iso",
