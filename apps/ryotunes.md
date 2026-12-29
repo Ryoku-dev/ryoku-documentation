@@ -10,6 +10,8 @@ source: "[Ryoku-dev/ryotunes](https://github.com/Ryoku-dev/ryotunes)"
 
 Ryotunes plays music from streaming services, internet radio and your own folders in one window. It plays sound only, not video, and takes its look from the style and colours of your desktop.
 
+![Ryotunes playing a song from local files, with the large album cover on the left and the queue of next songs on the right](../images/apps/ryotunes.webp)
+
 ## Get it
 
 Press `Super + J`. If nothing opens, go to **Settings**, **Apps**, **Ryoku apps** and press **Install** beside Ryotunes. The installers for Arch Linux, CachyOS and Void Linux put it there unless you leave it out.

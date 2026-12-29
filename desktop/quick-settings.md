@@ -7,6 +7,8 @@ description: "Wi-Fi, Bluetooth, sound, brightness, session buttons, notification
 
 Press `Super + Escape`. The panel opens at the top right until you move it. In Orpheus you can also click the network and sound icons on the bar for a smaller set of controls.
 
+![The quick settings panel at the right edge, with switches, volume, system readings and session buttons, on a PC without Wi-Fi and Bluetooth](../images/desktop/quick-settings.webp)
+
 The panel has these blocks:
 
 - **Connections and switches**: Wi-Fi, Bluetooth, wired network, VPN, **Night light**, **Keep awake**, **Do not disturb**, **Microphone**, **Game mode** and, while voice typing is on, **Voice control**.

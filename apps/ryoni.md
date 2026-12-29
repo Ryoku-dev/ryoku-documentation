@@ -10,6 +10,8 @@ source: "[Ryoku-dev/ryoni](https://github.com/Ryoku-dev/ryoni)"
 
 Ryoni is where you chat with AI agents, let them work in your project folders and give bots jobs to repeat. It runs on your computer, and you choose which [models](ryoni-models.md) answer.
 
+![A coding chat in Ryoni, with the answer, a short piece of code and a table of checks, and past chats listed on the left](../images/apps/ryoni.webp)
+
 The stable and unstable versions differ a lot. This page describes stable, 0.5.25.
 
 > **Unstable** Version 0.8.8 adds [Oni Vision](oni-helper.md#computer-use), a **Local models** page that downloads and runs models on your computer, and a bot that changes Ryoku Settings for you after you allow each change.
@@ -45,6 +47,8 @@ A chat can open these beside it: **Browser**, **Terminal**, **Files**, **Diff**,
 3. Press **New goal**, or type `/goal` and what you want, to give it a job.
 
 Questions and decisions wait in **Inbox**. **New team** and **Team map** put bots together. **Teams and plans** holds shared chats, deadlines and spending limits.
+
+![Ryoni's Bots page, with a team of named bots on the left, a chat with a developer bot and its tasks and runs on the right](../images/apps/ryoni-bots.webp)
 
 ## Schedules
 

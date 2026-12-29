@@ -5,6 +5,8 @@ description: "A row of pinned and open apps along one edge: turn it on, pin apps
 
 The dock is a row of your pinned and open apps along one edge of the screen. It sits on the edge opposite the bar until you move it. If you see none, it is off.
 
+![The dock at the bottom edge of the screen with five pinned apps](../images/desktop/dock.webp)
+
 ## Turn it on or off
 
 1. Open Settings with `Super + ,`.

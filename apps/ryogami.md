@@ -10,6 +10,8 @@ source: "[Ryoku-dev/ryoku](https://github.com/Ryoku-dev/ryoku)"
 
 Ryogami is the screen where you choose your wallpaper. It takes pictures, videos and Wallpaper Engine scenes from your own folders or from sites on the internet.
 
+![The wallpaper picker with a sunset over fields chosen, the same picture already on the desktop behind it](../images/apps/ryogami.webp)
+
 ## Get it
 
 It is part of Ryoku. Press `Super + W`.

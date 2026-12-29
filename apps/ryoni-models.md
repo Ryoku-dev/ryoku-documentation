@@ -10,6 +10,8 @@ source: "[Ryoku-dev/ryoni](https://github.com/Ryoku-dev/ryoni)"
 
 A model is what answers in [Ryoni](ryoni.md). You add one under **Settings**, **Models**, with **Add a provider**, which asks how you want to pay.
 
+![Ryoni's model settings, with a model server on this computer added under Add a provider](../images/apps/ryoni-models.webp)
+
 ## Ember
 
 [Ember](../account/ember.md) is Ryoku's own model, part of a paid plan on your [Ryoku Account](../account/index.md). Sign in to the account and new chats open on it, with no key to paste. It works only in Ryoni and Ryoku. It may not be available in your country.

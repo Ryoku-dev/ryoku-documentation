@@ -10,6 +10,8 @@ source: "[Ryoku-dev/ryofiles](https://github.com/Ryoku-dev/ryofiles)"
 
 Ryofiles is Ryoku's file manager. It takes its look and colours from your desktop. You browse, search, unpack and tidy your files in one window.
 
+![Ryofiles showing a folder of coast photos, with a large preview of a path through trees and its details on the right](../images/apps/ryofiles.webp)
+
 > **Careful** Ryofiles is still young and has had no outside security review. Keep backups of files you care about.
 
 ## Get it
@@ -22,6 +24,8 @@ It does not come installed. Open **Settings**, **Apps**, **Ryoku apps** and pres
 2. Home shows the folder you were in last, what fills your disk, old downloads and what changed lately.
 3. Open a folder. Double-click a file, or press `Return`, to open it.
 4. Press `Space` to look at a picture or read a text beside your files.
+
+![Ryofiles Home showing the last folder as large photos, what fills the disk, the files changed today and the folders in the home folder](../images/apps/ryofiles-home.webp)
 
 To make it your file manager, open **Settings**, **Apps**, **Default apps** and choose it under **File manager**.
 

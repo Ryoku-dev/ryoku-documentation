@@ -5,6 +5,8 @@ description: Find, star and copy again what you copied before, including picture
 
 The clipboard history keeps what you copy, so you can get an earlier copy back.
 
+![The clipboard history with a copied link chosen on the left and buttons to copy, open, star or delete it on the right](../images/desktop/clipboard.webp)
+
 ## Open it
 
 - Press `Super + V`.

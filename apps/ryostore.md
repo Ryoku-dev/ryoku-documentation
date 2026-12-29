@@ -8,6 +8,8 @@ source: "[Ryoku-dev/ryostore-app](https://github.com/Ryoku-dev/ryostore-app)"
 
 Ryostore is where you get new looks for your desktop: bars, docks, lock screens, colours and whole desktops. It also installs and removes apps and tools from one window.
 
+![Ryostore on its Discover page, with the Tansu desktop shown large, featured desktops below and the categories in the sidebar](../images/apps/ryostore.webp)
+
 ## Get it
 
 Ryostore is part of Ryoku. Press `Super + Space`, type `Ryostore` and press `Enter`.
@@ -18,6 +20,8 @@ Ryostore is part of Ryoku. Press `Super + Space`, type `Ryostore` and press `Ent
 2. Choose a category in the sidebar, or press `/` and search.
 3. Open an item and press **Get** or **Install**.
 4. For a desktop item, press **Apply**. Installing alone does not change your desktop.
+
+![The Ryostore page for the Tansu desktop, with its preview pictures, the Install button, version, size and credits](../images/apps/ryostore-page.webp)
 
 ## What is in the sidebar
 

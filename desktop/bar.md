@@ -5,6 +5,8 @@ description: "What the bar shows, what clicking it does, and how to change or hi
 
 The bar is the strip at the edge of the screen. It belongs to the [subshell](../subshells/index.md) you picked, so it looks and works differently in each one. This page describes Orpheus, the default. Kairos has a clock in the middle that opens into quick settings.
 
+![The Orpheus bar along the top edge: the logo and workspaces on the left, the clock in the middle, the bell, network and sound icons on the right](../images/desktop/bar.webp)
+
 ## What is on it
 
 From left to right, as it ships: the Ryoku logo and your workspaces, the middle part with the time and what is playing, then the icons of background apps, notifications, network and sound, and the battery.

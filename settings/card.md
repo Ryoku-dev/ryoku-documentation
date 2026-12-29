@@ -11,6 +11,8 @@ On Home, choose **Customise**, or open **Card Studio** from the launcher. Under 
 
 In Card Studio's **Create** you can start a design of your own from a blank canvas or a picture, and draw on it with layers.
 
+![Card Studio on its Create page, with a pixel art dragon as the card's picture and other designs to choose from](../images/settings/card-studio.webp)
+
 ## Badges
 
 Team badges are for testers, contributors and team members. The **Badge** tab gives a request code and takes the badge code you get back. A code works only on the computer that made the request.

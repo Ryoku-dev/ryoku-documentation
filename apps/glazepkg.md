@@ -10,6 +10,8 @@ source: "[neur0map/glazepkg](https://github.com/neur0map/glazepkg)"
 
 A package manager is the tool that installs programs. A Linux PC often has several, such as pacman, Flatpak and npm, and `gpk` handles all of them in the same way.
 
+![GlazePKG in a terminal showing the list of installed packages, with tabs for each package manager and the keys along the bottom](../images/apps/glazepkg.webp)
+
 ## Get it
 
 It comes with Ryoku. Open a terminal with `Super + Return` and type `gpk`.

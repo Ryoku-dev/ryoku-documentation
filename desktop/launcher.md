@@ -5,6 +5,8 @@ description: "Super + Space finds apps, files and sums. Alt + Space searches the
 
 Ryoku has two search boxes. The launcher, `Super + Space`, is for your own computer. The search bar, `Alt + Space`, is for the web.
 
+![The launcher, opened from the clock, with a list of apps on the left and what Chromium can do on the right](../images/desktop/launcher.webp)
+
 This page describes the launcher that comes with Orpheus, which Ryoku ships as the default. A [subshell](../subshells/index.md) can bring a different one.
 
 ## Open an app

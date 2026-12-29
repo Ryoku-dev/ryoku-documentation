@@ -20,6 +20,8 @@ ryostore install subshells <id>
 2. Go to **Desktop**, then **Subshells**.
 3. Press **Use** on the one you want.
 
+![The Subshells page in Ryoku Settings with Kairos in use and a Use button on Orpheus](../images/desktop/subshells.webp)
+
 In a terminal:
 
 ```bash

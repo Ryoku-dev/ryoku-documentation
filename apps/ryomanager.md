@@ -10,6 +10,8 @@ source: "[Ryoku-dev/ryomanager](https://github.com/Ryoku-dev/ryomanager)"
 
 RyoManager shows what your PC is doing and lets you act on it. Use it when the PC is slow, a disk is full or you want to know which program uses the network.
 
+![RyoManager overview with live graphs for processor, memory, graphics and network above the busiest programs](../images/apps/ryomanager.webp)
+
 ## Get it
 
 RyoManager is part of Ryoku. Press `Super + Space`, type `RyoManager` and press `Enter`.
