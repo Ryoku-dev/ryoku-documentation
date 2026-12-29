@@ -22,6 +22,11 @@ class Make(unittest.TestCase):
     def test_a_pipe_does_not_break_a_table(self):
         self.assertEqual(make.cell("a | b\nc"), "a \\| b c")
 
+    def test_ember_is_not_named_with_the_service_behind_it(self):
+        self.assertEqual(make.without_service("No match. Ryoku Ember runs Some Model for you as part of your plan; OpenAI uses your key"),
+                         "No match. Ryoku Ember does this for you as part of your plan; OpenAI uses your key")
+        self.assertEqual(make.without_service(None), "")
+
     def test_a_block_is_replaced_between_its_marks_only(self):
         text = "head\n<!-- made: x -->\nold\n<!-- /made -->\ntail\n"
         self.assertEqual(make.replace_block(text, "x", "new\n"),
@@ -39,6 +44,11 @@ class Check(unittest.TestCase):
         for name, text in files.items():
             (root / name).write_text(text)
         return check.check(root)
+
+    def test_ember_beside_a_service_or_model(self):
+        page = '---\ntitle: "A"\ndescription: "b"\n---\n'
+        self.assertTrue(any("beside a service" in p for p in self.site({"a.md": page + "Ryoku Ember runs OpenAI for you.\n"})))
+        self.assertFalse(any("beside a service" in p for p in self.site({"a.md": page + "Ember needs no key. OpenAI needs yours.\n"})))
 
     def test_a_good_page_passes(self):
         page = '---\ntitle: "A"\ndescription: "B."\n---\n\n## Go back\n\n[x](#go-back)\n'

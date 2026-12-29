@@ -104,6 +104,11 @@ def front(fields):
     return "\n".join(out + ["---", ""])
 
 
+def without_service(text):
+    """Settings names the service behind Ember in one row. The docs do not: tools/check.py stops it."""
+    return re.sub(r"(Ryoku Ember) runs [^.;]+? as part of your plan", r"\1 does this for you as part of your plan", str(text or ""))
+
+
 def cell(text):
     return str(text or "").replace("\u2013", "-").replace("\u2014", ",").replace("|", "\\|").replace("\n", " ").replace("<", "&lt;").strip()
 
@@ -261,7 +266,7 @@ def settings_page(ryoku):
             out.append("| Setting | What it does |\n| --- | --- |\n")
             seen = set()
             for row in rows:
-                line = f"| {cell(row['label'])} | {cell(row.get('detail'))} |\n"
+                line = f"| {cell(row['label'])} | {cell(without_service(row.get('detail')))} |\n"
                 if line not in seen:
                     seen.add(line)
                     out.append(line)

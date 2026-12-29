@@ -9,11 +9,19 @@ On NixOS, do not run it. Use [Ryoku on NixOS](nixos.md) instead.
 
 The installer changes your desktop settings and is still being tested on different machines.
 
-> **Careful** It replaces some of your settings files, and its own backup does not hold all of them. Copy your whole `~/.config` somewhere else first.
+> **Careful** It replaces some of your settings files, and its own backup does not hold all of them. Copy your whole `~/.config` first, see [Before](#before).
 
 ## Before
 
-Log in as your normal user, not root. That user needs `sudo`. Then update your system and get `curl`.
+Log in as your normal user, not root. That user needs `sudo`.
+
+Make a copy of all your settings:
+
+```bash
+cp -a ~/.config ~/config-before-ryoku
+```
+
+Then update your system and get `curl`.
 
 On Arch and CachyOS:
 
@@ -78,7 +86,7 @@ On an Omarchy install it can also offer to remove Omarchy's package repository.
 
 - It adds Ryoku's signed package repository and installs the desktop and a window manager.
 - It sets up a login screen.
-- It backs up the most important settings folders and puts a `restore.sh` script in the backup folder. Other files are replaced without a copy, among them the GTK 3 and GTK 4 `settings.ini`, `btop/btop.conf`, `chromium-flags.conf`, `chrome-flags.conf` and `pip/pip.conf`.
+- It backs up the most important settings folders and puts a `restore.sh` script in the backup folder. These files in `~/.config` are replaced without a copy: `gtk-3.0/settings.ini`, `gtk-4.0/settings.ini`, `btop/btop.conf`, `chromium-flags.conf`, `chrome-flags.conf` and `pip/pip.conf`. Take your own back from the copy you made.
 - It replaces parts that would clash with Ryoku. On Void that includes the network setup, which becomes NetworkManager.
 
 It never repartitions a disk and does not replace your bootloader.

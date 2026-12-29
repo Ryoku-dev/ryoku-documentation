@@ -756,7 +756,7 @@ What this page shows depends on what you have installed.
 | Read answers aloud | Ryoku says its short answer as well as showing it, in the Piper voice Oni Helper reads with, or eSpeak NG. Pressing the shortcut stops it |
 | Install a voice to read with | Neither Piper nor eSpeak NG is installed, so answers stay on screen. This installs eSpeak NG |
 | Read answers with | The voice on this computer is free. OpenAI, ElevenLabs and xAI sound more natural, get each answer's text, and use your own API key, asked for once and kept in your keyring |
-| Understand other ways of saying it with | When Ryoku does not know a command, a decision model matches what you said to one. Ryoku Ember runs TypeSafe Jev for you as part of your plan; TypeSafe Jev uses your own TypeSafe key; OpenAI uses your OpenAI key. Each gets what you say and the names of the window's buttons |
+| Understand other ways of saying it with | When Ryoku does not know a command, a decision model matches what you said to one. Ryoku Ember does this for you as part of your plan; TypeSafe Jev uses your own TypeSafe key; OpenAI uses your OpenAI key. Each gets what you say and the names of the window's buttons |
 | Understand other ways of saying it | Only needed without Ryoku Ember. Adds a TypeSafe Jev key, kept in your keyring. Ryoku then sends what you say, with the names of the focused window's buttons, to TypeSafe to match it to a command in under a second, and a screenshot when an agent asks where something is on screen |
 | Remove the TypeSafe key | Deletes it from your keyring. Voice control goes back to its own commands and Ryoni |
 | Forget API keys | Deletes every key Ryoku kept for TypeSafe, OpenAI, Groq, xAI and ElevenLabs. Voice goes back to the models on this computer where it can |

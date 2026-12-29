@@ -12,6 +12,10 @@ import sys
 from pathlib import Path
 
 WORDS = re.compile("\u2014|\u2013|(?i:\\b(seamless\\w*|simply|powerful|easily|effortless\\w*)\\b)")
+# Ember's own page says what it does. No sentence names it together with a service or a model.
+EMBER = re.compile(r"\bEmber\b")
+SERVICES = re.compile(r"\b(TypeSafe|Jev|OpenAI|GPT[\w.-]*|Groq|xAI|Grok|ElevenLabs|OpenRouter|Together AI|Fireworks|Anthropic|Claude|Gemini|Gemma"
+                      r"|DeepSeek|Qwen[\w.-]*|Llama[\w.-]*|Mistral|GLM[\w.-]*|Kimi|MiniMax|Whisper|Parakeet|Kokoro)\b", re.I)
 NOT_PAGES = {"AGENTS.md", "README.md", "CONTRIBUTING.md"}
 
 
@@ -61,6 +65,9 @@ def check(root):
         body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
         if re.search(r"</?[a-zA-Z][^>\n]*>", body):
             problems.append(f"{name}: raw HTML")
+        for sentence in re.split(r"[.;!?]\s|[|\n]", text):
+            if EMBER.search(sentence) and SERVICES.search(sentence):
+                problems.append(f"{name}: names Ember beside a service or model: {sentence.strip()[:80]}")
         word = WORDS.search(prose(text))
         if word:
             problems.append(f"{name}: do not use {word[0]!r}")
