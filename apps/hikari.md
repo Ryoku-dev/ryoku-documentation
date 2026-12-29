@@ -10,6 +10,8 @@ source: "[Ryoku-dev/hikari](https://github.com/Ryoku-dev/hikari)"
 
 Hikari puts your games from several stores in one library and starts them. It can install, update and mend them too.
 
+![Hikari showing a library of installed games as a grid of cover pictures, with the pages listed in the sidebar](../images/apps/hikari.webp)
+
 It is optional. Ryoku never installs it by itself.
 
 ## Get it
