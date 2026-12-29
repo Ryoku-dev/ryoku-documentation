@@ -77,9 +77,12 @@ def check(root):
                 problems.append(f"{name}: no heading for {target}")
 
     for picture in sorted(root.glob("images/**/*")):
-        if picture.suffix not in (".webp", ".png", ".jpg", ".svg", ".gif"):
-            continue
         name = picture.relative_to(root).as_posix()
+        if picture.is_dir() or name == "images/made.json":
+            continue
+        if picture.suffix not in (".webp", ".png", ".jpg", ".jpeg", ".gif"):
+            problems.append(f"{name}: not a picture (webp, png, jpg or gif), the site refuses it")
+            continue
         if picture.stat().st_size > 400_000:
             problems.append(f"{name}: over 400 KB")
         if picture.resolve() not in used:
@@ -90,6 +93,8 @@ def check(root):
         data = json.loads(redirects.read_text())
         pairs = data.items() if isinstance(data, dict) else [(r["source"], r["destination"]) for r in data]
         for source, target in pairs:
+            if not re.fullmatch(r"(/[a-z0-9_-]+)+", source) or not re.fullmatch(r"(/|(/[a-z0-9_-]+)+)(#[a-z0-9_-]+)?", target):
+                problems.append(f"redirects.json: {source} to {target}: only addresses of this site, in small letters")
             source, target = (p.partition("#")[0].strip("/").removesuffix(".md") for p in (source, target))
             if (target and not re.match(r"[a-z]+:", target) and not (root / f"{target}.md").exists()
                     and not (root / target / "index.md").exists()):
