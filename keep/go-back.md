@@ -44,8 +44,16 @@ If the desktop does not come up twice after an update to a new release, Ryoku mo
 
 Switch to a text console with `Ctrl + Alt + F3`, log in and try `ryoku doctor`, then `ryoku rollback`.
 
-> **Careful** `ryoku recovery` is the last resort, for Arch and CachyOS. It builds the current release again, clears your Ryoku settings and overwrites your configs. It asks first.
+## The last resort
+
+`ryoku recovery` is for Arch and CachyOS. It updates the system, builds the current stable release again and puts every Ryoku setting back to its default.
+
+> **Careful** It makes no backup. It deletes your Ryoku settings, your window manager settings and your own changes to them, and everything of your own in `~/ryoku-arch`. Copy `~/.config` somewhere else first.
+
+It needs `git` and `go`. If it says `missing required tool: go`, run `sudo pacman -S --needed git go`.
 
 ```bash
 ryoku recovery
 ```
+
+Type `recover` when it asks. Anything else stops it, and nothing has changed.

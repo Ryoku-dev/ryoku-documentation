@@ -25,7 +25,9 @@ Turn on **Game mode** in quick settings before you play. If it still freezes, ru
 
 ## Easy Anti-Cheat mode
 
-Games such as Fortnite need a signed kernel. This mode needs `linux-cachyos`, Ryoku [Secure Boot](secure-boot.md) turned on, TPM 2.0 and an IOMMU.
+Games such as Fortnite need a signed kernel. This mode is for Arch and CachyOS. It needs `linux-cachyos`, Ryoku [Secure Boot](secure-boot.md) turned on, TPM 2.0 and an IOMMU.
+
+> **Careful** This adds CachyOS's certificate to your computer's firmware. The firmware keeps trusting it after you turn the mode off. If Windows uses BitLocker, save the recovery key first.
 
 ```bash
 ryoku secureboot eac enable

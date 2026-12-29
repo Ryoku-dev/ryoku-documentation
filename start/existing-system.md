@@ -48,7 +48,7 @@ curl -fsSL https://raw.githubusercontent.com/Ryoku-dev/ryoku/main/ryoku-shell-in
 curl -fsSL https://raw.githubusercontent.com/Ryoku-dev/ryoku/main/ryoku-shell-installer/install.sh | bash
 ```
 
-The installer has five pages: **Welcome**, **Desktop** (window manager, browser, login shell, file manager), **Apps**, **System** and **Review**. Arrow keys move, `Space` turns an item on or off, `Enter` goes on, `Esc` goes back and `q` quits. Nothing changes until you confirm on **Review**. Restart when it finishes.
+The installer has five pages: **Welcome**, **Desktop** (window manager, browser, login shell, file manager), **Apps**, **System** and **Review**. Up and down move. On **Desktop**, left and right change the choice. On **Apps** and **System**, `Space` turns an item on or off. `Enter` goes on, `Esc` goes back and `q` quits. Nothing changes until you confirm on **Review**. Restart when it finishes.
 
 If it stops half way, run the same command again. It can carry on where it stopped.
 
@@ -58,8 +58,8 @@ Only the ones that fit your machine are shown.
 
 | Choice | What it does |
 |---|---|
-| **System upgrade** | Updates the system first. It cannot be turned off. On Fedora it only refreshes the package list |
-| **NVIDIA proprietary drivers** | Installs NVIDIA's driver. Not offered on Fedora |
+| **System upgrade** | Updates the system first. It cannot be turned off, and it can change which system the boot menu starts by default. On Fedora it only refreshes the package list |
+| **NVIDIA proprietary drivers** | Installs NVIDIA's driver. Not offered on Fedora. With Secure Boot on it is held back, unless you sign with `sbctl` |
 | **Switch login to SDDM** | Makes SDDM your login screen. Your other desktops stay installed |
 | **Ryoku greeter theme** | Gives the login screen the Ryoku look |
 | **AZERTY keyboard** | French or Belgian layout, offered when no other layout was found |
@@ -87,11 +87,15 @@ The backup is in `~/.local/state/ryoku/shell-install/`, in a folder named `backu
 
 These folders are moved there: `~/.config/hypr`, `~/.config/quickshell`, `~/.config/xdg-desktop-portal`, `~/.local/share/quickshell-lockscreen` and `~/.local/share/qylock`. Settings for niri, Umbriel, Sway, kitty, fish, Neovim, fastfetch, Yazi, Starship and a few others are copied there and then replaced where Ryoku needs to.
 
+> **Careful** `restore.sh` deletes each folder it saved from your home folder and puts the old one back. Everything you changed there since the install is lost, including services in `~/.config/systemd/user`. Copy `~/.config` somewhere else first.
+
 To put your old settings back:
 
 ```bash
 bash ~/.local/state/ryoku/shell-install/backup-<date>/restore.sh
 ```
+
+If there is more than one backup, the oldest has the settings from before Ryoku. Run them from newest to oldest. `restore.sh` does not install programs again that the installer removed, such as another desktop shell or PulseAudio.
 
 To remove Ryoku as well, see [Uninstall](uninstall.md). To bring your old settings into Ryoku, see [Bring your setup](import.md).
 

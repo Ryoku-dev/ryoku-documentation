@@ -15,6 +15,8 @@ ryoku track unstable
 
 This downloads the source and builds Ryoku on your computer, in `~/ryoku-arch`. The first build takes a while. After that, `ryoku update` moves to the newest version that passed the tests.
 
+> **Careful** Do not keep your own changes in `~/ryoku-arch`. `ryoku update` resets that folder.
+
 ## Go back to stable
 
 ```bash

@@ -12,12 +12,16 @@ Ryoku makes keys on your computer and adds them beside Microsoft's, so Windows a
 ## Turn it on
 
 1. Run `systemctl reboot --firmware-setup`.
-2. Clear the Secure Boot keys. This is often called Setup Mode.
+2. Clear the Secure Boot keys. This is often called Setup Mode. Do not pick "restore factory keys".
 3. Start Ryoku and run `ryoku secureboot enable`.
 4. Restart and switch Secure Boot on in the firmware.
 5. Check with `ryoku secureboot status`.
 
 The installer can prepare this for you on a whole-disk install, with **Prepare Secure Boot**.
+
+## If Ryoku does not start
+
+Turn Secure Boot off in the firmware. In your computer's boot menu pick the disk itself, not **Ryoku**.
 
 ## Turn it off
 
