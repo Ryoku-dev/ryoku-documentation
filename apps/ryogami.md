@@ -1,0 +1,96 @@
+---
+title: "Ryogami"
+description: "The wallpaper picker: still and moving wallpapers, downloads, folders, favourites and rotation."
+stable: "2.1.0"
+unstable: "2.1.1"
+maker: "Ryoku, from skwd-wall by liixini"
+licence: "GPL-3.0-or-later"
+source: "[Ryoku-dev/ryoku](https://github.com/Ryoku-dev/ryoku)"
+---
+
+Ryogami is the screen where you choose your wallpaper. It takes pictures, videos and Wallpaper Engine scenes from your own folders or from sites on the internet.
+
+## Get it
+
+It is part of Ryoku. Press `Super + W`.
+
+## First use
+
+1. Put pictures in `Pictures/Wallpapers`.
+2. Press `Super + W`.
+3. Choose one with the pointer or the arrow keys and press `Enter`.
+
+Press `Super + Shift + W` for a random one at any time.
+
+## Download more
+
+Press `Ctrl + D`, or choose **Downloads**. Still wallpapers and **Live walls** have their own sources.
+
+| Source | What you need |
+|---|---|
+| Wallhaven | Nothing. A key adds your account and adult results |
+| Bing Daily | Nothing |
+| Unsplash, Pexels | A free key from the site |
+| YouTube | `yt-dlp` |
+| MoeWalls, MotionBGs | Nothing. They offer moving wallpapers |
+| Steam Workshop | A Steam account that owns Wallpaper Engine |
+
+Add keys in the picker's settings, under **Sources**. A search goes to the site you choose.
+
+## Find one in your library
+
+Filter by type, colour, size or favourites, or search by tag. Press `F` on a wallpaper to make it a favourite. Folders inside `Pictures/Wallpapers` can be opened one at a time. Right-click a card to turn it over for **Open folder** and **Delete**.
+
+> **Careful** **Delete** removes the file from your disk.
+
+## Screens
+
+With **Choose displays** you set a wallpaper on some screens only. It can also go to one workspace. See [wallpaper and colours](../settings/wallpaper.md).
+
+## Change by itself
+
+Press `Shift + S` for the picker's settings. In **Wallpaper**, under **Automation**, turn on **Rotate automatically** and set the **Interval** in seconds. You choose whether images, videos and scenes are in the pool, or favourites only.
+
+The playlist, schedule, effects and theme editors are not ready yet and say **Coming soon**.
+
+## Colours
+
+Your desktop can take its colours from the wallpaper. Press `C` for the colour panel. More in [wallpaper and colours](../settings/wallpaper.md).
+
+## Rices
+
+A rice is your whole desktop look, saved. Save yours under **Rices**, and **Submit to the Store** to share it in [Ryostore](ryostore.md).
+
+## Keys
+
+| Keys | What it does |
+|---|---|
+| `Super + W` | Open Ryogami |
+| `Super + Shift + W` | Random wallpaper |
+| `Enter` | Set the chosen wallpaper |
+| `F` | Favourite |
+| `Ctrl + D` | Downloads |
+| `Ctrl + R` | Start or stop random rotation |
+| `Ctrl + Left`, `Ctrl + Right` | Previous or next folder |
+| `Alt + Left`, `Alt + Right` | Change the sort order |
+| `Shift + S` | Settings |
+| `?` | Show all keys |
+| `Esc` | Close |
+
+The picker's settings let you change these under **Picker keys**.
+
+## Update and remove
+
+It updates with `ryoku update`. It is part of the desktop and is not removed on its own.
+
+## When something is wrong
+
+- **A source asks for a key.** Add it under **Sources**.
+- **YouTube says to install yt-dlp.** Install the `yt-dlp` package.
+- **A moving wallpaper slows the PC.** In **Wallpaper**, turn on **Pause on fullscreen** or **Pause when applications are running**.
+
+> **Unstable** Version 2.1.1 handles wallpaper folders on FAT and exFAT drives, such as USB sticks, better.
+
+## Who made it
+
+The Ryoku team. The picker is a port of [skwd-wall](https://github.com/liixini/skwd-wall) by liixini, and its Deck layout comes from [kwepaperpicker](https://github.com/theblack-don/kwepaperpicker) by Black Don.
