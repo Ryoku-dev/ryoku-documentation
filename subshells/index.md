@@ -38,7 +38,7 @@ See [Install and switch](use.md) and [Parts, bars and rices](parts.md).
 - [![Python](../images/subshells/python.webp)](python.md) **[Python](python.md)** by ilyamiro. Serpantinum's complete shell look, adapted for Ryoku.
 - [![QS Bar](../images/subshells/qsbar.webp)](qsbar.md) **[QS Bar](qsbar.md)** by HANCORE-linux. Hancore's adaptable top bar.
 - [![Ricelin](../images/subshells/ricelin.webp)](ricelin.md) **[Ricelin](ricelin.md)** by Gakuseei. A sleek, customizable pill-style bar for Ryoku.
-- [![Shima](../images/subshells/iris.webp)](iris.md) **[Shima](iris.md)** by snowarch and iNiR contributors. Island bar, Shima dock, Spotlight and widgets for Ryoku.
+- [![Shima](../images/subshells/iris.webp)](iris.md) **[Shima](iris.md)** by snowarch and the iNiR contributors. The iNiR shell by snowarch, all five families, running on Ryoku.
 - [![Tansu](../images/subshells/tansu.webp)](tansu.md) **[Tansu](tansu.md)** by Blapples. A keycap desktop with a phone control centre: bar, dock, lock screen, widgets and more.
 - [![Valentines](../images/subshells/valentines.webp)](valentines.md) **[Valentines](valentines.md)** by dodo986. Valen-inspired Wayland desktop shell and official Ryoku subshell by dodo986.
 
