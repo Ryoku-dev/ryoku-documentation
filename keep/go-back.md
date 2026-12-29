@@ -19,7 +19,7 @@ This moves Ryoku to that version. It does not move the Linux system or the kerne
 
 ## Snapshots
 
-A snapshot is a saved copy of the whole system. Arch, CachyOS and Void installs from the ISO use them, and Fedora does where its disk setup allows. `ryoku snapshots` lists them.
+A snapshot is a saved copy of the whole system. Arch, CachyOS and Void installs from the ISO use them. Other installs can use them if their disk is set up for it. `ryoku snapshots` lists them.
 
 On Arch, CachyOS and Void:
 

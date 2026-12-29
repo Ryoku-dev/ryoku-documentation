@@ -7,7 +7,7 @@ Power settings are in **Settings**, **Power & battery**.
 
 ## Low battery
 
-Ryoku warns at 25% and again at 10%. You can change both numbers or turn either off. They ignore Do Not Disturb only for the critical one.
+Ryoku warns at 25% and again at 10%. You can change both numbers or turn either off. Only the critical warning shows through Do Not Disturb.
 
 ## Power profiles
 
