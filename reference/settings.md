@@ -952,7 +952,7 @@ What this page shows depends on what you have installed.
 | Secure Boot | Sign Ryoku’s boot files, then turn on Secure Boot in firmware settings. |
 | Easy Anti-Cheat mode | Test a separate gaming boot before making it the default. Requires the CachyOS kernel, Secure Boot, TPM 2.0 and IOMMU. Turn off to return to Limine. |
 | Copy these details | For a bug report or a question in the Ryoku Discord |
-| Share install counts | Off by default. For new Ryoku apps, tools and Ryostore items installed after you opt in, Ryoku waits 1–6 hours before sending the item ID and a random one-use code. Turning this off deletes pending reports and the local log. |
+| Share install counts | Off by default. For new Ryoku apps, tools and Ryostore items installed after you opt in, Ryoku waits 1-6 hours before sending the item ID and a random one-use code. Turning this off deletes pending reports and the local log. |
 | Local install reports | In Ryostore, go to Settings → Privacy → View log to see pending and sent reports. |
 | Review a crash report | Preview the latest failure on this device. Sharing a summary is your choice each time. Ryoku never uploads crashes automatically or sends raw logs. GitHub issues are separate and public. |
 | How install counts work | Only totals are public. Counts below five stay hidden. Larger counts round down to groups of five. |

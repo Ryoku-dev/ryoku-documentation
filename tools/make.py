@@ -102,7 +102,7 @@ def front(fields):
 
 
 def cell(text):
-    return str(text or "").replace("|", "\\|").replace("\n", " ").replace("<", "&lt;").strip()
+    return str(text or "").replace("\u2013", "-").replace("\u2014", ",").replace("|", "\\|").replace("\n", " ").replace("<", "&lt;").strip()
 
 
 def people(names):
@@ -442,6 +442,22 @@ def index_list(found):
     return "\n" + "".join(lines) + "\n"
 
 
+def single_parts(found):
+    """The subshells that bring one kind of part and no more."""
+    rows = []
+    for item in sorted(found, key=lambda i: i["name"].lower()):
+        if item["shipped"]:
+            continue
+        kinds = {p.split("/")[0] for p in item["row"].get("parts", {})} - {"desktop", "preset", "settings", "colorscheme"}
+        if len(kinds) != 1:
+            continue
+        kind = kinds.pop()
+        text = "Desktop widgets" if kind == "desktopWidgets" else KINDS[kind]
+        only = " (unstable only)" if item["stable"] == "not yet" else ""
+        rows.append(f"| [{item['name']}]({item['id']}.md){only} | {text} |\n")
+    return "\n| Subshell | What it gives |\n| --- | --- |\n" + "".join(rows) + "\n"
+
+
 def picture(item):
     source, crop, _ = PICTURES.get(item["id"], ("preview.webp", None, ""))
     path = item["folder"] / source
@@ -485,6 +501,8 @@ def main():
         pages[f"subshells/{item['id']}.md"] = subshell_page(item, True)
     index = (ROOT / "subshells/index.md").read_text()
     pages["subshells/index.md"] = replace_block(index, "subshells", index_list(found))
+    parts = (ROOT / "subshells/parts.md").read_text()
+    pages["subshells/parts.md"] = replace_block(parts, "single-parts", single_parts(found))
     pages["images/made.json"] = json.dumps(made, indent=2, sort_keys=True) + "\n"
 
     stale = [n for n, text in pages.items()

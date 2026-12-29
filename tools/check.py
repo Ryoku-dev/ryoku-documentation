@@ -91,7 +91,8 @@ def check(root):
         pairs = data.items() if isinstance(data, dict) else [(r["source"], r["destination"]) for r in data]
         for source, target in pairs:
             source, target = (p.partition("#")[0].strip("/").removesuffix(".md") for p in (source, target))
-            if target and not re.match(r"[a-z]+:", target) and not (root / f"{target}.md").exists():
+            if (target and not re.match(r"[a-z]+:", target) and not (root / f"{target}.md").exists()
+                    and not (root / target / "index.md").exists()):
                 problems.append(f"redirects.json: {target} does not exist")
             if (root / f"{source}.md").exists():
                 problems.append(f"redirects.json: {source} is still a page")
