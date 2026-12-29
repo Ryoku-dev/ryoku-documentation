@@ -30,7 +30,7 @@ You have these on every PC, and you cannot remove them on their own.
 
 | App | What it does |
 |---|---|
-| [Ryofiles](ryofiles.md) | An experimental file manager |
+| [Ryofiles](ryofiles.md) | Ryoku's file manager |
 | [Hikari](hikari.md) | A game launcher, for Arch Linux and CachyOS |
 | [Hub Companion](hub-companion.md) | The app for your Android phone |
 
@@ -38,7 +38,7 @@ Programs made by others that come with Ryoku, such as the browser and terminal, 
 
 ## Install, turn off and remove
 
-Open Settings > **Apps** > **Ryoku apps**. **Install** adds an app. **Turn off** hides it from app search, stops its background service and leaves it out of updates. **Turn on** brings it back. **Remove** takes it off your PC, and updates do not bring it back.
+Open **Settings**, **Apps**, **Ryoku apps**. **Install** adds an app. **Turn off** hides it from app search, stops its background service and leaves it out of updates. **Turn on** brings it back. **Remove** takes it off your PC, and updates do not bring it back.
 
 `ryoku apps list` shows the same apps and their state in a terminal.
 
@@ -50,4 +50,4 @@ The phone app updates itself from its **Settings**, **About**.
 
 ## Which file manager opens folders
 
-Choose it under Settings > **Apps** > **Default apps** > **File manager**.
+Choose it in **Settings**, **Apps**, **Default apps**, beside **File manager**.

@@ -3,7 +3,7 @@ title: "Ryotunes"
 description: "The music player: YouTube Music, Spotify, SoundCloud, TIDAL, internet radio and the music on your disk."
 stable: "2.13.59"
 unstable: "2.13.70"
-maker: "Ryoku"
+maker: "Ryoku, started from LiMusic by SimoHypers"
 licence: "GPL-3.0"
 source: "[Ryoku-dev/ryotunes](https://github.com/Ryoku-dev/ryotunes)"
 ---
@@ -92,4 +92,4 @@ Your library data is in `~/.local/share/dev.ryoku.ryotunes`, and your settings a
 
 ## Who made it
 
-The Ryoku team. The code is under the GNU General Public Licence, version 3.
+Started from [LiMusic](https://github.com/SimoHypers/limusic) by SimoHypers, developed by Ryoku. Thank you, SimoHypers.

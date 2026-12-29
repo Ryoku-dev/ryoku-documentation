@@ -1,16 +1,16 @@
 ---
 title: "Ryofiles"
-description: "An experimental file manager by Clem, drawn in your desktop's style."
+description: "Ryoku's file manager, drawn in your desktop's style."
 stable: "0.36.1.r231"
 unstable: "0.36.1.r521"
-maker: "Clem (clem612)"
+maker: "Ryoku, started by Clem"
 licence: "GPL-3.0-only"
 source: "[Ryoku-dev/ryofiles](https://github.com/Ryoku-dev/ryofiles)"
 ---
 
-Ryofiles is a file manager that takes its look and colours from your desktop. You browse, search, unpack and tidy your files in one window.
+Ryofiles is Ryoku's file manager. It takes its look and colours from your desktop. You browse, search, unpack and tidy your files in one window.
 
-> **Careful** Ryofiles is experimental and has had no security review. Keep backups of files you care about.
+> **Careful** Ryofiles is still young and has had no outside security review. Keep backups of files you care about.
 
 ## Get it
 
@@ -111,4 +111,4 @@ When a name is taken, you choose **Skip**, **Keep Both** or **Replace**. **Repla
 
 ## Who made it
 
-Ryofiles is by [Clem](https://github.com/clem612/ryofiles). Ryoku's packages are built from [Ryoku-dev/ryofiles](https://github.com/Ryoku-dev/ryofiles).
+Started by [Clem](https://github.com/clem612/ryofiles), developed by Ryoku. Thank you, Clem.

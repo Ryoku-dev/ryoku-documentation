@@ -14,7 +14,7 @@ It is optional. Ryoku never installs it by itself.
 
 ## Get it
 
-Go to Settings > **Apps** > **Ryoku apps** and press **Install** beside Hikari. This is for Arch Linux and CachyOS.
+Go to **Settings**, **Apps**, **Ryoku apps** and press **Install** beside Hikari. This is for Arch Linux and CachyOS.
 
 There is no Void Linux or Fedora package. On those, the [Hikari releases](https://github.com/Ryoku-dev/hikari/releases) have an AppImage that you can run.
 
@@ -63,7 +63,7 @@ Settings are in `~/.config/hikari/settings.toml`. Your library and logs are in `
 
 ## Update and remove
 
-`ryoku update` updates Hikari. In Settings > **Apps** > **Ryoku apps** you can **Turn off** or **Remove** it.
+`ryoku update` updates Hikari. In **Settings**, **Apps**, **Ryoku apps** you can **Turn off** or **Remove** it.
 
 ## When something is wrong
 

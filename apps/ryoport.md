@@ -12,7 +12,7 @@ Ryoport runs virtual machines on your PC and connects you to other computers. It
 
 ## Get it
 
-Press `Super + Shift + V`. If nothing opens, go to Settings > **Apps** > **Ryoku apps** and press **Install** beside Ryoport. The installers for Arch Linux, CachyOS and Void Linux put it there unless you leave it out.
+Press `Super + Shift + V`. If nothing opens, go to **Settings**, **Apps**, **Ryoku apps** and press **Install** beside Ryoport. The installers for Arch Linux, CachyOS and Void Linux put it there unless you leave it out.
 
 ## The pages
 
@@ -70,7 +70,7 @@ Virtual machines are in `~/.local/share/ryoku/vms`. Saved consoles and settings 
 
 ## Update and remove
 
-`ryoku update` updates Ryoport. In Settings > **Apps** > **Ryoku apps** you can **Turn off** or **Remove** it.
+`ryoku update` updates Ryoport. In **Settings**, **Apps**, **Ryoku apps** you can **Turn off** or **Remove** it.
 
 ## When something is wrong
 

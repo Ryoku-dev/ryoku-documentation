@@ -13,13 +13,16 @@ If you want to help, start at [Ryoku-dev/ryoku](https://github.com/Ryoku-dev/ryo
 
 ## Apps
 
-| App | Who makes it |
+These apps belong to Ryoku, and Ryoku develops them. Some were started by somebody else, and we thank them for it.
+
+| App | Who started it |
 |---|---|
-| [Ryotunes](https://github.com/Ryoku-dev/ryotunes) | built on [LiMusic](https://github.com/SimoHypers/limusic) by SimoHypers |
-| [Hikari](https://github.com/Ryoku-dev/hikari) | [dodo986](https://github.com/dodo986) |
-| [Ryofiles](https://github.com/clem612/ryofiles) | [Clem](https://github.com/clem612) and the Ryofiles contributors |
-| [GlazePKG](https://github.com/neur0map/glazepkg) | [neur0map](https://github.com/neur0map) |
-| [Ryostore](https://github.com/Ryoku-dev/ryostore-app) | grew out of RyoMarket by Aether |
+| [Ryotunes](https://github.com/Ryoku-dev/ryotunes) | SimoHypers, as [LiMusic](https://github.com/SimoHypers/limusic) |
+| [Ryofiles](https://github.com/Ryoku-dev/ryofiles) | [Clem](https://github.com/clem612/ryofiles) |
+| [Ryostore](https://github.com/Ryoku-dev/ryostore-app) | Aether, as RyoMarket |
+| [Ryogami](../apps/ryogami.md) | liixini, as [skwd-wall](https://github.com/liixini/skwd-wall) |
+
+[Hikari](https://github.com/Ryoku-dev/hikari) is made by [dodo986](https://github.com/dodo986). [GlazePKG](https://github.com/neur0map/glazepkg) is made by [neur0map](https://github.com/neur0map).
 
 [Ryoni](https://github.com/Ryoku-dev/ryoni), [Ryoport](https://github.com/Ryoku-dev/ryoport), [RyoManager](https://github.com/Ryoku-dev/ryomanager), [Oni Helper](https://github.com/Ryoku-dev/oni-helper) and [Ryoku Hub Companion](https://github.com/Ryoku-dev/ryoku-hub-companion) are part of the Ryoku project.
 

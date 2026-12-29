@@ -4,7 +4,6 @@ description: "The Android app that works with your Ryoku PC: files, clipboard, m
 stable: "0.34.8"
 unstable: "0.34.8"
 maker: "Ryoku"
-licence: "No licence file"
 source: "[Ryoku-dev/ryoku-hub-companion](https://github.com/Ryoku-dev/ryoku-hub-companion)"
 ---
 
@@ -62,4 +61,4 @@ Ryoku Hub is not the same as **Phone link**, which shows your phone's notificati
 
 ## Who made it
 
-The Ryoku team. The repository has no licence file.
+The Ryoku team.

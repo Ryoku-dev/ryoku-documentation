@@ -25,7 +25,7 @@ You get an allowance each month. Ryoku Settings and your account show how much y
 
 When it is used up, Ember waits for the next month. You never pay extra. Ryoni keeps working with free models, your own keys or a model on your computer.
 
-> **Unstable** Without the plan you can ask a few free questions, when Ryoku offers them: you hold at most 10, and one comes back each day. Ryoku Settings shows how many are left. Chats in Ryoni are not included, and free asks cannot use your screen.
+> **Unstable** Without the plan you can ask a few free questions. You hold at most 10, and one comes back each day. A long task can cost more than one. Ryoku Settings shows how many are left. Chats in Ryoni are not included, and free asks cannot use your screen.
 
 ## Cancel and refunds
 

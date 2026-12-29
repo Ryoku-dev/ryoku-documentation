@@ -3,7 +3,7 @@ title: "Ryogami"
 description: "The wallpaper picker: still and moving wallpapers, downloads, folders, favourites and rotation."
 stable: "2.1.0"
 unstable: "2.1.1"
-maker: "Ryoku, from skwd-wall by liixini"
+maker: "Ryoku, started from skwd-wall by liixini"
 licence: "GPL-3.0-or-later"
 source: "[Ryoku-dev/ryoku](https://github.com/Ryoku-dev/ryoku)"
 ---
@@ -28,7 +28,7 @@ Press `Ctrl + D`, or choose **Downloads**. Still wallpapers and **Live walls** h
 
 | Source | What you need |
 |---|---|
-| Wallhaven | Nothing. A key adds your account and adult results |
+| Wallhaven | Nothing. A key adds your own account settings |
 | Bing Daily | Nothing |
 | Unsplash, Pexels | A free key from the site |
 | YouTube | `yt-dlp` |
@@ -93,4 +93,4 @@ It updates with `ryoku update`. It is part of the desktop and is not removed on 
 
 ## Who made it
 
-The Ryoku team. The picker is a port of [skwd-wall](https://github.com/liixini/skwd-wall) by liixini, and its Deck layout comes from [kwepaperpicker](https://github.com/theblack-don/kwepaperpicker) by Black Don.
+Started from [skwd-wall](https://github.com/liixini/skwd-wall) by liixini, developed by Ryoku. Its Deck layout comes from [kwepaperpicker](https://github.com/theblack-don/kwepaperpicker) by Black Don. Thank you both.
