@@ -1,7 +1,9 @@
 ---
-title: "Ryoku"
-description: "A complete Wayland desktop for Linux, with its own installers."
+title: "Documentation"
+description: "How to install, use and change Ryoku 2.1, its apps and its subshells."
 ---
+
+## Ryoku
 
 Ryoku is a complete desktop for Linux. It runs on Wayland and comes with its own installers. You get the bar, the launcher, the settings app, the lock screen and more, already set up to work together.
 
@@ -9,16 +11,11 @@ neur0map is the creator, owner and lead developer. The current stable release is
 
 Ryoku runs on 64-bit Intel and AMD computers (x86_64).
 
-## Start
-
-- [From ISO](start/iso.md): a fresh install from a USB stick.
-- [Existing system](start/existing-system.md): add Ryoku to the Linux you already have.
-- [Editions](start/editions.md): which Linux systems Ryoku runs on.
-
 ## First keys
 
 - `Super + ,` opens the settings.
-- `Super + K` shows the keyboard cheat sheet.
+- `Super + Space` opens the launcher.
+- `Super + K` opens Kit, with every shortcut.
 
 `Super` is the key with the Windows logo on most keyboards.
 

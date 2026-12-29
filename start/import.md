@@ -28,7 +28,7 @@ Reading niri files needs niri to be installed.
 Press **Undo** on the same page, or run:
 
 ```bash
-ryoku import undo
+ryoku import --undo
 ```
 
 Every file it touches is saved first in `~/.config/ryoku/import-backups/`.
