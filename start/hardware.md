@@ -16,7 +16,7 @@ See [From ISO](iso.md) for NixOS, which needs more.
 
 ## Beside Windows
 
-You need UEFI, a GPT disk and free space: 22 GB plus the size of your swap. The default swap on Arch is 16 GB, so about 38 GB. The installer makes its own 2 GB boot partition and leaves Windows where it is.
+You need UEFI, a GPT disk and free space: 22 GB plus the size of your swap. The default swap is 16 GB, so plan for about 38 GB. On CachyOS there is no swap by default. The installer makes its own 2 GB boot partition and leaves Windows where it is.
 
 In Windows, before you install:
 

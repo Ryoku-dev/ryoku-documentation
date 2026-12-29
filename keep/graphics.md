@@ -17,7 +17,7 @@ A change takes effect after you log out.
 
 ## Screen wiring
 
-Some laptops can wire the built-in screen to either card. Under **Display wiring** you can change it. It takes effect after a restart. Wired to the large card, that card can never sleep and the battery drains faster.
+Some laptops can wire the built-in screen to either card. **Display wired to** changes it. It takes effect after a restart. Wired to the large card, that card can never sleep and the battery drains faster.
 
 ## Black screen with NVIDIA
 

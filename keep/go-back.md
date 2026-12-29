@@ -38,13 +38,13 @@ A Fedora snapshot forgets its changes, including in your home folder, unless you
 
 ## It goes back by itself
 
-If the desktop does not come up twice after an update to a new release, Ryoku moves back to the previous version by itself.
+If the desktop does not come up twice after an update to a new release, Ryoku moves back to the previous version by itself. It then stays on that version. Run `ryoku track stable` when the release is fixed, or `ryoku track unstable` if you were on that track.
 
 ## When the desktop will not start
 
 Switch to a text console with `Ctrl + Alt + F3`, log in and try `ryoku doctor`, then `ryoku rollback`.
 
-> **Careful** `ryoku recovery` is the last resort. It puts Ryoku back to the current release from source and overwrites your configs.
+> **Careful** `ryoku recovery` is the last resort, for Arch and CachyOS. It builds the current release again, clears your Ryoku settings and overwrites your configs. It asks first.
 
 ```bash
 ryoku recovery

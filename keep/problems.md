@@ -55,7 +55,7 @@ Run `ryoku doctor`, which checks the wallpaper service. Then press `Super + W` a
 
 ## Bluetooth headset sounds bad in calls
 
-When an app uses the headset's microphone, sound turns mono and poorer. To keep stereo, open **Settings**, **Bluetooth**, and turn headset microphone switching off, or run:
+When an app uses the headset's microphone, sound turns mono and poorer. To keep stereo, open **Settings**, **Bluetooth**, and turn off **Switch headsets to call mode for the mic**, or run:
 
 ```bash
 ryoku-bt-audio mic off
@@ -85,7 +85,7 @@ Run `ryoku doctor`. It sets your Wi-Fi country.
 
 ## A game freezes when you switch workspace
 
-Turn on Game Mode before you play. See [Gaming and kernels](gaming.md).
+Turn on **Game mode** in quick settings before you play. See [Gaming and kernels](gaming.md).
 
 ## Still stuck
 

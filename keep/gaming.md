@@ -21,7 +21,7 @@ The online installer can also install the CachyOS kernel on Void. The Void kerne
 
 ## Games that freeze on another workspace
 
-Turn on Game Mode in quick settings before you play. If it still freezes, run the game with `gamescope -f -- %command%`.
+Turn on **Game mode** in quick settings before you play. If it still freezes, run the game with `gamescope -f -- %command%`.
 
 ## Easy Anti-Cheat mode
 
