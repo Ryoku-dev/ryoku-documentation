@@ -86,7 +86,7 @@ On an Omarchy install it can also offer to remove Omarchy's package repository.
 
 - It adds Ryoku's signed package repository and installs the desktop and a window manager.
 - It sets up a login screen.
-- It backs up the most important settings folders and puts a `restore.sh` script in the backup folder. These files in `~/.config` are replaced without a copy: `gtk-3.0/settings.ini`, `gtk-4.0/settings.ini`, `btop/btop.conf`, `chromium-flags.conf`, `chrome-flags.conf` and `pip/pip.conf`. Take your own back from the copy you made.
+- It backs up the most important settings folders and puts a `restore.sh` script in the backup folder. These files in `~/.config` are replaced without a copy: `gtk-3.0/settings.ini`, `gtk-4.0/settings.ini`, `btop/btop.conf`, `chromium-flags.conf`, `chrome-flags.conf`, `pip/pip.conf` and `hyprland-preview-share-picker/config.yaml`. Take your own back from the copy you made.
 - It replaces parts that would clash with Ryoku. On Void that includes the network setup, which becomes NetworkManager.
 
 It never repartitions a disk and does not replace your bootloader.
